@@ -5,45 +5,24 @@
 # PAANO PATAKBUHIN ANG APP:
 # 1. Siguraduhing naka-install ang 'shiny' package: install.packages("shiny")
 # 2. Buksan ang file na ito sa RStudio at pindutin ang "Run App" sa itaas,
-#    O i-type sa R Console: shiny::runApp("diksyunaryo.R")
+#    O i-type sa R Console: shiny::runApp("app.R")
 # =====================================================================
 
 library(shiny)
 
 # =====================================================================
 # [BAHAGI 1] PANGALAN NG WEBSITE, LOGO, AT MGA MAY-AKDA
-# GABAY SA KA-GRUPO: Dito lang babaguhin ang pangalan ng site at logo.
 # =====================================================================
-SITE_NAME   <- "Aklat-Salita"                     # <- Palitan ng napagkasunduang pamagat ng website
-SITE_TAG    <- "Diksiyonaryo ng mga Bagong Salita ng Pilipino" # <- Maikling paglalarawan sa ilalim ng pamagat
-LOGO_IMG    <- NULL   # <- Kung may logo file (hal. "logo.png"), ilagay ito sa folder na "www/" at palitan ang NULL ng "logo.png"
-LOGO_EMOJI  <- "📖"   # <- Ito ang lilitaw kung NULL ang LOGO_IMG
-AUTHOR      <- "Cale, Aaron Cohen | Sta. Romana, Maria Mikaella | Aggabao, May Richie / WIKA 1 - B1" # <- Pangalan ng mga miyembro at seksyon
-YEAR        <- format(Sys.Date(), "%Y") # <- Awtomatikong kinukuha ang kasalukuyang taon (huwag baguhin)
+SITE_NAME   <- "Aklat-Salita"
+SITE_TAG    <- "Diksiyonaryo ng mga Bagong Salita ng Pilipino"
+LOGO_IMG    <- NULL   # <- Kung may logo file (hal. "logo.png"), ilagay sa "www/" at palitan ang NULL ng "logo.png"
+LOGO_EMOJI  <- "📖"
+AUTHOR      <- "Cale, Aaron Cohen | Sta. Romana, Maria Mikaella | Aggabao, May Richie / WIKA 1 - B1"
+YEAR        <- format(Sys.Date(), "%Y")
 
 # =====================================================================
-# [BAHAGI 2] DATOS NG 20 SALITA (DITO MAG-E-ENCODE NG MGA SALITA)
+# [BAHAGI 2] DATOS NG 20 SALITA
 # =====================================================================
-# GABAY SA KA-GRUPO SA PAG-ENCODE NG BAWAT SALITA:
-# - Kopyahin lang ang isang buong bloke ng W(...) at idikit bago ang huling ")" ng WORDS <- list(...)
-# - Siguraduhing may KUWIT ( , ) sa pagitan ng bawat W(...), MALIBAN sa pinakahuling salita sa listahan!
-# - Gamitin ang panipi (" ") sa bawat teksto. Kung gagamit ng panipi sa loob ng pangungusap, gumamit ng single quote (' ').
-#
-# PAGKAKASUNOD-SUNOD NG MGA IMPORMASYON SA LOOB NG W(...):
-#  1. salita      : Ang mismong bagong salita (hal. "marites")
-#  2. pantig      : Pagpapantig gamit ang gitling o tuldok sa gitna (hal. "ma·ri·tes")
-#  3. ipa         : Transkripsiyong ponetiko / bigkas (hal. "/maˈɾites/") -> I-verify sa diksiyonaryo/IPA generator
-#  4. bahagi      : Bahagi ng Pananalita (hal. "Pangngalan (Noun)", "Pandiwa (Verb)", "Pang-uri (Adjective)", "Pandamdam")
-#  5. kategorya   : Larangan o paksa (hal. "Social Media", "Relasyon", "Pananalapi", "Paglalaro", "Kultura")
-#  6. kahulugan   : Depinisyon sa Filipino. Ilagay sa loob ng c("..."). Kung higit sa isa, paghiwalayin ng kuwit: c("Kahulugan 1.", "Kahulugan 2.")
-#  7. english     : Salin ng kahulugan sa Ingles sa loob ng c("...")
-#  8. halimbawa   : Aktwal na gamit ng salita sa pangungusap
-#  9. syn         : Mga kasingkahulugan sa loob ng c("salita1", "salita2"). Kung wala, ilagay ang c()
-# 10. ant         : Mga kasalungat sa loob ng c("salita1"). Kung wala, ilagay ang c()
-# 11. etimolohiya : Pinagmulan ng salita at kung paano nabago ang baybay/anyo nito
-# 12. kultura     : Suring-kultural (anong paniniwala, ugali, o antas ng lipunan ang kinakatawan nito?)
-# 13. img         : Filename ng larawan na nasa loob ng "www/" folder (hal. "marites.jpg"). Kung wala pang larawan, ilagay ang NULL
-
 W <- function(salita, pantig, ipa, bahagi, kategorya, kahulugan, english,
               halimbawa, syn = character(), ant = character(), etimolohiya, kultura, img = NULL)
   list(salita = salita, pantig = pantig, ipa = ipa, bahagi = bahagi, kategorya = kategorya,
@@ -52,19 +31,14 @@ W <- function(salita, pantig, ipa, bahagi, kategorya, kahulugan, english,
 
 WORDS <- list(
   # --- SALITA #1 ---
-  W("marites",                                            # 1. Salita
-    "ma·ri·tes",                                          # 2. Pantig
-    "/maˈɾites/",                                         # 3. IPA (Bigkas)
-    "Pangngalan (Noun)",                                  # 4. Bahagi ng Pananalita
-    "Social Media",                                       # 5. Kategorya
-    c("Isang tao na mahilig sumagap at magkalat ng mga balita o usap-usapan tungkol sa ibang tao o pangyayari."), # 6. Kahulugan (Filipino)
-    c("A person fond of gathering and spreading gossip."), # 7. Kahulugan (Ingles)
-    "Sa kulturang Pilipino, ang terminong marites ay naging simbolo ng mabilis na pagdaloy ng impormal na balita sa loob ng isang komunidad.", # 8. Halimbawa sa pangungusap
-    c("tsismosa", "tsismoso"),                            # 9. Kasingkahulugan (Synonyms)
-    c("tahimik"),                                         # 10. Kasalungat (Antonyms)
-    "Pinagsamang pangalan na madalas ikabit sa mga tsismosa; naging tanyag sa social media noong pandemya.", # 11. Etimolohiya
-    "Sinasalamin nito ang hilig ng mga Pilipino sa pakikipagkapwa-tao, ngunit sa isang distortadong paraan na pinalala ng bilis ng impormasyon sa internet.", # 12. Suring-Kultural
-    img = "marites.png"),                                          # 13. Larawan (hal. img = "marites.jpg" -> ilagay ang file sa www/ folder)
+  W("marites", "ma·ri·tes", "/maˈɾites/", "Pangngalan (Noun)", "Social Media",
+    c("Isang tao na mahilig sumagap at magkalat ng mga balita o usap-usapan tungkol sa ibang tao o pangyayari."),
+    c("A person fond of gathering and spreading gossip."),
+    "Sa kulturang Pilipino, ang terminong marites ay naging simbolo ng mabilis na pagdaloy ng impormal na balita sa loob ng isang komunidad.",
+    c("tsismosa", "tsismoso"), c("tahimik"),
+    "Pinagsamang pangalan ('Mare, ano ang latest?') na madalas ikabit sa mga tsismosa; naging tanyag sa social media noong pandemya.",
+    "Sinasalamin nito ang hilig ng mga Pilipino sa pakikipagkapwa-tao, ngunit sa isang distortadong paraan na pinalala ng bilis ng impormasyon sa internet.",
+    img = "marites.png"),
   
   # --- SALITA #2 ---
   W("budol", "bu·dol", "/ˈbudol/", "Pangngalan / Pandiwa", "Pananalapi",
@@ -123,7 +97,7 @@ WORDS <- list(
     c("Boyfriend, girlfriend, or partner."),
     "Ipapakilala ko na ang jowa ko sa pamilya.",
     c("kasintahan", "nobyo", "nobya"), c(),
-    "Karaniwang iniuugnay sa 'asawa' sa salitang bakla/Taglish (i-verify sa sanggunian).",
+    "Karaniwang iniuugnay sa 'asawa' sa salitang bakla/Taglish.",
     "Nagpapakita ng impluwensiya ng salitang kalye at ng wika ng LGBTQ+ sa popular na wika.",
     img = NULL),
   
@@ -135,35 +109,145 @@ WORDS <- list(
     c("biro lang"), c("seryoso"),
     "Mula sa swardspeak; hango sa 'charing'.",
     "Salamin ng malikhaing wika ng pamayanang LGBTQ+ na tinanggap ng karamihan.",
-    img = NULL) # <- TANDAAN: Walang kuwit pagkatapos ng pinakahuling W(...)!
+    img = NULL),
   
-  # ===================================================================
-  # MAGDAGDAG PA NG 12 SALITA RITO UPANG MABUO ANG 20 SALITA:
-  # Huwag kalimutang maglagay ng kuwit ( , ) pagkatapos ng "charot" sa itaas
-  # kung magdaragdag kayo ng mga bagong W(...) sa ibaba nito!
-  # ===================================================================
+  # --- SALITA #9 ---
+  W("awit", "a·wit", "/ˈawɪt/", "Pandamdam (Interjection)", "Social Media",
+    c("Ekspresyon ng panghihinayang, pagkadismaya, o pagkabigla sa hindi inaasahang pangyayari."),
+    c("An exclamation expressing disappointment, sympathy, or disbelief (from 'aw, sakit')."),
+    "Awit, hindi umabot ang sagot ko bago mag-close ang submission!",
+    c("sayang", "aray"), c("yehey"),
+    "Pinagsamang katagang 'aw' at 'sakit' na pinaikli bilang 'awit' sa gaming at internet slang.",
+    "Ipinapakita kung paano ginagawang magaan at mapagbiro ng kabataan ang pagharap sa kabiguan o stress.",
+    img = NULL),
+  
+  # --- SALITA #10 ---
+  W("bardagulan", "bar·da·gu·lan", "/baɾdaˈɡulan/", "Pangngalan / Pandiwa", "Social Media",
+    c("Matinding sagutan, asaran, o palitan ng maaanghang na salita online o sa personal."),
+    c("A heated online argument, intense banter, or verbal clash."),
+    "Nagsimula na naman ang bardagulan sa comment section ng post.",
+    c("bangayan", "sagutan"), c("pagkakasundo"),
+    "Hango sa salitang balbal na 'bardagol' (malaki o marahas na galaw) na nilapian ng '-an'.",
+    "Sinasalamin nito ang kultura ng mainit ngunit madalas ay mapaglarong diskurso ng mga Pilipino sa social media.",
+    img = NULL),
+  
+  # --- SALITA #11 ---
+  W("bet", "bet", "/bɛt/", "Pang-uri / Pandiwa", "Kultura",
+    c("Gusto, type, o sinasang-ayunan; maaari ring tumukoy sa taong hinahangaan."),
+    c("Something or someone one likes, favors, or approves of."),
+    "Bet ko iyong disenyo ng poster na ginawa mo para sa exhibit.",
+    c("gusto", "type"), c("ayaw"),
+    "Mula sa Ingles na 'bet' (pusta); pinalawak ang kahulugan sa swardspeak bilang pagpili o pagkagusto.",
+    "Nagpapakita ng malikhaing pag-aangkop ng mga hiram na salitang Ingles sa pang-araw-araw na pagpapahayag ng panlasa.",
+    img = NULL),
+  
+  # --- SALITA #12 ---
+  W("chika", "chi·ka", "/ˈtʃika/", "Pangngalan / Pandiwa", "Kultura",
+    c("Kuwento, balita, o kaswal na kuwentuhan sa pagitan ng magkakaibigan."),
+    c("Casual chat, news, or lighthearted gossip."),
+    "Magkita tayo mamaya sa kapihan, marami akong chika sa iyo!",
+    c("kuwento", "balita"), c("lihim"),
+    "Mula sa Kastilang 'chica' (batang babae) na nagbago ng anyo sa swardspeak bilang pagkukuwento.",
+    "Nagpapatunay na ang kuwentuhan ay mahalagang bahagi ng pagpapatibay ng samahan ng mga Pilipino.",
+    img = NULL),
+  
+  # --- SALITA #13 ---
+  W("cramming", "cram·ming", "/ˈkɾamɪŋ/", "Pangngalan / Pandiwa", "Pag-aaral",
+    c("Pagmamadaling pag-aaral o paggawa ng proyekto ilang oras bago ang takdang oras."),
+    c("Rushing to study or finish academic work right before a deadline."),
+    "Halos hindi na kami natulog dahil sa cramming ng aming final paper.",
+    c("pagmamadali", "habol-oras"), c("paghahanda nang maaga"),
+    "Hiram mula sa Ingles na 'cram' (pagsisiksik ng impormasyon sa isip).",
+    "Inilalarawan nito ang karaniwang karanasan at presyur na kinakaharap ng mga mag-aaral sa kasalukuyang sistema ng edukasyon.",
+    img = NULL),
+  
+  # --- SALITA #14 ---
+  W("delulu", "de·lu·lu", "/dɛˈlulu/", "Pang-uri (Adjective)", "Social Media",
+    c("Pagkakaroon ng labis na pantasya o hindi makatotohanang pag-asa, lalo na sa pag-ibig o idolo."),
+    c("Delusional; holding onto unrealistic fantasies or daydreams."),
+    "Masyado na akong delulu sa kakaisip na mapapansin ako ng paborito kong artista.",
+    c("ilusyonada", "mapantasya"), c("makatotohanan"),
+    "Pinaikli at pina-cute na anyo ng Ingles na 'delusional' mula sa K-pop fan culture at TikTok.",
+    "Nagpapakita ng kamalayan ng kabataan sa sarili nilang pagpapantasya bilang paraan ng pagtakas sa stress.",
+    img = NULL),
+  
+  # --- SALITA #15 ---
+  W("lodi", "lo·di", "/ˈlodi/", "Pangngalan / Pang-uri", "Kultura",
+    c("Taong hinahangaan dahil sa galing, talino, o husay sa isang larangan."),
+    c("An idol; someone admired for their skill, talent, or achievement."),
+    "Lodi talaga kita pagdating sa pagbuo ng mga program sa computer!",
+    c("idolo", "huwaran"), c("basher"),
+    "Binaligtad na pantig ng salitang 'idol' (i-dol -> lo-di), isang tradisyonal na estilo ng pagbubuo ng salitang balbal.",
+    "Buhay na patunay na nagpapatuloy pa rin ang klasikong tadbaliks (pagbabaligtad ng pantig) ng dekada '70 sa makabagong panahon.",
+    img = NULL),
+  
+  # --- SALITA #16 ---
+  W("petmalu", "pet·ma·lu", "/pɛtˈmalu/", "Pang-uri (Adjective)", "Kultura",
+    c("Kamangha-mangha, napakahusay, o lubhang kahanga-hanga."),
+    c("Amazing, awesome, or extraordinarily impressive."),
+    "Petmalu ang naging pagtatanghal ng grupo nila sa patimpalak.",
+    c("malupit", "astig", "kahanga-hanga"), c("karaniwan"),
+    "Binaligtad na mga pantig ng salitang 'malupit' (ma-lu-pit -> pet-ma-lu).",
+    "Ipinapakita kung paano binabago ng kabataan ang negatibong salita ('malupit') tungo sa isang positibong papuri.",
+    img = NULL),
+  
+  # --- SALITA #17 ---
+  W("sana all", "sa·na all", "/ˈsana ɔl/", "Pandamdam (Interjection)", "Social Media",
+    c("Pahayag ng paghanga o banayad na inggit na sana ay maranasan din ng lahat ang suwerte ng iba."),
+    c("An expression wishing that everyone could share the same good fortune."),
+    "May libreng bakasyon na naman sila—sana all!",
+    c("kainggit"), c(),
+    "Pinagsamang Tagalog na 'sana' at Ingles na 'all' (lahat), na sumikat sa mga meme sa Facebook.",
+    "Sinasalamin nito ang pagpapahalaga ng mga Pilipino sa pagkakapantay-pantay at ang magaan na pagtanggap sa tagumpay ng kapwa.",
+    img = NULL),
+  
+  # --- SALITA #18 ---
+  W("sawi", "sa·wi", "/saˈwiʔ/", "Pang-uri (Adjective)", "Relasyon",
+    c("Bigo sa pag-ibig o dumaranas ng matinding lungkot dahil sa paghihiwalay."),
+    c("Heartbroken or unlucky in love."),
+    "Puro malulungkot na kanta ang pinapakinggan niya dahil sawi siya ngayon.",
+    c("bigo", "luhaan"), c("masaya", "mapalad"),
+    "Lumang salitang Tagalog na 'sawi' (malas/bigo) na muling pinasikat ng hugot culture sa internet.",
+    "Nagpapakita ng muling pagkabuhay ng mga malalalim na salitang Tagalog sa pamamagitan ng makabagong kultura ng pag-ibig.",
+    img = NULL),
+  
+  # --- SALITA #19 ---
+  W("shuta", "shu·ta", "/ˈʃuta/", "Pandamdam / Pangngalan", "Social Media",
+    c("Banayad na bulalas ng pagkagulat, inis, o pagkamangha; tawag din sa malapit na kaibigan."),
+    c("A euphemistic exclamation of shock or frustration; also used affectionately among friends."),
+    "Shuta, nakalimutan kong dalhin ang ID ko sa campus!",
+    c("naku", "besh"), c(),
+    "Pinalambot na anyo ng isang mura sa Filipino upang maging katanggap-tanggap sa pampublikong usapan.",
+    "Ipinapakita nito ang pagiging malikhain ng mga Pilipino sa paglikha ng eupemismo upang makaiwas sa bulgar na pananalita.",
+    img = NULL),
+  
+  # --- SALITA #20 ---
+  W("umay", "u·may", "/ˈumaj/", "Pang-uri / Pandamdam", "Kultura",
+    c("Pagkasawa o pagkapagod sa paulit-ulit na nakikita, naririnig, o nararanasan."),
+    c("Feeling tired, bored, or fed up with something repetitive."),
+    "Nakaka-umay nang makita ang pare-parehong balita sa newsfeed araw-araw.",
+    c("sawa", "yamot"), c("sabik", "ganado"),
+    "Mula sa salitang Tagalog na 'umay' (pagkasawa sa mamantika o matamis na pagkain) na inilapat sa media at emosyon.",
+    "Naglalarawan ng pagkapagod ng mga mamamayan sa labis na impormasyon (information overload) sa digital age.",
+    img = NULL)
 )
 
-# Awtomatikong pag-aayos ng listahan (Huwag nang galawin ang bahaging ito)
+# Awtomatikong pag-aayos ng listahan
 names(WORDS) <- vapply(WORDS, function(w) tolower(w$salita), "")
 ALL_WORDS <- sort(names(WORDS))
 BAHAGI    <- sort(unique(unlist(lapply(WORDS, `[[`, "bahagi"))))
 KATEGORYA <- sort(unique(unlist(lapply(WORDS, `[[`, "kategorya"))))
 
-# Bilang ng paghahanap sa bawat salita
 VIEWS <- new.env()
 for (n in ALL_WORDS) assign(n, 0L, envir = VIEWS)
 
 # =====================================================================
 # [BAHAGI 3] MGA TULONG NA FUNCTION AT DISENYO (CSS & JAVASCRIPT)
-# PAALALA SA KA-GRUPO: Huwag nang baguhin ang bahaging ito maliban kung
-# magpapalit ng kulay ng tema sa :root{...}
 # =====================================================================
 go    <- function(id, val) sprintf("Shiny.setInputValue('%s','%s',{priority:'event'});return false;", id, val)
 wlink <- function(w, cls = "wlink") tags$a(href = "#", class = cls, onclick = go("open", w), w)
 chip  <- function(label, val) tags$a(href = "#", class = "chip", onclick = go("flt", val), label)
 
-# Function na nagpapakita ng larawan kung mayroon, o placeholder box kung wala pa
 word_media <- function(e, thumb = FALSE) {
   fname <- paste0(gsub("[^a-z0-9]+", "_", tolower(e$salita)), ".jpg")
   if (!is.null(e$img) && nzchar(e$img)) {
@@ -184,7 +268,7 @@ html{font-size:var(--fs)}
 body{margin:0;background:radial-gradient(circle at top,var(--wood2),var(--wood));color:var(--ink);font-family:Georgia,'Times New Roman',serif}
 a{color:inherit}
 
-/* WELCOME / COVER SCREEN (Unang makikita pagbukas ng site) */
+/* WELCOME / COVER SCREEN */
 .cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at center,#4b2916 0%,#1a0d06 100%);color:#fff3d6}
 .cover-box{max-width:650px;padding:48px 36px;border:4px double var(--gold);border-radius:16px;background:rgba(26,13,6,.75);box-shadow:0 16px 48px rgba(0,0,0,.75)}
 .cover-logo{font-size:5rem;margin-bottom:12px;line-height:1}
@@ -257,10 +341,39 @@ body.dark .w-thumb.placeholder{color:#cbb082}
 "
 
 JS <- "
-function bigkas(t){ // Audio pronunciation gamit ang browser speech synthesis
-  var u=new SpeechSynthesisUtterance(t);u.lang='fil-PH';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u);}
-function fs(d){var s=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||16;
-  document.documentElement.style.setProperty('--fs',Math.min(24,Math.max(12,s+d))+'px');}
+function bigkas(t){
+  if (!('speechSynthesis' in window)) {
+    alert('Paumanhin, hindi sinusuportahan ng iyong browser ang audio pronunciation.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(t);
+  u.lang = 'fil-PH';
+  u.rate = 0.85;
+  
+  var voices = window.speechSynthesis.getVoices();
+  var filVoice = voices.find(function(v) {
+    var l = v.lang.toLowerCase();
+    var n = v.name.toLowerCase();
+    return l.indexOf('fil') !== -1 || l.indexOf('tl') !== -1 ||
+           n.indexOf('filipino') !== -1 || n.indexOf('tagalog') !== -1;
+  });
+  if (filVoice) {
+    u.voice = filVoice;
+  }
+  window.speechSynthesis.speak(u);
+}
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = function() {
+    window.speechSynthesis.getVoices();
+  };
+}
+
+function fs(d){
+  var s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 16;
+  document.documentElement.style.setProperty('--fs', Math.min(24, Math.max(12, s + d)) + 'px');
+}
 "
 
 # =====================================================================
@@ -274,13 +387,10 @@ ui <- fluidPage(
 
 # =====================================================================
 # [BAHAGI 5] SERVER AT MGA NILALAMAN NG BAWAT TAB
-# GABAY SA KA-GRUPO: Sa ibabang bahagi (output$main), hanapin ang mga
-# seksyong Introduksyon, Metodolohiya, Ang Diksiyonaryo, Suring-Kultural,
-# Konklusyon, Apendiks, at Sanggunian upang ilagay ang inyong mga talata.
 # =====================================================================
 server <- function(input, output, session) {
-  entered <- reactiveVal(FALSE) # FALSE = Cover screen muna ang ipapakita
-  page    <- reactiveVal("dict") # Unang tab pagkatapos pindutin ang "Magpatuloy"
+  entered <- reactiveVal(FALSE)
+  page    <- reactiveVal("dict")
   cur     <- reactiveVal(NULL)
   flt     <- reactiveVal(NULL)
   letter  <- reactiveVal(substr(ALL_WORDS[1], 1, 1))
@@ -288,24 +398,20 @@ server <- function(input, output, session) {
   recent  <- reactiveVal(character())
   favs    <- reactiveVal(character())
   
-  # Kapag pinindot ang "Magpatuloy" sa Cover Screen
   observeEvent(input$enter_app, {
     entered(TRUE)
     page("dict")
   })
-  # Kapag pinindot ang Logo sa header para bumalik sa Cover Screen
   observeEvent(input$back_cover, {
     entered(FALSE)
   })
   
-  # Auto-complete ng search bar
   observe({
     if (entered()) {
       updateSelectizeInput(session, "q", choices = ALL_WORDS, server = TRUE)
     }
   })
   
-  # Pagbubukas ng pahina ng isang salita
   open_word <- function(w) {
     w <- tolower(w); if (!w %in% ALL_WORDS) return()
     assign(w, get(w, envir = VIEWS) + 1L, envir = VIEWS)
@@ -313,7 +419,6 @@ server <- function(input, output, session) {
   }
   show_list <- function(ws, title) { results(ws); flt(title); page("list") }
   
-  # Navigation events
   observeEvent(input$nav, {
     p <- input$nav
     if (p == "random") open_word(sample(ALL_WORDS, 1)) else page(p)
@@ -339,7 +444,6 @@ server <- function(input, output, session) {
     w <- cur(); favs(if (w %in% favs()) setdiff(favs(), w) else c(favs(), w))
   })
   
-  # Salita ng Araw (nagpapalit araw-araw)
   wotd <- function() ALL_WORDS[(as.integer(Sys.Date()) %% length(ALL_WORDS)) + 1]
   
   wcard <- function(w, big = FALSE) {
@@ -363,10 +467,9 @@ server <- function(input, output, session) {
   output$recent <- renderUI(if (!length(recent())) em("Wala pa.") else div(lapply(recent(), function(w) div(wlink(w)))))
   output$favs   <- renderUI(if (!length(favs())) em("Wala pang paborito.") else div(lapply(favs(), function(w) div(wlink(w)))))
   
-  # ---------- SHELL NG WEBSITE (COVER SCREEN vs. PANGUNAHING WEBSITE) ----------
+  # ---------- SHELL NG WEBSITE ----------
   output$app_shell <- renderUI({
     if (!entered()) {
-      # UNANG MAKIKITA NG USER: Logo, Pamagat ng Website, at "Magpatuloy" lamang
       div(class = "cover",
           div(class = "cover-box",
               div(class = "cover-logo",
@@ -374,7 +477,6 @@ server <- function(input, output, session) {
               h1(class = "cover-title", SITE_NAME),
               tags$button(class = "btn-enter", onclick = go("enter_app", "1"), "Magpatuloy →")))
     } else {
-      # PANGUNAHING WEBSITE (7 Bahagi ng Papel batay sa panuto)
       tagList(
         div(class = "top",
             tags$a(class = "logo", href = "#", onclick = go("back_cover", "1"),
@@ -423,39 +525,23 @@ server <- function(input, output, session) {
     }
   })
   
-  # ===================================================================
-  # NILALAMAN NG BAWAT TAB (DITO MAG-E-ENCODE NG MGA SANAYSAY AT DATOS)
-  # ===================================================================
+  # ---------- NILALAMAN NG BAWAT TAB ----------
   output$main <- renderUI({
     switch(page(),
-           
-           # -----------------------------------------------------------
-           # UNANG BAHAGI: INTRODUKSYON (500 o higit pang salita)
-           # GABAY: Magdagdag ng p("...") para sa bawat bagong talata.
-           # Siguraduhing may kuwit ( , ) sa dulo ng bawat p(...) maliban sa huli.
-           # -----------------------------------------------------------
            intro = div(class = "card",
                        div(class = "sec-tag", "Unang Bahagi"),
                        h2("Introduksyon"),
                        div(class = "guide-note", strong("Panuto sa Nilalaman: "),
                            "Introduksyon tungkol sa wika at kahalagahan ng pagtatala ng mga salita sa isang lipunan (500 o higit pang salita)."),
-                       # --- I-EDIT MULA RITO ---
                        p("Ang wika ay isang buhay at dinamikong panlipunang penomenon na patuloy na nagbabago kasabay ng pag-unlad ng teknolohiya, kultura, at karanasan ng mga taong gumagamit nito. Sa konteksto ng makabagong panahon, ang mabilis na daloy ng impormasyon sa social media at internet ay nagbunsod ng pagsibol ng mga neologismo—mga bagong likhang salita, mga hiram na salitang inangkop sa ortograpiya at ponolohiyang Filipino, at mga lumang salitang binigyan ng panibagong kahulugan."),
                        p("[Idagdag dito ang ikalawang talata ng Introduksyon...]"),
-                       p("[Idagdag dito ang ikatlong talata ng Introduksyon...]")
-                       # --- HANGGANG DITO ---
-           ),
+                       p("[Idagdag dito ang ikatlong talata ng Introduksyon...]")),
            
-           # -----------------------------------------------------------
-           # IKALAWANG BAHAGI: METODOLOHIYA (200 o higit pang salita)
-           # GABAY: Ipaliwanag kung paano kinalap ang mga salita at kung sino/ano ang sources.
-           # -----------------------------------------------------------
            metodo = div(class = "card",
                         div(class = "sec-tag", "Ikalawang Bahagi"),
                         h2("Metodolohiya"),
                         div(class = "guide-note", strong("Panuto sa Nilalaman: "),
                             "Ipaliwanag kung paano kinalap ang mga salita at kung sino o ano ang inyong mga pinagkunan / sources (200 o higit pang salita)."),
-                        # --- I-EDIT MULA RITO ---
                         p("[Ilagay rito ang pambungad na talata ng Metodolohiya...]"),
                         tags$ul(
                           tags$li(strong("1. Pangangalap ng Datos (Crowdsourcing / Archival): "),
@@ -463,26 +549,16 @@ server <- function(input, output, session) {
                           tags$li(strong("2. Pagpili at Pagsusuri (Linguistic Analysis): "),
                                   "Mula sa mga nakalap, pumili ng 20 pinakamahalagang salita at sinuri ang mga ito gamit ang lente ng Wika (pagbabago sa baybay/estruktura, pinagmulan, bahagi ng pananalita) at Kaugnayan sa Kultura at Lipunan."),
                           tags$li(strong("3. Presentasyon (Digital Lexicon): "),
-                                  "Inayos ang mga nakalap na salita sa isang interaktibong website gamit ang R Shiny."))
-                        # --- HANGGANG DITO ---
-           ),
+                                  "Inayos ang mga nakalap na salita sa isang interaktibong website gamit ang R Shiny."))),
            
-           # -----------------------------------------------------------
-           # IKATLONG BAHAGI: ANG DIKSIYONARYO
-           # GABAY: I-edit ang Maikling Introduksyon (100+ salita) sa ibaba.
-           # Ang listahan ng mga salita ay awtomatikong kinukuha sa WORDS sa itaas.
-           # -----------------------------------------------------------
            dict = tagList(
              div(class = "card",
                  div(class = "sec-tag", "Ikatlong Bahagi"),
                  h2("Ang Diksiyonaryo: Maikling Introduksyon"),
                  div(class = "guide-note", strong("Panuto sa Nilalaman: "),
                      "Maikling introduksyon sa pagbuo ng diksiyonaryo bago i-present ang 20 nakalap na salita (100 o higit pang salita)."),
-                 # --- I-EDIT MULA RITO ---
                  p("Ang bahaging ito ay naglalaman ng kalipunan ng mga neologismong nakalap at sinuri ng aming pangkat. Bawat salita ay nilapatan ng masusing pagsusuring lingguwistiko at kultural—kabilang ang bahagi ng pananalita, etimolohiya, kahulugan sa Filipino at Ingles, suring-kultural, at aktwal na gamit sa pangungusap—upang higit na maunawaan ang konteksto ng paggamit nito sa kasalukuyang lipunang Pilipino."),
-                 p("[Maaaring dagdagan pa ng isang maikling talata upang umabot sa 100 o higit pang salita...]")
-                 # --- HANGGANG DITO ---
-             ),
+                 p("[Maaaring dagdagan pa ng isang maikling talata upang umabot sa 100 o higit pang salita...]")),
              div(class = "card", h2("Salita ng Araw"), wcard(wotd(), TRUE)),
              div(class = "card",
                  div(style = "display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;",
@@ -493,7 +569,6 @@ server <- function(input, output, session) {
              div(class = "card", h2("Salain Ayon sa Uri ng Salita"), lapply(BAHAGI, function(b) chip(b, paste0("pos:", b)))),
              div(class = "card", h2("Salain Ayon sa Kategorya / Larangan"), lapply(KATEGORYA, function(k) chip(k, paste0("cat:", k))))),
            
-           # ANYONG TALAHANAYAN NG DIKSIYONARYO (Awtomatikong nabubuo mula sa WORDS)
            table = div(class = "card",
                        div(class = "sec-tag", "Ikatlong Bahagi — Anyong Talahanayan"),
                        h2("Buong Listahan ng mga Salita"),
@@ -517,14 +592,14 @@ server <- function(input, output, session) {
                     wordlist(ALL_WORDS[toupper(substr(ALL_WORDS, 1, 1)) == toupper(letter())])),
            list = div(class = "card", h2(flt()), wordlist(results())),
            
-           # INDIBIDWAL NA ENTRY NG SALITA (Awtomatikong ipinapakita ang bawat salita sa WORDS)
            entry = {
              e <- WORDS[[cur()]]
+             safe_w <- gsub("'", "\\\\'", e$salita)
              div(class = "card",
                  tags$a(href = "#", class = "btn-w", onclick = go("nav", "dict"), "← Bumalik sa Diksiyonaryo"),
                  div(class = "hw", e$salita), div(class = "syl", e$pantig),
                  p(span(class = "ipa", e$ipa),
-                   tags$button(class = "btn-w", onclick = sprintf("bigkas('%s')", e$salita), "🔊 Pakinggan"),
+                   tags$button(class = "btn-w", onclick = sprintf("bigkas('%s')", safe_w), "🔊 Pakinggan"),
                    tags$button(class = "btn-w", onclick = go("fav", as.character(runif(1))),
                                if (cur() %in% favs()) "★ Alisin sa Paborito" else "☆ Idagdag sa Paborito")),
                  span(class = "pos", e$bahagi), span(class = "chip", e$kategorya),
@@ -538,72 +613,40 @@ server <- function(input, output, session) {
                  h3("Kasalungat"),      if (length(e$ant)) lapply(e$ant, function(s) if (s %in% ALL_WORDS) wlink(s, "chip") else span(class = "chip", s)) else em("—"))
            },
            
-           # -----------------------------------------------------------
-           # IKAAPAT NA BAHAGI: SURING-KULTURAL (800–1,000 salita)
-           # GABAY: Magdagdag ng maraming p("...") para sa bawat talata ng sanaysay.
-           # -----------------------------------------------------------
            kultural = div(class = "card",
                           div(class = "sec-tag", "Ikaapat na Bahagi"),
                           h2("Suring-Kultural"),
                           div(class = "guide-note", strong("Panuto sa Nilalaman: "),
                               "Isang sanaysay (800–1,000 salita) na nag-uugnay sa mga salitang nahanap sa kasalukuyang kalagayan ng lipunang Pilipino."),
-                          # --- I-EDIT MULA RITO ---
                           p("[Talata 1: Panimula ng Suring-Kultural...]"),
                           p("[Talata 2: Pagsusuri sa mga salitang may kaugnayan sa Social Media at Teknolohiya...]"),
                           p("[Talata 3: Pagsusuri sa wika ng kabataan, LGBTQ+, at antas ng lipunan...]"),
-                          p("[Talata 4: Paglalagom ng sanaysay...]")
-                          # --- HANGGANG DITO ---
-           ),
+                          p("[Talata 4: Paglalagom ng sanaysay...]")),
            
-           # -----------------------------------------------------------
-           # IKALIMANG BAHAGI: KONKLUSYON
-           # GABAY: Ilagay ang maikling paglalagom ng mga natuklasan.
-           # -----------------------------------------------------------
            konklusyon = div(class = "card",
                             div(class = "sec-tag", "Ikalimang Bahagi"),
                             h2("Konklusyon"),
                             div(class = "guide-note", strong("Panuto sa Nilalaman: "),
                                 "Maikling konklusyon ukol sa mga natuklasan mula sa binuong diksiyonaryo."),
-                            # --- I-EDIT MULA RITO ---
                             p("[Ilagay rito ang unang talata ng Konklusyon...]"),
-                            p("[Ilagay rito ang huling talata ng Konklusyon...]")
-                            # --- HANGGANG DITO ---
-           ),
+                            p("[Ilagay rito ang huling talata ng Konklusyon...]")),
            
-           # -----------------------------------------------------------
-           # IKAANIM NA BAHAGI: APENDIKS (Patunay ng Crowdsourcing)
-           # GABAY SA PAGLALAGAY NG SCREENSHOT:
-           # 1. Ilagay ang screenshot sa folder na "www/" (hal. "survey1.png")
-           # 2. Alisin ang "#" sa unahan ng tags$img(...) sa ibaba at palitan ang filename.
-           # -----------------------------------------------------------
            apendiks = div(class = "card",
                           div(class = "sec-tag", "Ikaanim na Bahagi"),
                           h2("Apendiks: Patunay ng Crowdsourcing"),
                           div(class = "guide-note", strong("Panuto sa Nilalaman: "),
                               "Mga screenshot ng survey (Google Forms), polls, o posts bilang ebidensya ng pakikilahok ng komunidad."),
-                          # --- I-EDIT MULA RITO ---
                           p("Narito ang mga patunay ng aming pangangalap ng datos mula sa Google Forms at social media polls:"),
-                          # Alisin ang "#" sa susunod na linya kapag may screenshot na sa www/ folder:
-                          # tags$img(src = "survey1.png", style = "max-width:100%; border:2px solid #c8903a; border-radius:6px; margin:10px 0;"),
-                          p("[Maaari ring maglagay ng link sa Google Form o buod ng mga sagot dito...]")
-                          # --- HANGGANG DITO ---
-           ),
+                          p("[Maaari ring maglagay ng link sa Google Form o buod ng mga sagot dito...]")),
            
-           # -----------------------------------------------------------
-           # IKAPITONG BAHAGI: SANGGUNIAN (APA 7th Edition) + AI DISCLOSURE
-           # GABAY: Kopyahin ang tags$li("...") para sa bawat sanggunian.
-           # -----------------------------------------------------------
            sanggunian = div(class = "card",
                             div(class = "sec-tag", "Ikapitong Bahagi"),
                             h2("Sanggunian (APA 7th Edition)"),
                             div(class = "guide-note", strong("Panuto sa Nilalaman: "),
                                 "Itala ang lahat ng sangguniang ginamit (journal article, aklat, balita, dokumentaryo, panayam, atbp.) gamit ang APA Format 7th Edition."),
-                            # --- I-EDIT MULA RITO ---
                             tags$ul(class = "apa-list",
                                     tags$li("Apelyido, I. N. (Taon). Pamagat ng aklat o artikulo. Tagapaglathala / URL."),
-                                    tags$li("Apelyido, I. N. (Taon). Pamagat ng ikalawang sanggunian. Tagapaglathala / URL.")
-                            ),
-                            # --- HANGGANG DITO ---
+                                    tags$li("Apelyido, I. N. (Taon). Pamagat ng ikalawang sanggunian. Tagapaglathala / URL.")),
                             hr(),
                             h3("Paghahayag ng Paggamit ng AI (AI Disclosure)"),
                             p("Alinsunod sa Etika at Integridad ng Pananaliksik, ipinapahayag ng mga may-akda na ang Artificial Intelligence (AI) ay ginamit lamang bilang pantulong sa pagbuo ng estruktura ng code (R Shiny) at pagpapakinis ng wika, habang ang pangangalap, pagpili, at pagsusuri ng mga datos ay isinagawa ng mga mag-aaral."))
