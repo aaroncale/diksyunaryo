@@ -268,9 +268,32 @@ html{font-size:var(--fs)}
 body{margin:0;background:radial-gradient(circle at top,var(--wood2),var(--wood));color:var(--ink);font-family:Georgia,'Times New Roman',serif}
 a{color:inherit}
 
-/* WELCOME / COVER SCREEN */
-.cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at center,#4b2916 0%,#1a0d06 100%);color:#fff3d6}
-.cover-box{max-width:650px;padding:48px 36px;border:4px double var(--gold);border-radius:16px;background:rgba(26,13,6,.75);box-shadow:0 16px 48px rgba(0,0,0,.75)}
+/* WELCOME / COVER SCREEN (Library Bookshelf Background) */
+.cover {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  color: #fff3d6;
+  background-color: #1a0d06;
+  background-image:
+    radial-gradient(circle at center, rgba(26, 13, 6, 0.35) 0%, rgba(14, 7, 3, 0.88) 100%),
+    url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220' viewBox='0 0 360 220'%3E%3Crect width='360' height='220' fill='%23160a04'/%3E%3Cg stroke='%230e0602' stroke-width='1.5'%3E%3Crect x='8' y='34' width='26' height='166' rx='2' fill='%23591f18'/%3E%3Crect x='11' y='52' width='20' height='3' fill='%23c8903a' stroke='none'/%3E%3Crect x='11' y='175' width='20' height='3' fill='%23c8903a' stroke='none'/%3E%3Crect x='35' y='24' width='30' height='176' rx='2' fill='%23233b28'/%3E%3Crect x='38' y='44' width='24' height='4' fill='%23c8903a' stroke='none'/%3E%3Crect x='38' y='52' width='24' height='2' fill='%23c8903a' stroke='none'/%3E%3Crect x='38' y='178' width='24' height='4' fill='%23c8903a' stroke='none'/%3E%3Crect x='66' y='40' width='24' height='160' rx='2' fill='%2378461c'/%3E%3Crect x='69' y='60' width='18' height='3' fill='%23e8cf9d' stroke='none'/%3E%3Crect x='91' y='28' width='32' height='172' rx='2' fill='%231e2c3d'/%3E%3Crect x='95' y='48' width='24' height='3' fill='%23c8903a' stroke='none'/%3E%3Crect x='95' y='176' width='24' height='3' fill='%23c8903a' stroke='none'/%3E%3Crect x='124' y='36' width='25' height='164' rx='2' fill='%234a2815'/%3E%3Crect x='127' y='54' width='19' height='3' fill='%23c8903a' stroke='none'/%3E%3Cg transform='rotate(-7 166 200)'%3E%3Crect x='154' y='34' width='25' height='166' rx='2' fill='%236b2c1a'/%3E%3Crect x='157' y='52' width='19' height='3' fill='%23c8903a' stroke='none'/%3E%3Crect x='157' y='174' width='19' height='3' fill='%23c8903a' stroke='none'/%3E%3C/g%3E%3Crect x='194' y='22' width='28' height='178' rx='2' fill='%238c683a'/%3E%3Crect x='198' y='42' width='20' height='3' fill='%232e1a10' stroke='none'/%3E%3Crect x='198' y='178' width='20' height='3' fill='%232e1a10' stroke='none'/%3E%3Crect x='223' y='38' width='26' height='162' rx='2' fill='%23421e2b'/%3E%3Crect x='226' y='56' width='20' height='3' fill='%23c8903a' stroke='none'/%3E%3Crect x='250' y='30' width='30' height='170' rx='2' fill='%23333b1e'/%3E%3Crect x='254' y='50' width='22' height='4' fill='%23c8903a' stroke='none'/%3E%3Crect x='254' y='176' width='22' height='4' fill='%23c8903a' stroke='none'/%3E%3Crect x='281' y='35' width='27' height='165' rx='2' fill='%235c3118'/%3E%3Crect x='284' y='55' width='21' height='3' fill='%23c8903a' stroke='none'/%3E%3Crect x='309' y='26' width='24' height='174' rx='2' fill='%232b3036'/%3E%3Crect x='312' y='46' width='18' height='3' fill='%23c8903a' stroke='none'/%3E%3Crect x='334' y='40' width='22' height='160' rx='2' fill='%236e3219'/%3E%3C/g%3E%3Crect x='0' y='194' width='360' height='6' fill='rgba(0,0,0,0.65)'/%3E%3Crect x='0' y='200' width='360' height='20' fill='%233d2010'/%3E%3Crect x='0' y='200' width='360' height='3' fill='%236b3e20'/%3E%3Crect x='0' y='216' width='360' height='4' fill='%231a0d06'/%3E%3C/svg%3E\");
+  background-repeat: repeat;
+  background-size: 360px 220px;
+}
+.cover-box {
+  max-width: 650px;
+  padding: 48px 42px;
+  border: 4px double var(--gold);
+  border-radius: 16px;
+  background: rgba(24, 12, 5, 0.90);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.9), inset 0 0 24px rgba(200, 144, 58, 0.12);
+}
 .cover-logo{font-size:5rem;margin-bottom:12px;line-height:1}
 .cover-logo img{max-height:130px;margin-bottom:10px}
 .cover-title{font-size:3.2rem;letter-spacing:3px;margin:0 0 28px;color:#fff3d6;text-shadow:2px 2px 10px #000}
