@@ -2,56 +2,80 @@
 
 [![Live Web App](https://img.shields.io/badge/Live%20Web%20App-Posit%20Connect%20Cloud-blue?style=for-the-badge)](https://01a22b05-3ffe-212b-09dc-68684892b44d.share.connect.posit.cloud/)
 
-**Aklat-Salita** is an interactive R + Shiny Digital Lexicon developed for **WIKA 1 (Section B1)**. It documents contemporary Filipino neologisms—newly coined terms, borrowed words adapted into Filipino usage, and older words given new meanings in the context of technology, internet culture, and modern Philippine society[cite: 2].
+Ang **Aklat-Salita** ay isang interaktibong **R + Shiny Digital Lexicon** na binuo bilang kahingian sa kursong **WIKA 1 (Seksyon B1)**. Itinatala at sinusuri nito ang 20 kontemporaryong neologismo sa wikang Filipino—mga bagong likhang salita, mga hiram na salitang inangkop sa gamit ng mga Pilipino, at mga lumang salitang binigyan ng panibagong kahulugan sa konteksto ng teknolohiya, kultura sa internet, at makabagong lipunang Pilipino.
 
-🔗 **Live Web Application:** [https://01a22b05-3ffe-212b-09dc-68684892b44d.share.connect.posit.cloud/](https://01a22b05-3ffe-212b-09dc-68684892b44d.share.connect.posit.cloud/)
+🔗 **Live na Website:** [https://01a22b05-3ffe-212b-09dc-68684892b44d.share.connect.posit.cloud/](https://01a22b05-3ffe-212b-09dc-68684892b44d.share.connect.posit.cloud/)
 
 ---
 
-## 👥 Mga May-Akda (Authors)
-* **Cale, Aaron Cohen**
-* **Sta. Romana, Maria Mikaella**
-* **Aggabao, May Richie**
-* **Kurso at Seksyon:** WIKA 1 - B1
+## 👥 Mga May-Akda
+- **Cale, Aaron Cohen**
+- **Sta. Romana, Maria Mikaella**
+- **Aggabao, May Richie**
+- **Kurso at Seksyon:** WIKA 1 - B1
 
 ---
 
 ## 🧭 Gabay sa Paggamit ng Website (User Manual)
 
-### 1. Panimulang Pahina (Welcome / Cover Screen)
-* Upon opening the live link, users are greeted with the **Aklat-Salita** cover screen displaying the website logo and title.
-* Click **"Magpatuloy →"** to enter the main dictionary interface.
-* Clicking the **Aklat-Salita** logo in the top-left navigation bar at any time returns you to the cover screen.
+### 1. Panimulang Pahina (Cover Screen)
+- Pagbukas ng website, sasalubungin ang bisita ng pambungad na pahina ng **Aklat-Salita** na may temang silid-aklatan (*bookshelf*), kasama ang logo at pamagat ng proyekto.
+- Pindutin ang buton na **"Magpatuloy →"** upang makapasok sa pangunahing diksiyonaryo.
+- Maaaring pindutin ang logo ng **Aklat-Salita** sa kaliwang itaas na bahagi anumang oras upang bumalik sa panimulang pahina.
 
 ### 2. Pangunahing Menu (7 Bahagi ng Papel)
-The top navigation bar organizes the project following the academic structure of the study[cite: 3, 4]:
-* **I. Introduksyon:** Background on language as a dynamic social phenomenon and the importance of documenting neologisms[cite: 2, 3].
-* **II. Metodolohiya:** Data-gathering process (crowdsourcing via Google Forms, social media polls) and linguistic/cultural analysis criteria[cite: 2, 3].
-* **III. Ang Diksiyonaryo:** The main interactive lexicon featuring a brief introduction, **Salita ng Araw** (Word of the Day), alphabetical **Hanay A–Z** index, category/part-of-speech filters, and a full **Anyong Talahanayan** (Table View)[cite: 3].
-* **IV. Suring-Kultural:** In-depth cultural analysis connecting the collected neologisms to contemporary Filipino society[cite: 3].
-* **V. Konklusyon:** Summary of findings and implications for the study of the Filipino language[cite: 3].
-* **VI. Apendiks:** Crowdsourcing documentation and survey screenshots.
-* **VII. Sanggunian:** References formatted in APA 7th Edition and the project's AI Disclosure statement[cite: 4].
+Nakaayos ang menu sa itaas na bahagi batay sa pitong akademikong bahagi ng pananaliksik:
+- **I. Introduksyon:** Pagtalakay sa wika bilang buhay at dinamikong penomenon at ang kahalagahan ng pagtatala ng mga neologismo sa lipunan.
+- **II. Metodolohiya:** Proseso ng pangangalap ng datos (*crowdsourcing* gamit ang Google Forms at mga poll sa social media) at pamantayan sa pagsusuring lingguwistiko at kultural.
+- **III. Ang Diksiyonaryo:** Ang pangunahing interaktibong leksikon na naglalaman ng maikling introduksyon, **Salita ng Araw**, alpabetikong talatuntunan (**A–Z**), pagsala ayon sa **Uri ng Salita** o **Kategorya**, at ang **Anyong Talahanayan** ng lahat ng 20 salita.
+- **IV. Suring-Kultural:** Malalimang pagsusuring kultural na nag-uugnay sa mga nakalap na neologismo sa kasalukuyang kalagayan ng lipunang Pilipino.
+- **V. Konklusyon:** Paglalagom ng mga natuklasan at implikasyon nito sa pag-aaral at pag-unlad ng wikang Filipino.
+- **VI. Apendiks:** Mga patunay ng *crowdsourcing* at mga screenshot mula sa isinagawang sarbey.
+- **VII. Sanggunian:** Talaan ng mga sangguniang nakaayos sa **APA 7th Edition** at ang pahayag ng paghahayag sa paggamit ng AI (*AI Disclosure*).
 
-### 3. Paghahanap at Pagbabasa ng mga Salita (Searching & Reading Entries)
-* **Search Bar:** Type any word or keyword in the search box (with live auto-complete). Toggle between **Eksaktong salita** (exact word match) and **Hanapin sa kahulugan** (search inside Filipino/English definitions).
-* **Word Entry View:** Clicking any word opens its full linguistic profile:
-  * Syllabication (*Pagpapantig*) and International Phonetic Alphabet (*IPA*)
-  * **🔊 Pakinggan:** Browser-based text-to-speech pronunciation (`fil-PH`)
-  * **☆ Idagdag sa Paborito:** Bookmark words to your session's **Mga Paborito** sidebar
-  * Visual illustration / image
-  * Etymology (*Etimolohiya*), Filipino & English definitions, Cultural Analysis (*Suring-Kultural*), Example Sentence (*Gamit sa Pangungusap*), Synonyms (*Kasingkahulugan*), and Antonyms (*Kasalungat*)[cite: 2, 3]
-* **Sidebar Tools:** Quickly jump to a **Random na Salita**, view **Mga Huling Hinanap** (Recently Viewed), toggle **Madilim na Mode** (Dark Mode), or adjust font size (**A−** / **A+**).
+### 3. Paghahanap at Pagbabasa ng mga Salita
+- **Search Bar:** Mag-type ng salita o susing-salita sa kahon ng paghahanap (may awtomatikong *auto-complete*). Maaaring pumili sa pagitan ng **Eksaktong salita** o **Hanapin sa kahulugan** (paghahanap sa loob ng depinisyon sa Filipino at Ingles).
+- **Indibidwal na Pahina ng Salita:** Kapag pinindot ang alinmang salita, lilitaw ang buong pagsusuri nito:
+  - Pagpapantig at Transkripsiyong Ponetiko (*IPA*)
+  - **🔊 Pakinggan:** Pagbigkas ng salita gamit ang *Web Speech API* (`fil-PH` Filipino voice)
+  - **☆ Idagdag sa Paborito:** Pag-save ng mahahalagang salita sa listahan ng **Mga Paborito** sa sidebar
+  - Larawan o ilustrasyon ng salita
+  - **Etimolohiya** (pinagmulan), **Kahulugan** sa Filipino at Ingles, **Suring-Kultural**, **Gamit sa Pangungusap**, **Kasingkahulugan**, at **Kasalungat**
+- **Mga Kasangkapan sa Sidebar:** Maaaring pumili ng **Random na Salita**, tingnan ang **Mga Huling Hinanap**, magpalit sa **Madilim na Mode** (*Dark Mode*), o baguhin ang laki ng titik (**A−** / **A+**).
 
 ---
 
-## 📁 Istraktura ng Repository (Folder Structure)
+## 💻 Paano Patakbuhin at I-deploy
+
+### Lokal na Pagpapatakbo (R / RStudio)
+1. I-clone o i-download ang repository na ito.
+2. Buksan ang **R** o **RStudio** at tiyaking naka-install ang `shiny` package:
+   ```r
+   install.packages("shiny")
+   ```
+3. Buksan ang `app.R` sa RStudio at pindutin ang **"Run App"**, o patakbuhin sa R Console:
+   ```r
+   shiny::runApp("app.R")
+   ```
+
+### Pag-update sa Posit Connect Cloud
+- Kung magdaragdag ng mga bagong R package, i-update ang `manifest.json` sa pamamagitan ng pagtakbo ng `rsconnect::writeManifest()` sa R Console at i-push ang mga pagbabago sa GitHub upang awtomatikong mag-redeploy ang app sa Posit Connect Cloud.
+
+---
+
+## 📁 Istraktura ng Repository
 
 ```text
 diksyunaryo/
-├── app.R            # Pangunahing R Shiny application (UI, Server, at Datos ng mga Salita)
+├── app.R            # Pangunahing R Shiny application (UI, Server, at Datos ng 20 Salita)
 ├── manifest.json    # Deployment manifest para sa Posit Connect Cloud
-├── README.md        # User manual at gabay sa proyekto
-└── www/             # Folder para sa lahat ng larawan (images, logo, screenshots)
+├── README.md        # Kumpletong user manual at gabay sa proyekto
+└── www/             # Folder para sa lahat ng larawan (logo, larawan ng salita, screenshots)
     ├── marites.png
     └── ...
+```
+
+---
+
+## 📄 Pagkilala
+© 2026 Cale, Aaron Cohen | Sta. Romana, Maria Mikaella | Aggabao, May Richie (WIKA 1 - B1). Binuo bilang kahingian sa kursong WIKA 1.
