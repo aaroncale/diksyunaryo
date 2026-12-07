@@ -372,11 +372,22 @@ chip <- function(label, val, aria_prefix = "Salain ayon sa") {
 }
 
 word_media <- function(e, thumb = FALSE) {
-  fname <- paste0(gsub("[^a-z0-9]+", "_", tolower(e$salita)), ".jpg")
-  if (!is.null(e$img) && nzchar(e$img)) {
+  base <- gsub("[^a-z0-9]+", "_", tolower(e$salita))
+  candidates <- unique(c(e$img, paste0(base, c(".png", ".jpg", ".jpeg", ".webp"))))
+  candidates <- candidates[!is.na(candidates) & nzchar(candidates)]
+  
+  found_img <- NULL
+  for (f in candidates) {
+    if (file.exists(file.path("www", f))) {
+      found_img <- f
+      break
+    }
+  }
+  
+  if (!is.null(found_img)) {
     div(
       class = if (thumb) "w-thumb" else "w-imgbox",
-      tags$img(src = e$img, alt = paste("Ilustrasyon para sa salitang", e$salita), loading = "lazy")
+      tags$img(src = found_img, alt = paste("Ilustrasyon para sa salitang", e$salita), loading = "lazy")
     )
   } else {
     div(
@@ -386,7 +397,7 @@ word_media <- function(e, thumb = FALSE) {
       span(`aria-hidden` = "true", "🖼️"),
       div(strong("Larawan: "), e$salita),
       if (!thumb) {
-        tags$small(paste0("Ilagay ang larawan sa www/", fname, " at itakda ang img = \"", fname, "\""))
+        tags$small(paste0("I-save ang larawan bilang www/", base, ".png upang awtomatikong lumabas dito."))
       }
     )
   }
