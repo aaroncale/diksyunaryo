@@ -73,7 +73,7 @@ brand_logo <- function(size = 110) {
   ', size))
 }
 
-# Interactive Mouse-Tracking Mama Avatar sa Itaas ng Diksiyonaryo
+# Interactive Mouse & Touch-Tracking Mama Avatar sa Itaas ng Diksiyonaryo
 mama_interactive_header <- function(left_word, right_word = NULL) {
   sub_msg <- if (!is.null(right_word)) {
     sprintf("Sinusuri ni Mama ang \"%s\" at \"%s\".", left_word, right_word)
@@ -87,7 +87,8 @@ mama_interactive_header <- function(left_word, right_word = NULL) {
       id = "mama-avatar-stage",
       class = "mama-avatar-stage",
       role = "img",
-      `aria-label` = "Ilustrasyon ng nanay na sumusunod ang mga mata sa galaw ng mouse",
+      `aria-label` = "Ilustrasyon ng nanay na sumusunod ang mga mata sa galaw ng mouse o daliri",
+      onclick = "pokeMama()",
       HTML('
         <svg id="mama-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 138" width="204" height="128" style="display:block; overflow:visible;">
           <defs>
@@ -117,7 +118,7 @@ mama_interactive_header <- function(left_word, right_word = NULL) {
           <!-- Neck -->
           <rect x="101" y="91" width="18" height="19" rx="7" fill="#c78355"/>
 
-          <!-- Head Group (Subtle Tilt Toward Mouse) -->
+          <!-- Head Group (Subtle Tilt Toward Mouse/Touch) -->
           <g id="mama-head-group">
             <!-- Hair Bun (Pusod) & Gold Payneta -->
             <circle cx="110" cy="24" r="19" fill="#1d1009"/>
@@ -144,13 +145,13 @@ mama_interactive_header <- function(left_word, right_word = NULL) {
             <ellipse cx="90" cy="74" rx="6.5" ry="3.8" fill="#d96b6b" opacity="0.28"/>
             <ellipse cx="130" cy="74" rx="6.5" ry="3.8" fill="#d96b6b" opacity="0.28"/>
 
-            <!-- Expressive Eyebrows (Animated on Hover / Mouse) -->
+            <!-- Expressive Eyebrows (Animated on Hover / Touch) -->
             <g id="mama-brows">
               <path id="mama-brow-l" d="M89 53 Q97 49 104 53" fill="none" stroke="#1d1009" stroke-width="2.2" stroke-linecap="round"/>
               <path id="mama-brow-r" d="M116 53 Q123 49 131 53" fill="none" stroke="#1d1009" stroke-width="2.2" stroke-linecap="round"/>
             </g>
 
-            <!-- Eyes (Sclera + Mouse-Tracking Pupils + Catchlight) -->
+            <!-- Eyes (Sclera + Pointer-Tracking Pupils + Catchlight) -->
             <g id="mama-eyes">
               <!-- Left Eye -->
               <ellipse cx="97" cy="62" rx="7.2" ry="5.2" fill="#fffdf8" stroke="#5c3820" stroke-width="1"/>
@@ -1019,29 +1020,33 @@ body:not(.app-entered) #main-shell { display: none; }
   position: relative;
   z-index: 10;
   user-select: none;
+  -webkit-user-select: none;
 }
 
 .mama-avatar-stage {
   cursor: pointer;
   transition: transform 0.2s ease;
   margin-bottom: -8px;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.mama-avatar-stage:hover {
+.mama-avatar-stage:hover,
+.mama-avatar-stage.is-poked {
   transform: translateY(-2px) scale(1.03);
 }
 
 #mama-head-group {
   transform-origin: 110px 72px;
-  transition: transform 0.12s ease-out;
+  transition: transform 0.14s ease-out;
 }
 
 #mama-brows {
   transition: transform 0.18s ease;
 }
 
-.mama-avatar-stage:hover #mama-brows {
-  transform: translateY(-2.5px);
+.mama-avatar-stage:hover #mama-brows,
+.mama-avatar-stage.is-poked #mama-brows {
+  transform: translateY(-2.8px);
 }
 
 .mama-keeper-caption {
@@ -2153,23 +2158,30 @@ if ('speechSynthesis' in window) {
   };
 }
 
-// 2. Mouse-Tracking Mama Avatar Eyes & Expression
-document.addEventListener('mousemove', function(e) {
+// 2. Desktop Mouse & Mobile Touch-Tracking Mama Avatar Eyes & Expression
+var mamaResetTimer = null;
+
+function updateMamaGaze(clientX, clientY, isTouch) {
   var svg = document.getElementById('mama-svg');
   if (!svg) return;
   var rect = svg.getBoundingClientRect();
   if (rect.width === 0 || rect.height === 0) return;
 
+  if (mamaResetTimer) {
+    clearTimeout(mamaResetTimer);
+    mamaResetTimer = null;
+  }
+
   var cx = rect.left + rect.width / 2;
   var cy = rect.top + rect.height * 0.45;
-  var dx = e.clientX - cx;
-  var dy = e.clientY - cy;
+  var dx = clientX - cx;
+  var dy = clientY - cy;
   var dist = Math.hypot(dx, dy);
   var angle = Math.atan2(dy, dx);
 
   // Pupil offset clamped inside eye sclera
-  var maxR = 2.6;
-  var r = Math.min(maxR, dist / 95);
+  var maxR = 2.7;
+  var r = Math.min(maxR, dist / 85);
   var px = Math.cos(angle) * r;
   var py = Math.sin(angle) * r;
 
@@ -2178,21 +2190,74 @@ document.addEventListener('mousemove', function(e) {
   if (pL) pL.setAttribute('transform', 'translate(' + px.toFixed(2) + ',' + py.toFixed(2) + ')');
   if (pR) pR.setAttribute('transform', 'translate(' + px.toFixed(2) + ',' + py.toFixed(2) + ')');
 
-  // Subtle head tilt & brow reaction
+  // Subtle head tilt & nod toward pointer/finger
   var head = document.getElementById('mama-head-group');
   if (head) {
-    var tilt = Math.max(-4.5, Math.min(4.5, dx / 130));
-    var nod = Math.max(-2.5, Math.min(3.5, dy / 140));
-    head.setAttribute('transform', 'translate(' + (tilt * 0.4).toFixed(2) + ',' + (nod * 0.4).toFixed(2) + ') rotate(' + tilt.toFixed(2) + ' 110 72)');
+    var tilt = Math.max(-5, Math.min(5, dx / 115));
+    var nod = Math.max(-3, Math.min(4, dy / 130));
+    head.setAttribute('transform', 'translate(' + (tilt * 0.45).toFixed(2) + ',' + (nod * 0.45).toFixed(2) + ') rotate(' + tilt.toFixed(2) + ' 110 72)');
   }
 
-  // Expressive smile curve deepens when cursor is close to Mama
+  // Expressive smile deepens when pointer or touch is near Mama
   var mouth = document.getElementById('mama-mouth');
   if (mouth) {
-    var smileDepth = dist < 170 ? 89.5 : 86.2;
+    var smileDepth = dist < 185 ? 89.8 : 86.4;
     mouth.setAttribute('d', 'M101 80 Q110 ' + smileDepth.toFixed(1) + ' 119 80');
   }
-}, { passive: true });
+
+  // On touch screens, gently return Mama's gaze toward the open dictionary after finger lifts
+  if (isTouch) {
+    mamaResetTimer = setTimeout(resetMamaGaze, 1600);
+  }
+}
+
+function resetMamaGaze() {
+  var pL = document.getElementById('mama-pupil-l');
+  var pR = document.getElementById('mama-pupil-r');
+  var head = document.getElementById('mama-head-group');
+  var mouth = document.getElementById('mama-mouth');
+  if (pL) pL.setAttribute('transform', 'translate(0, 1.1)');
+  if (pR) pR.setAttribute('transform', 'translate(0, 1.1)');
+  if (head) head.setAttribute('transform', 'translate(0, 0) rotate(0 110 72)');
+  if (mouth) mouth.setAttribute('d', 'M101 80 Q110 86.5 119 80');
+}
+
+function pokeMama() {
+  var stage = document.getElementById('mama-avatar-stage');
+  var mouth = document.getElementById('mama-mouth');
+  if (stage) {
+    stage.classList.add('is-poked');
+    if (mouth) mouth.setAttribute('d', 'M101 80 Q110 91 119 80');
+    setTimeout(function() {
+      stage.classList.remove('is-poked');
+      if (mouth) mouth.setAttribute('d', 'M101 80 Q110 86.5 119 80');
+    }, 650);
+  }
+}
+
+// Unified Pointer Events + Touch Fallback for Mobile Browsers
+if (window.PointerEvent) {
+  document.addEventListener('pointermove', function(e) {
+    updateMamaGaze(e.clientX, e.clientY, e.pointerType === 'touch' || e.pointerType === 'pen');
+  }, { passive: true });
+  document.addEventListener('pointerdown', function(e) {
+    updateMamaGaze(e.clientX, e.clientY, e.pointerType === 'touch' || e.pointerType === 'pen');
+  }, { passive: true });
+} else {
+  document.addEventListener('mousemove', function(e) {
+    updateMamaGaze(e.clientX, e.clientY, false);
+  }, { passive: true });
+  document.addEventListener('touchstart', function(e) {
+    if (e.touches && e.touches.length > 0) {
+      updateMamaGaze(e.touches[0].clientX, e.touches[0].clientY, true);
+    }
+  }, { passive: true });
+  document.addEventListener('touchmove', function(e) {
+    if (e.touches && e.touches.length > 0) {
+      updateMamaGaze(e.touches[0].clientX, e.touches[0].clientY, true);
+    }
+  }, { passive: true });
+}
 
 // 3. Two-Page Diksiyonaryo Fold Transition
 function turnDiksiyonaryo(dir, val) {
@@ -2432,8 +2497,7 @@ ui <- fluidPage(
       div(
         class = "cover-stats",
         span("20 Makabagong Entri"),
-        span("Pagbigkas at Ponetika"),
-        span("14 Batis na Dokumentasyon")
+        span("Pagbigkas at Ponetika")
       ),
       tags$button(
         type = "button",
