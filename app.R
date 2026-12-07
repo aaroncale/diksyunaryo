@@ -1,5 +1,5 @@
 # =====================================================================
-# DIKSIYONARYO NG MGA BAGONG SALITA  -  R + Shiny (Upgraded Edition)
+# DIKSIYONARYO NG MGA BAGONG SALITA  -  R + Shiny (Pinal na Edisyon)
 # Batay sa Panuto ng WIKA 1: Pagbuo ng Diksiyonaryo (Option A: Digital Lexicon)
 #
 # PAANO PATAKBUHIN ANG APP:
@@ -21,7 +21,7 @@ AUTHOR      <- "Cale, Aaron Cohen | Sta. Romana, Maria Mikaella | Aggabao, May R
 YEAR        <- format(Sys.Date(), "%Y")
 
 # =====================================================================
-# [BAHAGI 2] DATOS NG 20 SALITA
+# [BAHAGI 2] DATOS NG 20 SALITA (MULA SA NEW WORDS.PDF)
 # =====================================================================
 W <- function(salita, pantig, ipa, bahagi, kategorya, kahulugan, english,
               halimbawa, syn = character(), ant = character(), etimolohiya, kultura, img = NULL) {
@@ -34,204 +34,203 @@ W <- function(salita, pantig, ipa, bahagi, kategorya, kahulugan, english,
 
 WORDS <- list(
   # --- SALITA #1 ---
-  W("marites", "ma·ri·tes", "/maˈɾites/", "Pangngalan (Noun)", "Social Media",
-    c("Isang tao na mahilig sumagap at magkalat ng mga balita o usap-usapan tungkol sa ibang tao o pangyayari."),
-    c("A person fond of gathering and spreading gossip."),
-    "Sa kulturang Pilipino, ang terminong marites ay naging simbolo ng mabilis na pagdaloy ng impormal na balita sa loob ng isang komunidad.",
-    c("tsismosa", "tsismoso"), c("tahimik"),
-    "Pinagsamang pangalan ('Mare, ano ang latest?') na madalas ikabit sa mga tsismosa; naging tanyag sa social media noong pandemya.",
-    "Sinasalamin nito ang hilig ng mga Pilipino sa pakikipagkapwa-tao, ngunit sa isang distortadong paraan na pinalala ng bilis ng impormasyon sa internet.",
-    img = "marites.png"),
+  W("ngani", "nga·ni", "/ˈŋaniʔ/", "Kataga (Particle)", "Ekspresyon",
+    c("Katagang pangdiin o pampalakas sa katotohanan ng isang pahayag; katumbas ng 'talaga' o 'nga'."),
+    c("An emphatic particle meaning 'indeed', 'really', or 'exactly'."),
+    "Conrad: \"Okay lang ba si JB?\" Egoy: \"Umiiyak ngani yung tao.\"",
+    c("nga", "kaya nga", "talaga"), c("hindi", "di nga"),
+    "Nagmula sa katagang Bikolano at sinaunang anyo sa Pilipinas na 'ngani' (nani), na may kahulugang 'talaga' o 'nga', at lumaganap sa TikTok at usapang online.",
+    "Sinasalamin nito ang pagpasok ng mga rehiyonal na kataga sa pambansang diskurso ng kabataan, kung saan nagiging paraan ito ng pagdiin ng punto at pagpapakita ng pagkakakilanlang lokal sa digital na espasyo.",
+    img = NULL),
   
   # --- SALITA #2 ---
-  W("budol", "bu·dol", "/ˈbudol/", "Pangngalan / Pandiwa", "Pananalapi",
-    c("Panloloko o panghihikayat na bumili ng bagay na hindi naman kailangan.",
-      "Impulsibong pagbili dahil sa panghihikayat."),
-    c("A scam; or an impulse purchase driven by persuasion."),
-    "Naibili ako ng bag; na-budol ako ng online seller.",
-    c("loko", "lansi"), c("tapat"),
-    "Mula sa 'budol-budol gang'; muling sumikat sa online selling at 'budol finds'.",
-    "Nagpapakita ng impluwensiya ng online shopping at ng bahagyang pagtanggap sa pagkonsumo bilang libangan.",
+  W("omsim", "om·sim", "/ˈomsim/", "Pandamdam (Interjection)", "Ekspresyon",
+    c("Pahayag ng lubos na pagsang-ayon; katumbas ng 'eksakto' o 'tama'."),
+    c("Exactly; that's right."),
+    "Mei: \"Pagod ka na ba, Mei?\" AC: \"Omsim!\"",
+    c("tama", "eksakto", "tumpak"), c("mali", "hindi"),
+    "Binaligtad na pantig (tadbaliks) ng salitang 'mismo' (mis-mo -> om-sim) na unang hiniram mula sa wikang Espanyol.",
+    "Nagpapakita ito ng patuloy na sigla ng tradisyonal na pagbabaligtad ng pantig sa urban na kabataan at magbabarkada bilang pabiro ngunit matibay na pagpapatunay sa sinabi ng kausap.",
     img = NULL),
   
   # --- SALITA #3 ---
-  W("ghosting", "gho·sting", "/ˈɡoʊstɪŋ/", "Pangngalan (Noun)", "Relasyon",
-    c("Biglang pagputol ng komunikasyon nang walang paliwanag."),
-    c("Suddenly ending all communication with someone without explanation."),
-    "Na-ghosting siya ng kausap niya sa dating app.",
-    c("pagtalikod", "pag-iwas"), c("pakikipag-usap"),
-    "Hiram mula sa Ingles na 'ghost' (multo); inangkop bilang 'na-ghost' at 'nag-ghost'.",
-    "Naglalarawan ng bagong anyo ng pakikipagrelasyon sa digital na panahon.",
+  W("keri", "ke·ri", "/ˈkɛɾi/", "Pandiwa / Pang-uri", "Kultura",
+    c("Kakayahang harapin, gawin, o pagtagumpayan ang isang gawain o pagsubok; pagpayag na katumbas ng 'kaya' o 'sige'."),
+    c("Can handle it; manageable or doable."),
+    "Hindi na lang ako magpupuyat nang sobra, keri naman ata ang pagsusulit basta may stock knowledge.",
+    c("kaya", "sige", "game"), c("di kaya", "suko"),
+    "Isinafilipinong baybay (nativized spelling) ng salitang Ingles na 'carry' (dalhin o kayanin) na umusbong mula sa Swardspeak.",
+    "Kumakatawan sa katatagan at positibong disposisyon ('kakayanin') ng mga manggagawa, komunidad ng LGBTQ+, at mga mag-aaral sa gitna ng mabibigat na gawain at hamon.",
     img = NULL),
   
   # --- SALITA #4 ---
-  W("flex", "flex", "/flɛks/", "Pandiwa (Verb)", "Social Media",
-    c("Ipagmalaki o ipakita ang tagumpay o ari-arian."),
-    c("To show off one's possessions or achievements."),
-    "Nag-flex siya ng bagong sapatos sa kaniyang story.",
-    c("magyabang", "ipagmalaki"), c("magpakumbaba"),
-    "Mula sa Ingles na 'flex' (pag-igting ng kalamnan).",
-    "Nagpapakita ng kultura ng pagpapakitang-gilas sa social media.",
+  W("OA", "O·A", "/ˈoʊ ˈeɪ/", "Pang-uri (Adjective)", "Social Media",
+    c("Labis-labis na pagkilos, reaksiyon, o pagpapakita ng damdamin na lampas sa hinihingi ng sitwasyon."),
+    c("Over the top; exaggerated; melodramatic."),
+    "Ang OA naman ni Jann, sabi niya bagsak daw siya sa exam pero biglang topnotcher pala siya!",
+    c("sobra", "exaggerated", "ma-drama"), c("sapat", "tama lang", "kalmado"),
+    "Akronim mula sa pariralang Ingles na 'Over Acting' na naging bahagi na ng pang-araw-araw na bokabularyong Filipino.",
+    "Ginagamit bilang panlipunang puna o pabirong pagtutol sa labis na reaksiyon ng kapwa, lalo na sa mga talakayan sa social media at pangkatang chat.",
     img = NULL),
   
   # --- SALITA #5 ---
-  W("alt-account", "alt-ak·awnt", "/ɔlt əˈkaʊnt/", "Pangngalan (Noun)", "Social Media",
-    c("Pangalawang account na ginagamit nang hiwalay sa pangunahing pagkakakilanlan."),
-    c("A secondary social media account used apart from one's main identity."),
-    "May alt-account siya para malayang magpahayag ng saloobin.",
-    c("alt", "second account"), c("main account"),
-    "Pinaikling 'alternate account'; pinaikli pa bilang 'alt'.",
-    "Sinasalamin ang pangangailangan sa privacy at pagpapahayag nang malaya.",
+  W("dogshow", "dog·show", "/ˈdɔɡʃoʊ/", "Pangngalan / Pang-uri", "Social Media",
+    c("Magulo, katawa-tawa, o nakakahiyang pangyayari; pagbibiro o pang-aasar nang sabay-sabay sa isang tao o sitwasyon."),
+    c("A chaotic, absurd, or embarrassing situation; playful collective roasting."),
+    "Parang naging dogshow na lang yung reporting namin kanina dahil walang gumana sa slides.",
+    c("kaguluhan", "gulo", "sirkus"), c("maayos", "organisado"),
+    "Mula sa tambalang salitang Ingles na 'dog show' na isinulat nang magkadikit; sumikat noong 2021 sa pamamagitan ng content creator na si Sassa Gurl sa TikTok.",
+    "Ipinapakita nito kung paano ginagawang katatawanan ng mga millennial at Gen Z ang mga nakakahiyang karanasan upang maibsan ang tensiyon at kahihiyan.",
     img = NULL),
   
   # --- SALITA #6 ---
-  W("hugot", "hu·got", "/ˈhuɡot/", "Pangngalan (Noun)", "Relasyon",
-    c("Madamdaming pahayag tungkol sa pag-ibig o buhay, madalas may halong biro."),
-    c("An emotional, often witty line about love or life."),
-    "Ang lakas ng hugot ng post niya tungkol sa breakup.",
-    c("damdamin"), c(),
-    "Lumang salita na 'hugot' (bunot) na nagkaroon ng bagong kahulugan sa pop culture.",
-    "Nagpapakita ng hilig ng Pilipino sa pagpapahayag ng damdamin sa pamamagitan ng biro.",
+  W("yarn", "yarn", "/jaɾn/", "Panghalip (Pronoun)", "Social Media",
+    c("Pabirong anyo ng panghalip na 'iyan' o 'yan' na may himig ng pang-aasar, pagkamangha, o sarkasmo."),
+    c("A playful, sarcastic variation of 'yan' (that)."),
+    "Jusko, ang ingay ng roommate ko kagabi sa banyo—singer yarn?",
+    c("yan", "iyan", "ganyan"), c("ito", "yun"),
+    "Baryasyon ng pinaikling pantukoy na 'yan' (mula sa 'iyan') kung saan pinahaba at ikinulot ang tunog ng titik 'r'.",
+    "Nagpapamalas ng malikhaing paglalaro sa ponolohiya ng Swardspeak at kultura ng internet upang magdagdag ng sarkasmo o humor sa simpleng tanong o puna.",
     img = NULL),
   
   # --- SALITA #7 ---
-  W("jowa", "jo·wa", "/ˈdʒowa/", "Pangngalan (Noun)", "Relasyon",
-    c("Kasintahan o karelasyon."),
-    c("Boyfriend, girlfriend, or partner."),
-    "Ipapakilala ko na ang jowa ko sa pamilya.",
-    c("kasintahan", "nobyo", "nobya"), c(),
-    "Karaniwang iniuugnay sa 'asawa' sa salitang bakla/Taglish.",
-    "Nagpapakita ng impluwensiya ng salitang kalye at ng wika ng LGBTQ+ sa popular na wika.",
+  W("maasim", "ma·a·sim", "/maˈʔasim/", "Pang-uri (Adjective)", "Kultura",
+    c("Naglalarawan sa tao, kilos, o estilo na hindi kaaya-aya, baduy, o nakakahiya sa paningin ng iba."),
+    c("Describes someone or something perceived as tacky, unkempt, or cringey."),
+    "Hindi ko bet yung lalaking iyon sa video, mukha siyang maasim dahil sa pinaggagagawa niya!",
+    c("cringe", "baduy", "corny"), c("sosyal", "fresh", "maayos"),
+    "Mula sa salitang-ugat na 'asim' (panlasa o amoy ng panis o pawis) na nagkaroon ng metaporikal na kahulugan sa social media.",
+    "Sumasalamin sa hayagang pamantayan at mapanghusgang biro ng kabataan online pagdating sa hitsura, tindig, at asal ng isang tao.",
     img = NULL),
   
   # --- SALITA #8 ---
-  W("charot", "cha·rot", "/tʃaˈɾot/", "Pandamdam (Interjection)", "Social Media",
-    c("Pahiwatig na biro lamang ang sinabi."),
-    c("An interjection meaning 'just kidding'."),
-    "Ako ang pinakamaganda, charot!",
-    c("biro lang"), c("seryoso"),
-    "Mula sa swardspeak; hango sa 'charing'.",
-    "Salamin ng malikhaing wika ng pamayanang LGBTQ+ na tinanggap ng karamihan.",
+  W("awit", "a·wit", "/ˈawɪt/", "Pandamdam (Interjection)", "Ekspresyon",
+    c("Bulalas ng pagkadismaya, panghihinayang, o pabirong pakikiramay sa kamalasan ng sarili o ng iba."),
+    c("Ouch; what a pity (expressing disappointment or sympathy at someone's bad luck)."),
+    "Awit, nakalimutan ko yung formula sa Neville's method habang nagsasagot ng exam!",
+    c("aray", "sayang", "kawawa"), c("buti nga", "congrats"),
+    "Pinagsamang bulalas na 'aw' at salitang 'sakit' ('aw, sakit' -> 'awit') na lumaganap mula sa gaming community patungo sa social media.",
+    "Nagpapakita ng mekanismo ng kabataang Pilipino na gawing magaan at katatawanan ang pagharap sa kabiguan, pagkakamali, o stress sa pag-aaral.",
     img = NULL),
   
   # --- SALITA #9 ---
-  W("awit", "a·wit", "/ˈawɪt/", "Pandamdam (Interjection)", "Social Media",
-    c("Ekspresyon ng panghihinayang, pagkadismaya, o pagkabigla sa hindi inaasahang pangyayari."),
-    c("An exclamation expressing disappointment, sympathy, or disbelief (from 'aw, sakit')."),
-    "Awit, hindi umabot ang sagot ko bago mag-close ang submission!",
-    c("sayang", "aray"), c("yehey"),
-    "Pinagsamang katagang 'aw' at 'sakit' na pinaikli bilang 'awit' sa gaming at internet slang.",
-    "Ipinapakita kung paano ginagawang magaan at mapagbiro ng kabataan ang pagharap sa kabiguan o stress.",
+  W("nugagawen", "nu·ga·ga·wen", "/nuɡaɡaˈwɛn/", "Pandamdam (Interjection)", "Social Media",
+    c("Pabirong tanong na nagpapahayag ng pagkalito, kawalan ng magagawa, o pagkabigla sa gitna ng isang sitwasyon."),
+    c("A colloquial, humorous contraction of 'What are we going to do now?'"),
+    "Nugagawen, miss ko na siya pero hindi pa rin siya nagre-reply :(",
+    c("ano na ngayon?", "anong gagawin natin?"), c("kaya natin 'to", "ayos lang"),
+    "Pinagsanib at pinaikling bigkas ng 'ano ang gagawin' na nilapatan ng hulaping '-en' sa halip na '-in'; lumaganap sa Facebook, X (Twitter), at TikTok noong 2021–2022.",
+    "Nagsisilbing ekspresyon ng kolektibong pagkalito o kawalan ng kontrol ng kabataan sa mga problema sa pag-ibig, akademya, at araw-araw na buhay.",
     img = NULL),
   
   # --- SALITA #10 ---
-  W("bardagulan", "bar·da·gu·lan", "/baɾdaˈɡulan/", "Pangngalan / Pandiwa", "Social Media",
-    c("Matinding sagutan, asaran, o palitan ng maaanghang na salita online o sa personal."),
-    c("A heated online argument, intense banter, or verbal clash."),
-    "Nagsimula na naman ang bardagulan sa comment section ng post.",
-    c("bangayan", "sagutan"), c("pagkakasundo"),
-    "Hango sa salitang balbal na 'bardagol' (malaki o marahas na galaw) na nilapian ng '-an'.",
-    "Sinasalamin nito ang kultura ng mainit ngunit madalas ay mapaglarong diskurso ng mga Pilipino sa social media.",
+  W("baks", "baks", "/baks/", "Pangngalan (Noun)", "Relasyon",
+    c("Magiliw na pantawag sa malapit na kaibigan o kasama, anuman ang kasarian nito."),
+    c("Friend; bestie (an affectionate term of address originating from queer slang)."),
+    "Laban lang tayo, baks, hanggang sa matapos natin ang lahat ng requirements!",
+    c("bes", "beh", "BFF", "kaibigan"), c("kaaway", "ibang tao"),
+    "Pinaikling anyo ng salitang 'bakla' na nagmula sa komunidad ng LGBTQ+ at tuluyang naging pangkaraniwang tawagan sa masa.",
+    "Nagpapatunay sa malakas na impluwensiya ng wikang LGBTQ+ sa pagpapalalim ng ugnayan at pagiging bukas ng pagkakaibigan sa lipunang Pilipino.",
     img = NULL),
   
   # --- SALITA #11 ---
-  W("bet", "bet", "/bɛt/", "Pang-uri / Pandiwa", "Kultura",
-    c("Gusto, type, o sinasang-ayunan; maaari ring tumukoy sa taong hinahangaan."),
-    c("Something or someone one likes, favors, or approves of."),
-    "Bet ko iyong disenyo ng poster na ginawa mo para sa exhibit.",
-    c("gusto", "type"), c("ayaw"),
-    "Mula sa Ingles na 'bet' (pusta); pinalawak ang kahulugan sa swardspeak bilang pagpili o pagkagusto.",
-    "Nagpapakita ng malikhaing pag-aangkop ng mga hiram na salitang Ingles sa pang-araw-araw na pagpapahayag ng panlasa.",
+  W("mamser", "mam·ser", "/ˈmamsɛɾ/", "Pangngalan (Noun)", "Kultura",
+    c("Magalang at neutral sa kasariang pantawag sa kustomer, kausap, o sinumang binabati."),
+    c("A gender-neutral honorific combining 'ma'am' and 'sir'."),
+    "Bili na po kayo ng mainit na kape at pandesal, mga mamser!",
+    c("ma'am/sir", "boss", "paps"), c("dayuhan"),
+    "Pinagsamang titulong Ingles na 'Ma'am' at 'Sir' na umusbong sa sektor ng serbisyo at pagtitinda sa Pilipinas upang mabilisang batiin ang sinuman.",
+    "Makabagong anyo ng tradisyonal na paggalang na 'po' at 'opo' na inklusibo sa kasarian at sumasalamin sa kultura ng magiliw na pakikitungo sa kapwa.",
     img = NULL),
   
   # --- SALITA #12 ---
-  W("chika", "chi·ka", "/ˈtʃika/", "Pangngalan / Pandiwa", "Kultura",
-    c("Kuwento, balita, o kaswal na kuwentuhan sa pagitan ng magkakaibigan."),
-    c("Casual chat, news, or lighthearted gossip."),
-    "Magkita tayo mamaya sa kapihan, marami akong chika sa iyo!",
-    c("kuwento", "balita"), c("lihim"),
-    "Mula sa Kastilang 'chica' (batang babae) na nagbago ng anyo sa swardspeak bilang pagkukuwento.",
-    "Nagpapatunay na ang kuwentuhan ay mahalagang bahagi ng pagpapatibay ng samahan ng mga Pilipino.",
+  W("atecco", "a·tec·co", "/aˈtɛko/", "Pangngalan (Noun)", "Social Media",
+    c("Malambing at pabirong panawag sa nakatatandang babae o kaibigang babae online."),
+    c("A playful, stylized spelling of 'ate ko' (my big sister or female friend)."),
+    "Ang ganda ni atecco, fresh na fresh siya palagi kahit sunod-sunod ang klase!",
+    c("ate", "sis", "ate ko"), c("kuya", "bunso"),
+    "Istiladong pagbaybay sa internet ng pariralang 'ate ko' gamit ang dobleng katinig ('atecco' o 'attecco') na pinasikat ng Gen Z sa TikTok.",
+    "Ipinapakita nito ang pagpapanatili ng paggalang at paglalambing sa nakatatandang babae habang binibigyan ito ng makabago at mapaglarong bihis sa social media.",
     img = NULL),
   
   # --- SALITA #13 ---
-  W("cramming", "cram·ming", "/ˈkɾamɪŋ/", "Pangngalan / Pandiwa", "Pag-aaral",
-    c("Pagmamadaling pag-aaral o paggawa ng proyekto ilang oras bago ang takdang oras."),
-    c("Rushing to study or finish academic work right before a deadline."),
-    "Halos hindi na kami natulog dahil sa cramming ng aming final paper.",
-    c("pagmamadali", "habol-oras"), c("paghahanda nang maaga"),
-    "Hiram mula mula sa Ingles na 'cram' (pagsisiksik ng impormasyon sa isip).",
-    "Inilalarawan nito ang karaniwang karanasan at presyur na kinakaharap ng mga mag-aaral sa kasalukuyang sistema ng edukasyon.",
+  W("charing", "cha·ring", "/tʃaˈɾɪŋ/", "Pandamdam (Interjection)", "Ekspresyon",
+    c("Katagang idinaragdag sa dulo ng pangungusap upang ipahiwatig na biro lamang ang sinabi."),
+    c("An interjection meaning 'just kidding' or 'only joking'."),
+    "Salamat sa libre ha, na-in love na ata ako sa'yo—charing!",
+    c("charot", "chareng", "joke lang", "eme"), c("seryoso", "totoo"),
+    "Isa sa mga klasikong salita sa Swardspeak o gay lingo na pinagmulan din ng mga baryasyong 'charot' at 'char'.",
+    "Nagsisilbing pananggalang o pampagaan ng loob upang makapagpahayag ng matapang o nakakahiya na damdamin nang hindi napapahiya.",
     img = NULL),
   
   # --- SALITA #14 ---
-  W("delulu", "de·lu·lu", "/dɛˈlulu/", "Pang-uri (Adjective)", "Social Media",
-    c("Pagkakaroon ng labis na pantasya o hindi makatotohanang pag-asa, lalo na sa pag-ibig o idolo."),
-    c("Delusional; holding onto unrealistic fantasies or daydreams."),
-    "Masyado na akong delulu sa kakaisip na mapapansin ako ng paborito kong artista.",
-    c("ilusyonada", "mapantasya"), c("makatotohanan"),
-    "Pinaikli at pina-cute na anyo ng Ingles na 'delusional' mula sa K-pop fan culture at TikTok.",
-    "Nagpapakita ng kamalayan ng kabataan sa sarili nilang pagpapantasya bilang paraan ng pagtakas sa stress.",
+  W("mema", "me·ma", "/ˈmɛma/", "Pang-uri / Pangngalan", "Social Media",
+    c("Pagsasalita o pagkokomento ng kahit ano lamang upang makisali sa usapan kahit walang sapat na batayan."),
+    c("Saying something trivial or baseless just for the sake of talking."),
+    "Huwag mo nang pansinin yung comment niya, halatang mema lang siya para mapansin.",
+    c("epal", "satsat", "pabida"), c("makabuluhan", "may saysay"),
+    "Akronim na nabuo mula sa unang pantig ng pariralang 'May Masabi' (me-ma).",
+    "Nagsisilbing kritikal na puna ng mga netizen laban sa mababaw na pakikisawsaw at pagkakalat ng walang-katuturang opinyon sa internet.",
     img = NULL),
   
   # --- SALITA #15 ---
   W("lodi", "lo·di", "/ˈlodi/", "Pangngalan / Pang-uri", "Kultura",
-    c("Taong hinahangaan dahil sa galing, talino, o husay sa isang larangan."),
-    c("An idol; someone admired for their skill, talent, or achievement."),
-    "Lodi talaga kita pagdating sa pagbuo ng mga program sa computer!",
-    c("idolo", "huwaran"), c("basher"),
-    "Binaligtad na pantig ng salitang 'idol' (i-dol -> lo-di), isang tradisyonal na estilo ng pagbubuo ng salitang balbal.",
-    "Buhay na patunay na nagpapatuloy pa rin ang klasikong tadbaliks (pagbabaligtad ng pantig) ng dekada '70 sa makabagong panahon.",
+    c("Taong hinahangaan dahil sa pambihirang galing, talino, o husay sa isang larangan."),
+    c("An idol; someone admired for exceptional skill, talent, or achievement."),
+    "Lodi talaga kita pagdating sa pagbuo ng mga program at web app sa R Shiny!",
+    c("idolo", "huwaran", "master"), c("basher", "kritiko"),
+    "Binaligtad na mga pantig ng salitang Ingles na 'idol' (i-dol -> lo-di), isang estilo ng pagbubuo ng salitang balbal.",
+    "Buhay na patunay na nagpapatuloy pa rin ang klasikong tadbaliks ng dekada '70 sa makabagong panahon bilang tanda ng paghanga sa kapwa.",
     img = NULL),
   
   # --- SALITA #16 ---
-  W("petmalu", "pet·ma·lu", "/pɛtˈmalu/", "Pang-uri (Adjective)", "Kultura",
-    c("Kamangha-mangha, napakahusay, o lubhang kahanga-hanga."),
-    c("Amazing, awesome, or extraordinarily impressive."),
-    "Petmalu ang naging pagtatanghal ng grupo nila sa patimpalak.",
-    c("malupit", "astig", "kahanga-hanga"), c("karaniwan"),
-    "Binaligtad na mga pantig ng salitang 'malupit' (ma-lu-pit -> pet-ma-lu).",
-    "Ipinapakita kung paano binabago ng kabataan ang negatibong salita ('malupit') tungo sa isang positibong papuri.",
+  W("petiks", "pe·tiks", "/ˈpɛtɪks/", "Pang-uri / Pandiwa", "Pag-aaral",
+    c("Pagpapahinga, pagpapaliban ng trabaho, o pagiging maluwag sa gawain nang walang pagmamadali."),
+    c("Taking it easy; slacking off or relaxing without pressure."),
+    "Petiks muna tayo ngayong weekend dahil katatapos lang ng midterms!",
+    c("chill", "relaks", "tamad"), c("abala", "subsob", "cramming"),
+    "Salitang balbal na lumaganap sa mga mag-aaral at manggagawa na tumutukoy sa kawalan ng mabigat na gawain o pagpapahinga.",
+    "Inilalarawan nito ang balanse sa pagitan ng matinding presyur sa akademya/trabaho at ang pangangailangan ng kabataan na magpahinga.",
     img = NULL),
   
   # --- SALITA #17 ---
-  W("sana all", "sa·na all", "/ˈsana ɔl/", "Pandamdam (Interjection)", "Social Media",
-    c("Pahayag ng paghanga o banayad na inggit na sana ay maranasan din ng lahat ang suwerte ng iba."),
-    c("An expression wishing that everyone could share the same good fortune."),
-    "May libreng bakasyon na naman sila—sana all!",
-    c("kainggit"), c(),
-    "Pinagsamang Tagalog na 'sana' at Ingles na 'all' (lahat), na sumikat sa mga meme sa Facebook.",
-    "Sinasalamin nito ang pagpapahalaga ng mga Pilipino sa pagkakapantay-pantay at ang magaan na pagtanggap sa tagumpay ng kapwa.",
+  W("budol", "bu·dol", "/ˈbudol/", "Pangngalan / Pandiwa", "Pananalapi",
+    c("Panghihikayat na bumili ng bagay na hindi naman kailangan; impulsibong paggastos dahil sa rekomendasyon o sale."),
+    c("An impulse purchase driven by persuasion, online reviews, or sales."),
+    "Napabili na naman ako ng mechanical keyboard—na-budol ako ng roommate ko!",
+    c("loko", "lansi", "impulsibong bili"), c("tipid", "wais"),
+    "Mula sa lumang terminong 'budol-budol' (panloloko) na nagkaroon ng mas magaan at pabirong kahulugan sa online shopping ('budol finds').",
+    "Nagpapakita ng impluwensiya ng e-commerce at TikTok affiliates sa kultura ng pagkonsumo ng mga Pilipino bilang libangan.",
     img = NULL),
   
   # --- SALITA #18 ---
-  W("sawi", "sa·wi", "/saˈwiʔ/", "Pang-uri (Adjective)", "Relasyon",
-    c("Bigo sa pag-ibig o dumaranas ng matinding lungkot dahil sa paghihiwalay."),
-    c("Heartbroken or unlucky in love."),
-    "Puro malulungkot na kanta ang pinapakinggan niya dahil sawi siya ngayon.",
-    c("bigo", "luhaan"), c("masaya", "mapalad"),
-    "Lumang salitang Tagalog na 'sawi' (malas/bigo) na muling pinasikat ng hugot culture sa internet.",
-    "Nagpapakita ng muling pagkabuhay ng mga malalalim na salitang Tagalog sa pamamagitan ng makabagong kultura ng pag-ibig.",
+  W("forda", "for·da", "/ˈfɔɾda/", "Pang-ukol (Preposition)", "Social Media",
+    c("Katagang ginagamit bago ang isang kilos o kalagayan upang bigyang-diin ang kasalukuyang ginagawa."),
+    c("A colloquial contraction of 'for the', used to introduce an action or mood."),
+    "Forda review na ang lahat dahil bukas na ang final exam sa WIKA 1!",
+    c("para sa", "todo"), c("hindi"),
+    "Pinaikling pagbigkas ng pariralang Ingles na 'for the' (hal. 'forda go', 'forda ferson') na sumikat sa TikTok noong 2022.",
+    "Sinasalamin nito ang malikhaing paghahalo ng Tagalog at Ingles (Taglish) ng Gen Z upang gawing mas masigla at dramatiko ang pagkukuwento ng pang-araw-araw na buhay.",
     img = NULL),
   
   # --- SALITA #19 ---
-  W("shuta", "shu·ta", "/ˈʃuta/", "Pandamdam / Pangngalan", "Social Media",
-    c("Banayad na bulalas ng pagkagulat, inis, o pagkamangha; tawag din sa malapit na kaibigan."),
-    c("A euphemistic exclamation of shock or frustration; also used affectionately among friends."),
-    "Shuta, nakalimutan kong dalhin ang ID ko sa campus!",
-    c("naku", "besh"), c(),
-    "Pinalambot na anyo ng isang mura sa Filipino upang maging katanggap-tanggap sa pampublikong usapan.",
-    "Ipinapakita nito ang pagiging malikhain ng mga Pilipino sa paglikha ng eupemismo upang makaiwas sa bulgar na pananalita.",
+  W("paldo", "pal·do", "/ˈpaldo/", "Pang-uri (Adjective)", "Pananalapi",
+    c("Pagkakaroon ng malaking kita, suwerte, o maraming nakuhang biyaya at pera."),
+    c("Making a huge profit; hitting the jackpot or earning a lot of money."),
+    "Paldo ang benta ng grupo namin sa bazaar dahil naubos lahat ng paninda!",
+    c("panalo", "kumita", "suwerte"), c("lugi", "talo", "bangkrap"),
+    "Salitang balbal na lumaganap sa gaming, live selling, at kabataan na nangangahulugang punong-puno ng kita o panalo.",
+    "Ipinapakita nito ang pagpapahalaga ng makabagong henerasyon sa diskarte, pagnenegosyo, at tagumpay sa pinansiyal na aspeto.",
     img = NULL),
   
   # --- SALITA #20 ---
-  W("umay", "u·may", "/ˈumaj/", "Pang-uri / Pandamdam", "Kultura",
-    c("Pagkasawa o pagkapagod sa paulit-ulit na nakikita, naririnig, o nararanasan."),
-    c("Feeling tired, bored, or fed up with something repetitive."),
-    "Nakaka-umay nang makita ang pare-parehong balita sa newsfeed araw-araw.",
-    c("sawa", "yamot"), c("sabik", "ganado"),
-    "Mula sa salitang Tagalog na 'umay' (pagkasawa sa mamantika o matamis na pagkain) na inilapat sa media at emosyon.",
-    "Naglalarawan ng pagkapagod ng mga mamamayan sa labis na impormasyon (information overload) sa digital age.",
+  W("gets", "gets", "/ɡɛts/", "Pandiwa (Verb)", "Pag-aaral",
+    c("Nauunawaan o nakukuha ang ibig sabihin ng sinasabi o itinuturo."),
+    c("Understood; to 'get' or grasp what someone is saying."),
+    "Hindi ko agad gets ang paliwanag ni Ma'am kanina, pero naintindihan ko na nang may halimbawa.",
+    c("nakukuha", "naiintindihan", "kuha"), c("nalilito", "di maiintindihan"),
+    "Hiram mula sa pandiwang Ingles na 'get' ('I get it') na inangkop sa pang-araw-araw na usapang Taglish.",
+    "Nagpapakita ng episyente at mabilisang komunikasyon ng mga mag-aaral sa loob at labas ng silid-aralan gamit ang Taglish.",
     img = NULL)
 )
 
@@ -243,6 +242,30 @@ KATEGORYA <- sort(unique(unlist(lapply(WORDS, `[[`, "kategorya"))))
 
 VIEWS <- new.env()
 for (n in ALL_WORDS) assign(n, 0L, envir = VIEWS)
+
+# Datos para sa Carousel sa Apendiks (Mga Screenshot ng Crowdsourcing)
+APENDIKS_SLIDES <- list(
+  list(
+    title = "Larawan 1: Pagkalap ng Datos sa TikTok Comments at Viral Videos",
+    caption = "Mga komento at bidyo sa TikTok kung saan madalas lumitaw ang mga salitang 'ngani', 'dogshow', 'atecco', at 'forda'.",
+    file = "apendiks_tiktok.png"
+  ),
+  list(
+    title = "Larawan 2: Obserbasyon sa mga Pangkatang Chat (Group Chats)",
+    caption = "Aktwal na paggamit ng 'omsim', 'keri', 'awit', 'baks', at 'gets' sa pang-araw-araw na usapan ng mga mag-aaral.",
+    file = "apendiks_gc.png"
+  ),
+  list(
+    title = "Larawan 3: Mga Paskil sa UPLB Freedom Wall",
+    caption = "Mga halimbawa ng 'OA', 'maasim', 'nugagawen', 'mema', 'petiks', at 'budol' mula sa mga paskil ng komunidad sa UPLB Freedom Wall.",
+    file = "apendiks_freedom_wall.png"
+  ),
+  list(
+    title = "Larawan 4: Dokumentasyon ng Pagsusuri at Pagpili ng 20 Salita",
+    caption = "Talaan ng paghahambing at pagsusuring lingguwistiko ng pangkat bago ilipat sa Digital Lexicon.",
+    file = "apendiks_talaan.png"
+  )
+)
 
 # =====================================================================
 # [BAHAGI 3] MGA TULONG NA FUNCTION AT DISENYO (CSS & JAVASCRIPT)
@@ -310,7 +333,6 @@ CSS <- "
   --gold-soft: rgba(200, 144, 58, 0.22);
   --border: rgba(138, 86, 32, 0.35);
   --focus-ring: #d97706;
-  --shadow-sm: 0 2px 8px rgba(24, 12, 4, 0.14);
   --shadow-md: 0 10px 28px rgba(18, 9, 3, 0.32);
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -353,18 +375,16 @@ body {
   background: radial-gradient(circle at top center, var(--wood2) 0%, var(--wood) 65%, var(--wood-deep) 100%);
   color: var(--ink);
   font-family: var(--font-sans);
-  line-height: 1.65;
+  line-height: 1.7;
   min-height: 100vh;
 }
 
-/* Override Bootstrap / Shiny fluidPage padding */
 .container-fluid {
   padding-left: 0 !important;
   padding-right: 0 !important;
   max-width: 100% !important;
 }
 
-/* Accessibility: Skip Link & Keyboard Focus */
 .skip-link {
   position: absolute;
   top: -100px;
@@ -378,9 +398,7 @@ body {
   text-decoration: none;
   transition: top 0.15s ease;
 }
-.skip-link:focus {
-  top: 12px;
-}
+.skip-link:focus { top: 12px; }
 
 a:focus-visible,
 button:focus-visible,
@@ -390,7 +408,6 @@ input:focus-visible,
   outline-offset: 2px;
 }
 
-/* Shell Visibility States (Prevents Shiny DOM teardown on tab switches) */
 body.app-entered #cover-view { display: none; }
 body:not(.app-entered) #main-shell { display: none; }
 
@@ -475,7 +492,7 @@ body:not(.app-entered) #main-shell { display: none; }
   border-radius: 10px;
   cursor: pointer;
   letter-spacing: 0.5px;
-  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
 }
 
@@ -485,7 +502,7 @@ body:not(.app-entered) #main-shell { display: none; }
 }
 
 /* =====================================================================
-   STICKY HEADER & NAVIGATION (Desktop Wrap + Mobile Horizontal Rail)
+   STICKY HEADER & NAVIGATION
    ===================================================================== */
 .top {
   position: sticky;
@@ -520,9 +537,7 @@ body:not(.app-entered) #main-shell { display: none; }
   white-space: nowrap;
 }
 
-.logo img {
-  height: 34px;
-}
+.logo img { height: 34px; }
 
 .nav {
   display: flex;
@@ -547,13 +562,10 @@ body:not(.app-entered) #main-shell { display: none; }
   border-radius: 8px;
   white-space: nowrap;
   border: 1px solid transparent;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 
-.nav a:hover {
-  background: var(--gold-soft);
-}
-
+.nav a:hover { background: var(--gold-soft); }
 .nav a.active {
   background: var(--gold);
   color: #1a0d06;
@@ -566,11 +578,6 @@ body:not(.app-entered) #main-shell { display: none; }
     align-items: stretch;
     padding: 8px 14px 10px;
     gap: 6px;
-  }
-  .top-brand-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
   }
   .nav {
     width: 100%;
@@ -635,7 +642,7 @@ body:not(.app-entered) #main-shell { display: none; }
 
 .selectize-input input {
   color: var(--ink) !important;
-  font-size: 16px !important; /* Prevents iOS Safari auto-zoom on focus */
+  font-size: 16px !important;
 }
 
 .selectize-dropdown {
@@ -701,9 +708,7 @@ body:not(.app-entered) #main-shell { display: none; }
   font-size: 0.75rem;
 }
 
-@media (max-width: 768px) {
-  .kbd-hint { display: none; }
-}
+@media (max-width: 768px) { .kbd-hint { display: none; } }
 
 /* =====================================================================
    MAIN GRID LAYOUT & CARDS
@@ -764,7 +769,11 @@ body:not(.app-entered) #main-shell { display: none; }
   margin-bottom: 4px;
 }
 
-/* Word of the Day Card */
+.essay-body p {
+  text-align: justify;
+  margin-bottom: 14px;
+}
+
 .wotd-inner {
   background: var(--parch);
   border: 1.5px solid var(--gold);
@@ -779,11 +788,7 @@ body:not(.app-entered) #main-shell { display: none; }
   align-items: center;
 }
 
-@media (max-width: 600px) {
-  .wotd-grid {
-    grid-template-columns: 1fr;
-  }
-}
+@media (max-width: 600px) { .wotd-grid { grid-template-columns: 1fr; } }
 
 .wotd .big {
   font-family: var(--font-serif);
@@ -794,7 +799,7 @@ body:not(.app-entered) #main-shell { display: none; }
 }
 
 /* =====================================================================
-   MEDIA & PLACEHOLDERS
+   MEDIA, PLACEHOLDERS, & APENDIKS CAROUSEL
    ===================================================================== */
 .w-imgbox {
   margin: 16px 0;
@@ -855,6 +860,83 @@ body:not(.app-entered) #main-shell { display: none; }
 
 .w-thumb.placeholder span { font-size: 1.5rem; }
 
+/* Apendiks Interactive Carousel */
+.carousel-shell {
+  background: var(--parch);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-top: 14px;
+}
+
+.carousel-stage {
+  position: relative;
+  min-height: 300px;
+  border: 2px dashed var(--gold);
+  border-radius: var(--radius-sm);
+  background: var(--parch-elev);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 18px;
+  overflow: hidden;
+}
+
+.carousel-stage img {
+  max-width: 100%;
+  max-height: 440px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.carousel-badge {
+  display: inline-block;
+  background: var(--wood2);
+  color: #f8edd6;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.carousel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: var(--parch-elev);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-dot.active {
+  background: var(--gold);
+  color: #1a0d06;
+}
+
 /* =====================================================================
    CONTROLS, TOUCH TARGETS (44px+ WCAG 2.2), & ENTRY TYPOGRAPHY
    ===================================================================== */
@@ -888,7 +970,7 @@ body:not(.app-entered) #main-shell { display: none; }
   font-weight: 700;
   font-size: 0.95rem;
   flex-shrink: 0;
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  transition: background-color 0.15s ease;
 }
 
 .az a:hover,
@@ -897,9 +979,7 @@ body:not(.app-entered) #main-shell { display: none; }
   color: #1a0d06;
 }
 
-.az a.off {
-  opacity: 0.38;
-}
+.az a.off { opacity: 0.38; }
 
 .chip-group {
   display: flex;
@@ -937,9 +1017,7 @@ body:not(.app-entered) #main-shell { display: none; }
   text-underline-offset: 3px;
 }
 
-.wlink:hover {
-  text-decoration-style: solid;
-}
+.wlink:hover { text-decoration-style: solid; }
 
 .word-list {
   list-style: none;
@@ -987,7 +1065,7 @@ body:not(.app-entered) #main-shell { display: none; }
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  transition: background-color 0.15s ease;
 }
 
 .btn-w:hover {
@@ -1002,9 +1080,7 @@ body:not(.app-entered) #main-shell { display: none; }
   border: 1.5px solid var(--gold);
 }
 
-.btn-w.secondary:hover {
-  background: var(--gold-soft);
-}
+.btn-w.secondary:hover { background: var(--gold-soft); }
 
 .btn-group {
   display: flex;
@@ -1013,7 +1089,6 @@ body:not(.app-entered) #main-shell { display: none; }
   margin: 10px 0;
 }
 
-/* Entry Headword Block */
 .entry-header {
   border-bottom: 1.5px solid var(--border);
   padding-bottom: 14px;
@@ -1067,7 +1142,6 @@ body:not(.app-entered) #main-shell { display: none; }
   margin: 8px 0;
 }
 
-/* Sidebar */
 .side .card h3 {
   margin-top: 0;
   font-size: 1.05rem;
@@ -1101,7 +1175,6 @@ body:not(.app-entered) #main-shell { display: none; }
   accent-color: var(--accent);
 }
 
-/* Responsive Data Table (Transforms into stacked cards on mobile) */
 .dict-tbl {
   width: 100%;
   border-collapse: collapse;
@@ -1123,9 +1196,7 @@ body:not(.app-entered) #main-shell { display: none; }
   font-weight: 700;
 }
 
-.dict-tbl tbody tr:nth-child(even) {
-  background: var(--parch);
-}
+.dict-tbl tbody tr:nth-child(even) { background: var(--parch); }
 
 @media (max-width: 760px) {
   .dict-tbl,
@@ -1133,9 +1204,7 @@ body:not(.app-entered) #main-shell { display: none; }
   .dict-tbl tbody,
   .dict-tbl th,
   .dict-tbl td,
-  .dict-tbl tr {
-    display: block;
-  }
+  .dict-tbl tr { display: block; }
   .dict-tbl thead {
     position: absolute;
     width: 1px;
@@ -1155,9 +1224,7 @@ body:not(.app-entered) #main-shell { display: none; }
     border-bottom: 1px dashed var(--border);
     padding: 8px 0;
   }
-  .dict-tbl td:last-child {
-    border-bottom: none;
-  }
+  .dict-tbl td:last-child { border-bottom: none; }
   .dict-tbl td::before {
     content: attr(data-label);
     display: block;
@@ -1170,10 +1237,16 @@ body:not(.app-entered) #main-shell { display: none; }
   }
 }
 
+.apa-list {
+  list-style: none;
+  padding-left: 0;
+}
+
 .apa-list li {
-  margin-bottom: 12px;
-  padding-left: 2em;
-  text-indent: -2em;
+  margin-bottom: 14px;
+  padding-left: 2.2em;
+  text-indent: -2.2em;
+  line-height: 1.65;
 }
 
 .guide-note {
@@ -1186,11 +1259,9 @@ body:not(.app-entered) #main-shell { display: none; }
 }
 
 /* =====================================================================
-   MOBILE BOTTOM QUICK-ACTION BAR (Hidden on Desktop)
+   MOBILE BOTTOM QUICK-ACTION BAR
    ===================================================================== */
-.mobile-dock {
-  display: none;
-}
+.mobile-dock { display: none; }
 
 @media (max-width: 920px) {
   .mobile-dock {
@@ -1222,21 +1293,11 @@ body:not(.app-entered) #main-shell { display: none; }
     cursor: pointer;
     border-radius: 8px;
   }
-  .mobile-dock button:active {
-    background: var(--gold-soft);
-  }
-  .mobile-dock .dock-ico {
-    font-size: 1.15rem;
-    line-height: 1;
-  }
-  .foot {
-    padding-bottom: calc(78px + var(--safe-bottom));
-  }
+  .mobile-dock button:active { background: var(--gold-soft); }
+  .mobile-dock .dock-ico { font-size: 1.15rem; line-height: 1; }
+  .foot { padding-bottom: calc(78px + var(--safe-bottom)); }
 }
 
-/* =====================================================================
-   FOOTER
-   ===================================================================== */
 .foot {
   background: var(--wood-deep);
   color: #e6cfa3;
@@ -1260,21 +1321,10 @@ body:not(.app-entered) #main-shell { display: none; }
   padding: 4px 6px;
 }
 
-.foot a:hover {
-  text-decoration: underline;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+.foot a:hover { text-decoration: underline; }
 "
 
 JS <- "
-// 1. Speech Synthesis (Filipino / Tagalog Pronunciation)
 function bigkas(t) {
   if (!('speechSynthesis' in window)) {
     alert('Paumanhin, hindi sinusuportahan ng iyong browser ang audio pronunciation.');
@@ -1292,9 +1342,7 @@ function bigkas(t) {
     return l.indexOf('fil') !== -1 || l.indexOf('tl') !== -1 ||
            n.indexOf('filipino') !== -1 || n.indexOf('tagalog') !== -1;
   });
-  if (filVoice) {
-    u.voice = filVoice;
-  }
+  if (filVoice) u.voice = filVoice;
   window.speechSynthesis.speak(u);
 }
 
@@ -1304,7 +1352,6 @@ if ('speechSynthesis' in window) {
   };
 }
 
-// 2. Font Scale & Dark Mode Persistence via localStorage
 function fs(d) {
   var s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 16;
   var next = Math.min(22, Math.max(13, s + d));
@@ -1319,7 +1366,6 @@ function toggleDark(isDark) {
   try { localStorage.setItem('aklat_dark', isDark ? '1' : '0'); } catch (e) {}
 }
 
-// 3. Keyboard Shortcuts ('/' to search, 'Escape' to go back)
 document.addEventListener('keydown', function(e) {
   if (!document.body.classList.contains('app-entered')) return;
   var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
@@ -1334,7 +1380,6 @@ document.addEventListener('keydown', function(e) {
   }
 });
 
-// 4. Shiny Custom Message Handlers (Shell Toggle, Active Nav, Scroll Top)
 Shiny.addCustomMessageHandler('setEntered', function(val) {
   document.body.classList.toggle('app-entered', !!val);
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1351,7 +1396,6 @@ Shiny.addCustomMessageHandler('setActiveNav', function(page) {
   if (mainEl) mainEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
 
-// Restore saved user preferences on load
 document.addEventListener('DOMContentLoaded', function() {
   try {
     var savedFs = localStorage.getItem('aklat_fs');
@@ -1362,7 +1406,6 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 "
 
-# Helper for navigation links
 nav_links <- function() {
   items <- list(
     c("intro",      "I. Introduksyon"),
@@ -1402,7 +1445,6 @@ ui <- fluidPage(
     tags$script(HTML(JS))
   ),
   
-  # Keyboard Skip Link
   tags$a(href = "#main-content", class = "skip-link", "Lumaktaw patungo sa nilalaman"),
   
   # 1. WELCOME / COVER SCREEN
@@ -1429,7 +1471,7 @@ ui <- fluidPage(
     )
   ),
   
-  # 2. MAIN INTERACTIVE SHELL (Static DOM so inputs never lose focus)
+  # 2. MAIN INTERACTIVE SHELL
   div(
     id = "main-shell",
     tags$header(
@@ -1524,7 +1566,6 @@ ui <- fluidPage(
       )
     ),
     
-    # Mobile Bottom Quick-Action Bar
     tags$nav(
       class = "mobile-dock",
       `aria-label` = "Mabilisang Aksyon sa Mobile",
@@ -1547,14 +1588,15 @@ ui <- fluidPage(
 # [BAHAGI 5] SERVER AT MGA NILALAMAN NG BAWAT TAB
 # =====================================================================
 server <- function(input, output, session) {
-  entered <- reactiveVal(FALSE)
-  page    <- reactiveVal("dict")
-  cur     <- reactiveVal(NULL)
-  flt     <- reactiveVal(NULL)
-  letter  <- reactiveVal(substr(ALL_WORDS[1], 1, 1))
-  results <- reactiveVal(character())
-  recent  <- reactiveVal(character())
-  favs    <- reactiveVal(character())
+  entered   <- reactiveVal(FALSE)
+  page      <- reactiveVal("dict")
+  cur       <- reactiveVal(NULL)
+  flt       <- reactiveVal(NULL)
+  letter    <- reactiveVal(substr(ALL_WORDS[1], 1, 1))
+  results   <- reactiveVal(character())
+  recent    <- reactiveVal(character())
+  favs      <- reactiveVal(character())
+  slide_idx <- reactiveVal(1L)
   
   observeEvent(input$enter_app, {
     entered(TRUE)
@@ -1572,6 +1614,19 @@ server <- function(input, output, session) {
     p <- page()
     nav_target <- if (p %in% c("table", "az", "list", "entry")) "dict" else p
     session$sendCustomMessage("setActiveNav", nav_target)
+  })
+  
+  observeEvent(input$slide_move, {
+    n <- length(APENDIKS_SLIDES)
+    val <- input$slide_move
+    if (val == "prev") {
+      slide_idx(if (slide_idx() <= 1L) n else slide_idx() - 1L)
+    } else if (val == "next") {
+      slide_idx(if (slide_idx() >= n) 1L else slide_idx() + 1L)
+    } else {
+      idx <- suppressWarnings(as.integer(val))
+      if (!is.na(idx) && idx >= 1L && idx <= n) slide_idx(idx)
+    }
   })
   
   open_word <- function(w) {
@@ -1722,57 +1777,44 @@ server <- function(input, output, session) {
     switch(
       page(),
       intro = div(
-        class = "card",
+        class = "card essay-body",
         div(class = "sec-tag", "Unang Bahagi"),
-        h2("Introduksyon"),
-        div(
-          class = "guide-note",
-          strong("Panuto sa Nilalaman: "),
-          "Introduksyon tungkol sa wika at kahalagahan ng pagtatala ng mga salita sa isang lipunan (500 o higit pang salita)."
-        ),
-        p("Ang wika ay isang buhay at dinamikong panlipunang penomenon na patuloy na nagbabago kasabay ng pag-unlad ng teknolohiya, kultura, at karanasan ng mga taong gumagamit nito. Sa konteksto ng makabagong panahon, ang mabilis na daloy ng impormasyon sa social media at internet ay nagbunsod ng pagsibol ng mga neologismo—mga bagong likhang salita, mga hiram na salitang inangkop sa ortograpiya at ponolohiyang Filipino, at mga lumang salitang binigyan ng panibagong kahulugan."),
-        p("[Idagdag dito ang ikalawang talata ng Introduksyon...]"),
-        p("[Idagdag dito ang ikatlong talata ng Introduksyon...]")
+        h2("Introduksyon: Ang Wika Bilang Buhay na Talaan ng Lipunan"),
+        p("Ang wika ay hindi isang nakapirming sistema ng mga tuntunin kundi isang buhay, dinamiko, at patuloy na humihingang salamin ng karanasan ng tao. Ayon kay Almario (2014), ang wikang pambansa ay lumalago sa pamamagitan ng walang humpay na pag-aangkop ng mga tagapagsalita nito sa mga pagbabagong panlipunan, pang-ekonomiya, at panteknolohiya. Sa bawat henerasyong lumilipas, may mga salitang naglalaho, may mga lumang salitang nagkakaroon ng panibagong bihis, at may mga bagong likhang kataga—o mga neologismo—na sumisibol upang bigyang-pangalan ang mga bagong karanasan, damdamin, at ugnayan ng mga mamamayan."),
+        p("Sa kasalukuyang panahon ng mabilisang komunikasyong digital, lalong bumilis ang proseso ng pagbubuo at pagpapalaganap ng mga bagong salita. Ang social media platforms gaya ng TikTok, Facebook, X (dating Twitter), at ang mga pangkatang chat (group chats) ay nagsisilbing makabagong lunduyan ng malikhaing paglalaro sa wika. Mula sa mga pinaikling parirala, binaligtad na pantig o tadbaliks, isinafilipinong hiram na salita mula sa Ingles at Espanyol, hanggang sa mga ekspresyong nagmula sa Swardspeak at mga rehiyonal na wika, naipamamalas ng mga Pilipino—lalo na ng kabataan at mga mag-aaral—ang pambihirang talas sa paglikha ng mga katagang mabilis na nakaaantig at nauunawaan ng nakararami (Alba, 2006; Santos, 2007)."),
+        p("Gayunpaman, madalas na itinuturing ng mga konserbatibong pananaw na 'balbal', 'mababaw', o 'pansamantala' lamang ang mga salitang ito kaya't hindi nabibigyan ng sapat na pansin sa mga pormal na sanggunian. Dito pumapasok ang kritikal na kahalagahan ng leksikograpiya o ang sistematikong pagtatala at pagsusuri ng mga salita sa isang diksiyonaryo. Gaya ng binigyang-diin nina Zorc at San Miguel (1991) sa kanilang pagtatala ng mga salitang balbal at kolokyal sa Filipino, ang pagdodokumento ng mga di-pormal na bokabularyo ay hindi pagpapababa sa antas ng wika; bagkus, ito ay pagkilala sa aktwal na kasaysayan, talino, at sikolohiya ng mga Pilipinong gumagamit nito sa pang-araw-araw na buhay."),
+        p("Ang bawat neologismo ay may nakakabit na kuwentong kultural. Halimbawa, ang pag-usbong ng salitang 'mamser' sa sektor ng serbisyo ay nagpapakita ng paghahanap ng mga manggagawang Pilipino ng isang magalang ngunit neutral sa kasariang pantawag, samantalang ang paglaganap ng 'keri', 'baks', at 'charing' ay patunay sa malalim na ambag ng komunidad ng LGBTQ+ sa pambansang kamalayan (Alba, 2006; Murphy, 2017). Kung hindi maitatala ang mga salitang ito, kasama ang kanilang pinagmulan, bahagi ng pananalita, at konteksto ng paggamit, nanganganib na mawala ang mahalagang bahagi ng ating kontemporaryong kasaysayang panlipunan."),
+        p("Bilang tugon sa pangangailangang ito, binuo ang 'Aklat-Salita: Diksiyonaryo ng mga Bagong Salita ng Pilipino' bilang isang digital lexicon na naglalayong itala, suriin, at ipaliwanag ang dalawampung (20) makabagong salita at ekspresyong gamit na gamit sa kasalukuyan. Higit pa sa simpleng pagbibigay ng kahulugan, sinusuri ng proyektong ito ang estrukturang pangwika at ang kabuluhang kultural ng bawat salita upang magsilbing kapaki-pakinabang na sanggunian para sa mga mag-aaral, guro, at mananaliksik ng wikang Filipino.")
       ),
       
       metodo = div(
-        class = "card",
+        class = "card essay-body",
         div(class = "sec-tag", "Ikalawang Bahagi"),
-        h2("Metodolohiya"),
-        div(
-          class = "guide-note",
-          strong("Panuto sa Nilalaman: "),
-          "Ipaliwanag kung paano kinalap ang mga salita at kung sino o ano ang inyong mga pinagkunan / sources (200 o higit pang salita)."
-        ),
-        p("[Ilagay rito ang pambungad na talata ng Metodolohiya...]"),
+        h2("Metodolohiya ng Pananaliksik"),
+        p("Upang matiyak na tunay, napapanahon, at nakaugat sa aktwal na paggamit ng komunidad ang mga salitang isinama sa diksiyonaryong ito, gumamit ang pangkat ng kwalitatibo at deskriptibong pamamaraan ng pangangalap ng datos (crowdsourcing at digital archival observation) sa loob ng ikalawang semestre. Pinagsama ang direktang pagmamasid sa mga espasyong online at ang lingguwistikong pagsusuri batay sa mga pamantayan ng leksikograpiya (Almario, 2014; Zorc & San Miguel, 1991)."),
         tags$ul(
           tags$li(
-            strong("1. Pangangalap ng Datos (Crowdsourcing / Archival): "),
-            "Paggamit ng Google Forms, online polls (X/Twitter, Facebook Groups), at pagmamasid sa mga plataporma ng social media upang makakalap ng mga salitang madalas gamitin ng mga mag-aaral at komunidad."
+            strong("1. Pangangalap ng Datos (Digital Observation at Crowdsourcing): "),
+            "Kinalap ang mga paunang salita mula sa tatlong pangunahing batis: (a) mga viral na bidyo at komento sa TikTok kung saan mabilis na nagbabago ang uso sa wika; (b) mga pangkatang chat (group chats) ng mga mag-aaral upang masipat ang natural at impormal na daloy ng usapan; at (c) mga paskil sa UPLB Freedom Wall na sumasalamin sa karanasan, humor, at saloobin ng kabataan sa kampus."
           ),
           tags$li(
-            strong("2. Pagpili at Pagsusuri (Linguistic Analysis): "),
-            "Mula sa mga nakalap, pumili ng 20 pinakamahalagang salita at sinuri ang mga ito gamit ang lente ng Wika (pagbabago sa baybay/estruktura, pinagmulan, bahagi ng pananalita) at Kaugnayan sa Kultura at Lipunan."
+            strong("2. Pagpili at Lingguwistikong Pagsusuri: "),
+            "Mula sa paunang talaan ng mga nakalap na kataga, pumili ang pangkat ng dalawampung (20) pinakamadalas gamitin at may pinakamayamang kontekstong panlipunan. Sinuri ang bawat salita ayon sa bahagi ng pananalita, paraan ng pagkakabuo (gaya ng tadbaliks, akronim, paglalapi, at panghihiram), etimolohiya, kahulugan sa Filipino at Ingles, kasingkahulugan, kasalungat, at aktwal na gamit sa pangungusap."
           ),
           tags$li(
-            strong("3. Presentasyon (Digital Lexicon): "),
-            "Inayos ang mga nakalap na salita sa isang interaktibong website gamit ang R Shiny."
+            strong("3. Suring-Kultural at Pagbubuo ng Digital Lexicon: "),
+            "Iniuugnay ang bawat salita sa kasalukuyang kalagayan ng lipunang Pilipino at isinaayos sa isang interaktibong web application gamit ang R at Shiny upang madaling mabasa, mapakinggan, at masaliksik sa kompyuter man o sa mobile phone."
           )
         )
       ),
       
       dict = tagList(
         div(
-          class = "card",
+          class = "card essay-body",
           div(class = "sec-tag", "Ikatlong Bahagi"),
           h2("Ang Diksiyonaryo: Maikling Introduksyon"),
-          div(
-            class = "guide-note",
-            strong("Panuto sa Nilalaman: "),
-            "Maikling introduksyon sa pagbuo ng diksiyonaryo bago i-present ang 20 nakalap na salita (100 o higit pang salita)."
-          ),
-          p("Ang bahaging ito ay naglalaman ng kalipunan ng mga neologismong nakalap at sinuri ng aming pangkat. Bawat salita ay nilapatan ng masusing pagsusuring lingguwistiko at kultural—kabilang ang bahagi ng pananalita, etimolohiya, kahulugan sa Filipino at Ingles, suring-kultural, at aktwal na gamit sa pangungusap—upang higit na maunawaan ang konteksto ng paggamit nito sa kasalukuyang lipunang Pilipino."),
-          p("[Maaaring dagdagan pa ng isang maikling talata upang umabot sa 100 o higit pang salita...]")
+          p("Ang bahaging ito ang nagsisilbing puso ng 'Aklat-Salita', kung saan nakahanay nang paalpabeto ang dalawampung (20) neologismo at kontemporaryong ekspresyong nakalap mula sa TikTok, mga pangkatang chat, at UPLB Freedom Wall. Bawat entri sa diksiyonaryong ito ay nilapatan ng masusing pagsusuring pangwika at kultural—mula sa wastong pagpapantig, transkripsiyong ponetiko (IPA), at audio pronunciation hanggang sa etimolohiya, kahulugan sa Filipino at Ingles, suring-kultural, at halimbawang pangungusap."),
+          p("Maaaring gamitin ang search bar sa itaas upang maghanap ng tiyak na salita o kahulugan, pindutin ang alpabetikong indeks sa ibaba, o salain ang mga entri ayon sa bahagi ng pananalita at kategorya upang higit na maunawaan ang dinamikong galaw ng wikang Filipino sa kasalukuyan.")
         ),
         div(class = "card", h2("Salita ng Araw"), wcard(wotd(), TRUE)),
         div(
@@ -1913,63 +1955,110 @@ server <- function(input, output, session) {
       },
       
       kultural = div(
-        class = "card",
+        class = "card essay-body",
         div(class = "sec-tag", "Ikaapat na Bahagi"),
-        h2("Suring-Kultural"),
-        div(
-          class = "guide-note",
-          strong("Panuto sa Nilalaman: "),
-          "Isang sanaysay (800–1,000 salita) na nag-uugnay sa mga salitang nahanap sa kasalukuyang kalagayan ng lipunang Pilipino."
-        ),
-        p("[Talata 1: Panimula ng Suring-Kultural...]"),
-        p("[Talata 2: Pagsusuri sa mga salitang may kaugnayan sa Social Media at Teknolohiya...]"),
-        p("[Talata 3: Pagsusuri sa wika ng kabataan, LGBTQ+, at antas ng lipunan...]"),
-        p("[Talata 4: Paglalagom ng sanaysay...]")
+        h2("Suring-Kultural: Wika, Humor, at Lipunang Pilipino sa Panahong Digital"),
+        p("Ang mga salitang nakalap sa diksiyonaryong ito ay hindi lamang basta mga usong kataga sa internet; ang mga ito ay bintana sa kung paano nag-iisip, nakikibagay, at nakikipag-ugnayan ang mga Pilipino sa kasalukuyang lipunan. Kung susuriing mabuti ang dalawampung entri mula sa TikTok, mga pangkatang chat, at UPLB Freedom Wall, lumilitaw ang apat na pangunahing ugnayan sa pagitan ng wika at ng kontemporaryong kulturang Pilipino."),
+        p("Una, makikita sa mga salitang ito ang malalim na pagpapahalaga ng mga Pilipino sa katatawanan bilang mekanismo ng pagharap sa suliranin at presyur ng buhay. Sa gitna ng hirap sa pag-aaral, pagod sa trabaho, o kabiguan sa pag-ibig, ginagamit ng kabataan ang mga ekspresyong gaya ng 'awit', 'nugagawen', 'dogshow', at 'petiks' upang gawing magaan ang mabibigat na sitwasyon. Sa halip na malugmok sa stress ng mga pagsusulit o nakakahiyang pagkakamali, ibinabaling ng mga mag-aaral ang tensiyon sa isang kolektibong biro—isang katangiang matagal nang kinikilala sa kulturang Pilipino bilang paraan ng pagpapanatili ng katatagan at pagkakaisa sa gitna ng krisis."),
+        p("Ikalawa, pinatutunayan ng talasalitaang ito ang patuloy at malakas na impluwensiya ng komunidad ng LGBTQ+ at ng Swardspeak sa pambansang wika. Gaya ng tinalakay nina Alba (2006) at Murphy (2017), ang gay lingo sa Pilipinas ay hindi nananatiling nakakulong sa iisang sektor; bagkus, mabilis itong inaangkin ng masa dahil sa pagiging malikhain, mapaglaro, at inklusibo nito. Ang mga salitang 'keri', 'baks', 'charing', 'yarn', at 'atecco' ay nagpapakita kung paano pinapalambot ng mga Pilipino ang mga puna o paglalambing. Halimbawa, ang paggamit ng 'baks' ay nagbubura sa hangganan ng kasarian sa pagkakaibigan, samantalang ang 'mamser' ay nag-aalok ng magalang at neutral na pantawag sa sinumang kustomer o kausap sa araw-araw na transaksiyon."),
+        p("Ikatlo, kapansin-pansin din ang pagpapatuloy ng mga klasikong estratehiya sa pagbubuo ng salita sa Filipino kasabay ng pagpasok ng mga rehiyonal at banyagang elemento. Ayon kina Zorc at San Miguel (1991) at Santos (2007), matagal nang bahagi ng pagkamalikhain ng mga Tagalog ang tadbaliks o pagbabaligtad ng pantig. Makikita ito sa patuloy na pamamayagpag ng 'lodi' (mula sa idol) at sa pagsibol ng 'omsim' (mula sa mismo). Kasabay nito, ang pagpasok ng rehiyonal na katagang 'ngani' mula sa wikang Bikolano patungo sa mainstream na TikTok ay nagpapakita na ang digital na espasyo ay nagbubukas ng pinto para sa higit na demokratikong pagpapalitan ng mga wika sa Pilipinas, hindi lamang nakasentro sa Maynila (Almario, 2014)."),
+        p("Ikaapat, sumasalamin ang mga salitang 'budol', 'paldo', 'OA', 'maasim', at 'mema' sa kultura ng social media, pagkonsumo, at panlipunang pamantayan. Ang pagbabago ng kahulugan ng 'budol'—mula sa isang krimen ng panloloko patungo sa isang katanggap-tanggap na libangan ng pamimili online—ay nagpapakita kung paano binabago ng digital capitalism at e-commerce ang pagtingin ng mga mamamayan sa paggastos. Samantala, ang 'OA', 'maasim', at 'mema' ay nagsisilbing mabilisang panukat ng lipunan sa kung ano ang katanggap-tanggap na kilos, estilo, at opinyon sa internet, kung saan ang bawat galaw ay bukas sa agarang puna ng madla."),
+        p("Sa kabuuan, ipinapakita ng dalawampung salitang ito na ang wikang Filipino ay isang buhay na daluyan ng pagkakakilanlan. Habang nagbabago ang teknolohiya at ang mga platapormang ginagamit ng kabataan, patuloy ring umaangkop ang wika upang bigyang-tinig ang kanilang tuwa, pagod, pagkakaibigan, at pananaw sa mundo.")
       ),
       
       konklusyon = div(
-        class = "card",
+        class = "card essay-body",
         div(class = "sec-tag", "Ikalimang Bahagi"),
         h2("Konklusyon"),
-        div(
-          class = "guide-note",
-          strong("Panuto sa Nilalaman: "),
-          "Maikling konklusyon ukol sa mga natuklasan mula sa binuong diksiyonaryo."
-        ),
-        p("[Ilagay rito ang unang talata ng Konklusyon...]"),
-        p("[Ilagay rito ang huling talata ng Konklusyon...]")
+        p("Mula sa isinagawang pangangalap at pagsusuri sa dalawampung (20) makabagong salita sa 'Aklat-Salita', napatunayan na ang mga neologismo at salitang balbal ay hindi simpleng palamuti o pansamantalang ingay lamang sa social media. Ang bawat kataga—mula sa mga tadbaliks na 'omsim' at 'lodi', mga hiram at inangkop na salitang 'keri', 'gets', 'dogshow', at 'forda', mga rehiyonal na katagang gaya ng 'ngani', hanggang sa mga ekspresyong nakaugat sa karanasan ng kabataan at manggagawa tulad ng 'mamser', 'petiks', 'budol', at 'paldo'—ay may malinaw na lohikang pangwika at malalim na pinag-uugatang kultural."),
+        p("Higit sa lahat, ipinapakita ng proyektong ito ang kahalagahan ng aktibong pagtatala at pagdodokumento ng mga kontemporaryong bokabularyo sa pamamagitan ng makabagong teknolohiya gaya ng R Shiny. Sa pamamagitan ng sistematikong leksikograpiya, napangangalagaan natin ang buhay na kasaysayan ng wikang Filipino at nabibigyan ng boses ang malikhaing paraan ng pakikipag-ugnayan ng kasalukuyang henerasyon.")
       ),
       
-      apendiks = div(
-        class = "card",
-        div(class = "sec-tag", "Ikaanim na Bahagi"),
-        h2("Apendiks: Patunay ng Crowdsourcing"),
+      apendiks = {
+        idx <- slide_idx()
+        total <- length(APENDIKS_SLIDES)
+        sl <- APENDIKS_SLIDES[[idx]]
+        img_exists <- file.exists(file.path("www", sl$file))
         div(
-          class = "guide-note",
-          strong("Panuto sa Nilalaman: "),
-          "Mga screenshot ng survey (Google Forms), polls, o posts bilang ebidensya ng pakikilahok ng komunidad."
-        ),
-        p("Narito ang mga patunay ng aming pangangalap ng datos mula sa Google Forms at social media polls:"),
-        p("[Maaari ring maglagay ng link sa Google Form o buod ng mga sagot dito...]")
-      ),
+          class = "card",
+          div(class = "sec-tag", "Ikaanim na Bahagi"),
+          h2("Apendiks: Patunay ng Pangangalap ng Datos (Crowdsourcing)"),
+          p("Narito ang mala-carousel na galeriya ng mga screenshot mula sa TikTok, mga pangkatang chat (group chats), at UPLB Freedom Wall bilang dokumentasyon at patunay ng aming pangangalap ng mga salita:"),
+          div(
+            class = "carousel-shell",
+            div(
+              class = "carousel-stage",
+              span(class = "carousel-badge", paste0("Larawan ", idx, " ng ", total)),
+              if (img_exists) {
+                tags$img(src = sl$file, alt = sl$title)
+              } else {
+                tagList(
+                  div(style = "font-size: 3rem; margin-bottom: 8px;", "📸"),
+                  h3(style = "margin: 4px 0;", sl$title),
+                  p(style = "max-width: 52ch; color: var(--ink-muted); margin: 6px auto 12px;", sl$caption),
+                  tags$small(
+                    style = "background: var(--gold-soft); padding: 6px 12px; border-radius: 6px; font-family: var(--font-mono);",
+                    paste0("Placeholder ng Screenshot: I-save ang iyong larawan bilang www/", sl$file)
+                  )
+                )
+              }
+            ),
+            if (img_exists) {
+              div(
+                style = "margin-top: 12px; text-align: center;",
+                strong(sl$title),
+                p(style = "margin: 4px 0 0; font-size: 0.92rem; color: var(--ink-muted);", sl$caption)
+              )
+            },
+            div(
+              class = "carousel-controls",
+              tags$button(
+                type = "button",
+                class = "btn-w secondary",
+                `aria-label` = "Nakaraang screenshot",
+                onclick = go("slide_move", "prev"),
+                "← Nakaraan"
+              ),
+              div(
+                class = "carousel-dots",
+                lapply(seq_len(total), function(i) {
+                  tags$button(
+                    type = "button",
+                    class = if (i == idx) "carousel-dot active" else "carousel-dot",
+                    `aria-label` = paste("Pumunta sa larawan", i),
+                    onclick = go("slide_move", as.character(i)),
+                    as.character(i)
+                  )
+                })
+              ),
+              tags$button(
+                type = "button",
+                class = "btn-w",
+                `aria-label` = "Susunod na screenshot",
+                onclick = go("slide_move", "next"),
+                "Susunod →"
+              )
+            )
+          )
+        )
+      },
       
       sanggunian = div(
         class = "card",
         div(class = "sec-tag", "Ikapitong Bahagi"),
         h2("Sanggunian (APA 7th Edition)"),
-        div(
-          class = "guide-note",
-          strong("Panuto sa Nilalaman: "),
-          "Itala ang lahat ng sangguniang ginamit (journal article, aklat, balita, dokumentaryo, panayam, atbp.) gamit ang APA Format 7th Edition."
-        ),
         tags$ul(
           class = "apa-list",
-          tags$li("Apelyido, I. N. (Taon). Pamagat ng aklat o artikulo. Tagapaglathala / URL."),
-          tags$li("Apelyido, I. N. (Taon). Pamagat ng ikalawang sanggunian. Tagapaglathala / URL.")
+          tags$li("Alba, R. A. (2006, Hunyo 5). ", em("The Filipino gayspeak (Filipino gay lingo)"), ". National Commission for Culture and the Arts (NCCA). https://ncca.gov.ph/about-culture-and-arts/in-focus/the-filipino-gayspeak-filino-gay-lingo/"),
+          tags$li("Almario, V. S. (2014). ", em("Madalas itanong hinggil sa wikang pambansa"), ". Komisyon sa Wikang Filipino."),
+          tags$li("Murphy, R. (2017). ", em("Swardspeak: A sociolinguistic study of Philippine gay lingo"), " [Master's thesis, University of the Philippines Diliman]."),
+          tags$li("Santos, L. K. (2007). ", em("Balarila ng wikang pambansa"), " (Ika-4 na ed.). Komisyon sa Wikang Filipino."),
+          tags$li("UPLB Freedom Wall. (2025–2026). ", em("Mga paskil at talakayan ng mga mag-aaral sa komunidad"), " [Online forum]. Facebook."),
+          tags$li("Zorc, R. D., & San Miguel, R. (1991). ", em("Tagalog slang dictionary"), ". De La Salle University Press.")
         ),
         hr(),
         h3("Paghahayag ng Paggamit ng AI (AI Disclosure)"),
-        p("Alinsunod sa Etika at Integridad ng Pananaliksik, ipinapahayag ng mga may-akda na ang Artificial Intelligence (AI) ay ginamit lamang bilang pantulong sa pagbuo ng estruktura ng code (R Shiny) at pagpapakinis ng wika, habang ang pangangalap, pagpili, at pagsusuri ng mga datos ay isinagawa ng mga mag-aaral.")
+        p("Alinsunod sa Etika at Integridad ng Pananaliksik, ipinapahayag ng mga may-akda na ang Artificial Intelligence (AI) ay ginamit lamang bilang pantulong sa pagpapakinis ng wika, gramatika, at pag-oorganisa ng mga impormasyon, habang ang aktwal na pangangalap ng mga salita sa TikTok, mga pangkatang chat, at UPLB Freedom Wall, pati na ang pagsusuring pangwika at kultural, ay isinagawa ng mga mag-aaral.")
       )
     )
   })
