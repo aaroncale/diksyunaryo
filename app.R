@@ -320,26 +320,26 @@ KATEGORYA <- sort(unique(unlist(lapply(WORDS, `[[`, "kategorya"))))
 VIEWS <- new.env()
 for (n in ALL_WORDS) assign(n, 0L, envir = VIEWS)
 
-# Datos para sa Collage Carousel sa Apendiks (14 Screenshots sa 4 na Batis)
+# Datos para sa Pinterest-Style Collage Carousel sa Apendiks (14 Screenshots sa 4 na Batis)
 APENDIKS_SLIDES <- list(
   list(
-    title = "Batis 1: TikTok Comments at Viral Videos (2 Screenshot)",
-    caption = "Mga komento at bidyo sa TikTok kung saan madalas lumitaw ang mga makabagong ekspresyon gaya ng 'ngani', 'dogshow', 'atecco', at 'forda'.",
+    title = "Batis 1: TikTok Comments at Viral Videos",
+    caption = "Dokumentasyon ng mga komento at bidyo sa TikTok na pinagkunan ng mga umuusbong na ekspresyon at kataga sa kasalukuyan.",
     files = c("apendiks_tiktok_1.png", "apendiks_tiktok_2.png")
   ),
   list(
-    title = "Batis 2: Mga Paskil at Talakayan sa X (4 Screenshot)",
-    caption = "Mga halimbawa ng aktwal na paggamit ng mga neologismo sa mga tweet at reply sa X (dating Twitter).",
+    title = "Batis 2: Mga Paskil at Talakayan sa X",
+    caption = "Mga halimbawa ng aktwal na paggamit ng mga makabagong salita sa mga pampublikong talakayan at paskil sa X (dating Twitter).",
     files = c("apendiks_x_1.png", "apendiks_x_2.png", "apendiks_x_3.png", "apendiks_x_4.png")
   ),
   list(
-    title = "Batis 3: Mga Pangkatang Chat / Group Chats (5 Screenshot)",
-    caption = "Natural at impormal na paggamit ng 'omsim', 'keri', 'awit', 'baks', at 'gets' sa pang-araw-araw na usapan sa mga group chat.",
+    title = "Batis 3: Mga Pangkatang Chat / Group Chats",
+    caption = "Obserbasyon sa natural at impormal na daloy ng usapan ng mga mag-aaral at magbabarkada sa mga pangkatang chat.",
     files = c("apendiks_gc_1.png", "apendiks_gc_2.png", "apendiks_gc_3.png", "apendiks_gc_4.png", "apendiks_gc_5.png")
   ),
   list(
-    title = "Batis 4: Facebook Freedom Wall at mga Paskil (3 Screenshot)",
-    caption = "Mga halimbawa ng 'OA', 'maasim', 'nugagawen', 'mema', 'petiks', at 'budol' mula sa mga freedom wall at pampublikong paskil sa Facebook.",
+    title = "Batis 4: Facebook Freedom Wall at mga Paskil",
+    caption = "Mga nakalap na halimbawa ng paggamit ng wika sa iba't ibang freedom wall at pampublikong paskil sa Facebook.",
     files = c("apendiks_fb_1.png", "apendiks_fb_2.png", "apendiks_fb_3.png")
   )
 )
@@ -879,7 +879,7 @@ body:not(.app-entered) #main-shell { display: none; }
 }
 
 /* =====================================================================
-   MEDIA, PLACEHOLDERS, & APENDIKS COLLAGE CAROUSEL (ORIGINAL ORIENTATION)
+   MEDIA, PLACEHOLDERS, & PINTEREST MASONRY COLLAGE CAROUSEL
    ===================================================================== */
 .w-imgbox {
   margin: 16px auto;
@@ -958,86 +958,90 @@ body:not(.app-entered) #main-shell { display: none; }
 
 .carousel-stage {
   position: relative;
-  min-height: 300px;
-  border: 2px dashed var(--gold);
+  min-height: 280px;
+  border: 1.5px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--parch-elev);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 18px 14px;
-  overflow: hidden;
+  padding: 18px 14px 14px;
 }
 
-.carousel-stage img {
-  max-width: 100%;
-  max-height: 440px;
-  border-radius: 6px;
-  object-fit: contain;
-}
-
-.collage-grid {
+/* Pinterest-Style Masonry Columns */
+.pinterest-masonry {
   width: 100%;
-  display: grid;
-  gap: 12px;
-  align-items: start;
+  column-count: 3;
+  column-gap: 14px;
   margin-top: 6px;
 }
 
-.collage-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.collage-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.collage-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.collage-grid.cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pinterest-masonry.cols-2 {
+  column-count: 2;
+  max-width: 720px;
+}
 
-@media (max-width: 720px) {
-  .collage-grid.cols-2,
-  .collage-grid.cols-3,
-  .collage-grid.cols-4,
-  .collage-grid.cols-5 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.pinterest-masonry.cols-4 {
+  column-count: 2;
+}
+
+.pinterest-masonry.cols-3,
+.pinterest-masonry.cols-5 {
+  column-count: 3;
+}
+
+@media (max-width: 820px) {
+  .pinterest-masonry.cols-3,
+  .pinterest-masonry.cols-5 {
+    column-count: 2;
   }
 }
 
-@media (max-width: 480px) {
-  .collage-grid.cols-2,
-  .collage-grid.cols-3,
-  .collage-grid.cols-4,
-  .collage-grid.cols-5 {
-    grid-template-columns: 1fr;
+@media (max-width: 520px) {
+  .pinterest-masonry.cols-2,
+  .pinterest-masonry.cols-3,
+  .pinterest-masonry.cols-4,
+  .pinterest-masonry.cols-5 {
+    column-count: 1;
   }
 }
 
-.collage-item {
+.pin-card {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 14px;
   border: 1.5px solid var(--gold);
-  border-radius: var(--radius-sm);
+  border-radius: 12px;
   background: var(--parch);
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(18, 9, 3, 0.14);
+  box-shadow: 0 6px 16px rgba(18, 9, 3, 0.16);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.collage-item a {
-  width: 100%;
+.pin-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(18, 9, 3, 0.25);
+}
+
+.pin-card a {
   display: block;
+  width: 100%;
+  text-decoration: none;
 }
 
-.collage-item img {
+.pin-card img {
   width: 100%;
   height: auto;
-  max-height: 360px;
-  object-fit: contain;
   display: block;
 }
 
-.collage-item-cap {
+.pin-card-cap {
   width: 100%;
-  padding: 5px 8px;
-  font-size: 0.78rem;
+  padding: 6px 10px;
+  font-size: 0.76rem;
   font-weight: 600;
   color: var(--ink-muted);
   background: var(--parch-tint);
@@ -1045,13 +1049,12 @@ body:not(.app-entered) #main-shell { display: none; }
   text-align: center;
 }
 
-.collage-item.missing {
-  min-height: 150px;
+.pin-card.missing {
   border-style: dashed;
-  padding: 14px 10px;
+  padding: 22px 12px;
+  text-align: center;
   color: var(--ink-muted);
   font-size: 0.82rem;
-  gap: 6px;
 }
 
 .carousel-badge {
@@ -1060,9 +1063,9 @@ body:not(.app-entered) #main-shell { display: none; }
   color: #f8edd6;
   font-size: 0.78rem;
   font-weight: 700;
-  padding: 4px 12px;
+  padding: 4px 14px;
   border-radius: 999px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .carousel-controls {
@@ -2168,7 +2171,7 @@ server <- function(input, output, session) {
         total <- length(APENDIKS_SLIDES)
         sl <- APENDIKS_SLIDES[[idx]]
         n_files <- length(sl$files)
-        grid_cls <- paste0("collage-grid cols-", n_files)
+        masonry_cls <- paste0("pinterest-masonry cols-", n_files)
         
         find_apendiks_img <- function(fname) {
           base <- sub("\\.[^.]+$", "", fname)
@@ -2190,13 +2193,13 @@ server <- function(input, output, session) {
               class = "carousel-stage",
               span(class = "carousel-badge", paste0("Slide ", idx, " ng ", total, " • ", sl$title)),
               div(
-                class = grid_cls,
+                class = masonry_cls,
                 lapply(seq_along(sl$files), function(k) {
                   fname <- sl$files[k]
                   found <- find_apendiks_img(fname)
                   if (!is.null(found)) {
                     div(
-                      class = "collage-item",
+                      class = "pin-card",
                       tags$a(
                         href = found,
                         target = "_blank",
@@ -2204,15 +2207,15 @@ server <- function(input, output, session) {
                         title = "Pindutin upang buksan nang buo sa bagong tab",
                         tags$img(src = found, alt = paste0(sl$title, " - Larawan ", k), loading = "lazy")
                       ),
-                      div(class = "collage-item-cap", paste0("Screenshot #", k, " (Pindutin upang palakihin)"))
+                      div(class = "pin-card-cap", paste0("Screenshot #", k, " • Pindutin upang palakihin"))
                     )
                   } else {
                     div(
-                      class = "collage-item missing",
-                      span(style = "font-size: 1.6rem;", "📸"),
+                      class = "pin-card missing",
+                      div(style = "font-size: 1.6rem; margin-bottom: 4px;", "📸"),
                       strong(paste0("Screenshot #", k)),
-                      tags$small(
-                        style = "font-family: var(--font-mono);",
+                      tags$div(
+                        style = "font-family: var(--font-mono); margin-top: 4px;",
                         paste0("www/", fname)
                       )
                     )
