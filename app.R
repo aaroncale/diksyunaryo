@@ -1384,7 +1384,7 @@ body:not(.app-entered) #main-shell { display: none; }
 "
 
 JS <- "
-// 1. Custom Voice Audio Player (www/<salita>.mp3) with Browser TTS Fallback
+// 1. Custom Voice Audio Player (www/<salita>.m4a -> www/<salita>.mp3 -> Browser TTS Fallback)
 var currentAudio = null;
 
 function bigkasFallback(t) {
@@ -1417,16 +1417,23 @@ function bigkas(t) {
     window.speechSynthesis.cancel();
   }
 
-  var fname = t.toLowerCase().replace(/[^a-z0-9]+/g, '_') + '.mp3';
-  var audio = new Audio(fname);
-  currentAudio = audio;
+  var base = t.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+  var audioM4a = new Audio(base + '.m4a');
+  currentAudio = audioM4a;
 
-  audio.onerror = function() {
-    bigkasFallback(t);
+  audioM4a.onerror = function() {
+    var audioMp3 = new Audio(base + '.mp3');
+    currentAudio = audioMp3;
+    audioMp3.onerror = function() {
+      bigkasFallback(t);
+    };
+    audioMp3.play().catch(function() {
+      bigkasFallback(t);
+    });
   };
 
-  audio.play().catch(function() {
-    bigkasFallback(t);
+  audioM4a.play().catch(function() {
+    audioM4a.onerror();
   });
 }
 
