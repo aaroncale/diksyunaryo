@@ -320,27 +320,27 @@ KATEGORYA <- sort(unique(unlist(lapply(WORDS, `[[`, "kategorya"))))
 VIEWS <- new.env()
 for (n in ALL_WORDS) assign(n, 0L, envir = VIEWS)
 
-# Datos para sa Carousel sa Apendiks (Mga Screenshot ng Crowdsourcing)
+# Datos para sa Collage Carousel sa Apendiks (14 Screenshots sa 4 na Batis)
 APENDIKS_SLIDES <- list(
   list(
-    title = "Larawan 1: Pagkalap ng Datos sa TikTok Comments at Viral Videos",
-    caption = "Mga komento at bidyo sa TikTok kung saan madalas lumitaw ang mga salitang 'ngani', 'dogshow', 'atecco', at 'forda'.",
-    file = "apendiks_tiktok.png"
+    title = "Batis 1: TikTok Comments at Viral Videos (2 Screenshot)",
+    caption = "Mga komento at bidyo sa TikTok kung saan madalas lumitaw ang mga makabagong ekspresyon gaya ng 'ngani', 'dogshow', 'atecco', at 'forda'.",
+    files = c("apendiks_tiktok_1.png", "apendiks_tiktok_2.png")
   ),
   list(
-    title = "Larawan 2: Obserbasyon sa mga Pangkatang Chat (Group Chats)",
-    caption = "Aktwal na paggamit ng 'omsim', 'keri', 'awit', 'baks', at 'gets' sa pang-araw-araw na usapan ng mga mag-aaral.",
-    file = "apendiks_gc.png"
+    title = "Batis 2: Mga Paskil at Talakayan sa X (4 Screenshot)",
+    caption = "Mga halimbawa ng aktwal na paggamit ng mga neologismo sa mga tweet at reply sa X (dating Twitter).",
+    files = c("apendiks_x_1.png", "apendiks_x_2.png", "apendiks_x_3.png", "apendiks_x_4.png")
   ),
   list(
-    title = "Larawan 3: Mga Paskil sa UPLB Freedom Wall",
-    caption = "Mga halimbawa ng 'OA', 'maasim', 'nugagawen', 'mema', 'petiks', at 'budol' mula sa mga paskil ng komunidad sa UPLB Freedom Wall.",
-    file = "apendiks_freedom_wall.png"
+    title = "Batis 3: Mga Pangkatang Chat / Group Chats (5 Screenshot)",
+    caption = "Natural at impormal na paggamit ng 'omsim', 'keri', 'awit', 'baks', at 'gets' sa pang-araw-araw na usapan sa mga group chat.",
+    files = c("apendiks_gc_1.png", "apendiks_gc_2.png", "apendiks_gc_3.png", "apendiks_gc_4.png", "apendiks_gc_5.png")
   ),
   list(
-    title = "Larawan 4: Dokumentasyon ng Pagsusuri at Pagpili ng 20 Salita",
-    caption = "Talaan ng paghahambing at pagsusuring lingguwistiko ng pangkat bago ilipat sa Digital Lexicon.",
-    file = "apendiks_talaan.png"
+    title = "Batis 4: Facebook Freedom Wall at mga Paskil (3 Screenshot)",
+    caption = "Mga halimbawa ng 'OA', 'maasim', 'nugagawen', 'mema', 'petiks', at 'budol' mula sa mga freedom wall at pampublikong paskil sa Facebook.",
+    files = c("apendiks_fb_1.png", "apendiks_fb_2.png", "apendiks_fb_3.png")
   )
 )
 
@@ -879,7 +879,7 @@ body:not(.app-entered) #main-shell { display: none; }
 }
 
 /* =====================================================================
-   MEDIA, PLACEHOLDERS, & APENDIKS CAROUSEL (ORIGINAL ORIENTATION)
+   MEDIA, PLACEHOLDERS, & APENDIKS COLLAGE CAROUSEL (ORIGINAL ORIENTATION)
    ===================================================================== */
 .w-imgbox {
   margin: 16px auto;
@@ -967,7 +967,7 @@ body:not(.app-entered) #main-shell { display: none; }
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 24px 18px;
+  padding: 18px 14px;
   overflow: hidden;
 }
 
@@ -976,6 +976,82 @@ body:not(.app-entered) #main-shell { display: none; }
   max-height: 440px;
   border-radius: 6px;
   object-fit: contain;
+}
+
+.collage-grid {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+  align-items: start;
+  margin-top: 6px;
+}
+
+.collage-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.collage-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.collage-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.collage-grid.cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 720px) {
+  .collage-grid.cols-2,
+  .collage-grid.cols-3,
+  .collage-grid.cols-4,
+  .collage-grid.cols-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .collage-grid.cols-2,
+  .collage-grid.cols-3,
+  .collage-grid.cols-4,
+  .collage-grid.cols-5 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.collage-item {
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-sm);
+  background: var(--parch);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(18, 9, 3, 0.14);
+}
+
+.collage-item a {
+  width: 100%;
+  display: block;
+}
+
+.collage-item img {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+  display: block;
+}
+
+.collage-item-cap {
+  width: 100%;
+  padding: 5px 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--parch-tint);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.collage-item.missing {
+  min-height: 150px;
+  border-style: dashed;
+  padding: 14px 10px;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  gap: 6px;
 }
 
 .carousel-badge {
@@ -1908,7 +1984,7 @@ server <- function(input, output, session) {
         tags$ul(
           tags$li(
             strong("1. Pangangalap ng Datos (Digital Observation at Crowdsourcing): "),
-            "Kinalap ang mga paunang salita mula sa tatlong pangunahing batis: (a) mga viral na bidyo at komento sa TikTok kung saan mabilis na nagbabago ang uso sa wika; (b) mga pangkatang chat (group chats) ng mga mag-aaral upang masipat ang natural at impormal na daloy ng usapan; at (c) mga paskil sa UPLB Freedom Wall na sumasalamin sa karanasan, humor, at saloobin ng kabataan sa kampus."
+            "Kinalap ang mga paunang salita mula sa apat na pangunahing batis: (a) mga viral na bidyo at komento sa TikTok; (b) mga paskil at talakayan sa X (dating Twitter); (c) mga pangkatang chat (group chats) ng mga mag-aaral; at (d) mga freedom wall at pampublikong paskil sa Facebook."
           ),
           tags$li(
             strong("2. Pagpili at Lingguwistikong Pagsusuri: "),
@@ -1926,7 +2002,7 @@ server <- function(input, output, session) {
           class = "card essay-body",
           div(class = "sec-tag", "Ikatlong Bahagi"),
           h2("Ang Diksiyonaryo: Maikling Introduksyon"),
-          p("Ang bahaging ito ang nagsisilbing puso ng 'DMM (Diksiyonaryo ng Mama Mo)', kung saan nakahanay nang paalpabeto ang dalawampung (20) neologismo at kontemporaryong ekspresyong nakalap mula sa TikTok, mga pangkatang chat, at UPLB Freedom Wall. Bawat entri sa diksiyonaryong ito ay nilapatan ng masusing pagsusuring pangwika at kultural—mula sa wastong pagpapantig, transkripsiyong ponetiko (IPA), at audio pronunciation hanggang sa etimolohiya, kahulugan sa Filipino at Ingles, suring-kultural, at halimbawang pangungusap."),
+          p("Ang bahaging ito ang nagsisilbing puso ng 'DMM (Diksiyonaryo ng Mama Mo)', kung saan nakahanay nang paalpabeto ang dalawampung (20) neologismo at kontemporaryong ekspresyong nakalap mula sa TikTok, X, mga pangkatang chat, at Facebook Freedom Wall. Bawat entri sa diksiyonaryong ito ay nilapatan ng masusing pagsusuring pangwika at kultural—mula sa wastong pagpapantig, transkripsiyong ponetiko (IPA), at audio pronunciation hanggang sa etimolohiya, kahulugan sa Filipino at Ingles, suring-kultural, at halimbawang pangungusap."),
           p("Maaaring gamitin ang search bar sa itaas upang maghanap ng tiyak na salita o kahulugan, pindutin ang alpabetikong indeks sa ibaba, o salain ang mga entri ayon sa bahagi ng pananalita at kategorya upang higit na maunawaan ang dinamikong galaw ng wikang Filipino sa kasalukuyan.")
         ),
         div(class = "card", h2("Salita ng Araw"), wcard(wotd(), TRUE)),
@@ -2071,7 +2147,7 @@ server <- function(input, output, session) {
         class = "card essay-body",
         div(class = "sec-tag", "Ikaapat na Bahagi"),
         h2("Suring-Kultural: Wika, Humor, at Lipunang Pilipino sa Panahong Digital"),
-        p("Ang mga salitang nakalap sa diksiyonaryong ito ay hindi lamang basta mga usong kataga sa internet; ang mga ito ay bintana sa kung paano nag-iisip, nakikibagay, at nakikipag-ugnayan ang mga Pilipino sa kasalukuyang lipunan. Kung susuriing mabuti ang dalawampung entri mula sa TikTok, mga pangkatang chat, at UPLB Freedom Wall, lumilitaw ang apat na pangunahing ugnayan sa pagitan ng wika at ng kontemporaryong kulturang Pilipino."),
+        p("Ang mga salitang nakalap sa diksiyonaryong ito ay hindi lamang basta mga usong kataga sa internet; ang mga ito ay bintana sa kung paano nag-iisip, nakikibagay, at nakikipag-ugnayan ang mga Pilipino sa kasalukuyang lipunan. Kung susuriing mabuti ang dalawampung entri mula sa TikTok, X, mga pangkatang chat, at Facebook Freedom Wall, lumilitaw ang apat na pangunahing ugnayan sa pagitan ng wika at ng kontemporaryong kulturang Pilipino."),
         p("Una, makikita sa mga salitang ito ang malalim na pagpapahalaga ng mga Pilipino sa katatawanan bilang mekanismo ng pagharap sa suliranin at presyur ng buhay. Sa gitna ng hirap sa pag-aaral, pagod sa trabaho, o kabiguan sa pag-ibig, ginagamit ng kabataan ang mga ekspresyong gaya ng 'awit', 'nugagawen', 'dogshow', at 'petiks' upang gawing magaan ang mabibigat na sitwasyon. Sa halip na malugmok sa stress ng mga pagsusulit o nakakahiyang pagkakamali, ibinabaling ng mga mag-aaral ang tensiyon sa isang kolektibong biro—isang katangiang matagal nang kinikilala sa kulturang Pilipino bilang paraan ng pagpapanatili ng katatagan at pagkakaisa sa gitna ng krisis."),
         p("Ikalawa, pinatutunayan ng talasalitaang ito ang patuloy at malakas na impluwensiya ng komunidad ng LGBTQ+ at ng Swardspeak sa pambansang wika. Gaya ng tinalakay nina Alba (2006) at Murphy (2017), ang gay lingo sa Pilipinas ay hindi nananatiling nakakulong sa iisang sektor; bagkus, mabilis itong inaangkin ng masa dahil sa pagiging malikhain, mapaglaro, at inklusibo nito. Ang mga salitang 'keri', 'baks', 'charing', 'yarn', at 'atecco' ay nagpapakita kung paano pinapalambot ng mga Pilipino ang mga puna o paglalambing. Halimbawa, ang paggamit ng 'baks' ay nagbubura sa hangganan ng kasarian sa pagkakaibigan, samantalang ang 'mamser' ay nag-aalok ng magalang at neutral na pantawag sa sinumang kustomer o kausap sa araw-araw na transaksiyon."),
         p("Ikatlo, kapansin-pansin din ang pagpapatuloy ng mga klasikong estratehiya sa pagbubuo ng salita sa Filipino kasabay ng pagpasok ng mga rehiyonal at banyagang elemento. Ayon kina Zorc at San Miguel (1991) at Santos (2007), matagal nang bahagi ng pagkamalikhain ng mga Tagalog ang tadbaliks o pagbabaligtad ng pantig. Makikita ito sa patuloy na pamamayagpag ng 'lodi' (mula sa idol) at sa pagsibol ng 'omsim' (mula sa mismo). Kasabay nito, ang pagpasok ng rehiyonal na katagang 'ngani' mula sa wikang Bikolano patungo sa mainstream na TikTok ay nagpapakita na ang digital na espasyo ay nagbubukas ng pinto para sa higit na demokratikong pagpapalitan ng mga wika sa Pilipinas, hindi lamang nakasentro sa Maynila (Almario, 2014)."),
@@ -2091,44 +2167,70 @@ server <- function(input, output, session) {
         idx <- slide_idx()
         total <- length(APENDIKS_SLIDES)
         sl <- APENDIKS_SLIDES[[idx]]
-        img_exists <- file.exists(file.path("www", sl$file))
+        n_files <- length(sl$files)
+        grid_cls <- paste0("collage-grid cols-", n_files)
+        
+        find_apendiks_img <- function(fname) {
+          base <- sub("\\.[^.]+$", "", fname)
+          cands <- unique(c(fname, paste0(base, c(".png", ".jpg", ".jpeg", ".webp"))))
+          for (cand in cands) {
+            if (file.exists(file.path("www", cand))) return(cand)
+          }
+          NULL
+        }
+        
         div(
           class = "card",
           div(class = "sec-tag", "Ikaanim na Bahagi"),
           h2("Apendiks: Patunay ng Pangangalap ng Datos (Crowdsourcing)"),
-          p("Narito ang mala-carousel na galeriya ng mga screenshot mula sa TikTok, mga pangkatang chat (group chats), at UPLB Freedom Wall bilang dokumentasyon at patunay ng aming pangangalap ng mga salita:"),
+          p("Narito ang interaktibong collage carousel ng labing-apat (14) na screenshot mula sa TikTok, X, mga pangkatang chat (GCs), at mga freedom wall at paskil sa Facebook bilang patunay ng pangangalap ng datos:"),
           div(
             class = "carousel-shell",
             div(
               class = "carousel-stage",
-              span(class = "carousel-badge", paste0("Larawan ", idx, " ng ", total)),
-              if (img_exists) {
-                tags$img(src = sl$file, alt = sl$title)
-              } else {
-                tagList(
-                  div(style = "font-size: 3rem; margin-bottom: 8px;", "📸"),
-                  h3(style = "margin: 4px 0;", sl$title),
-                  p(style = "max-width: 52ch; color: var(--ink-muted); margin: 6px auto 12px;", sl$caption),
-                  tags$small(
-                    style = "background: var(--gold-soft); padding: 6px 12px; border-radius: 6px; font-family: var(--font-mono);",
-                    paste0("Placeholder ng Screenshot: I-save ang iyong larawan bilang www/", sl$file)
-                  )
-                )
-              }
-            ),
-            if (img_exists) {
+              span(class = "carousel-badge", paste0("Slide ", idx, " ng ", total, " • ", sl$title)),
               div(
-                style = "margin-top: 12px; text-align: center;",
-                strong(sl$title),
-                p(style = "margin: 4px 0 0; font-size: 0.92rem; color: var(--ink-muted);", sl$caption)
+                class = grid_cls,
+                lapply(seq_along(sl$files), function(k) {
+                  fname <- sl$files[k]
+                  found <- find_apendiks_img(fname)
+                  if (!is.null(found)) {
+                    div(
+                      class = "collage-item",
+                      tags$a(
+                        href = found,
+                        target = "_blank",
+                        rel = "noopener",
+                        title = "Pindutin upang buksan nang buo sa bagong tab",
+                        tags$img(src = found, alt = paste0(sl$title, " - Larawan ", k), loading = "lazy")
+                      ),
+                      div(class = "collage-item-cap", paste0("Screenshot #", k, " (Pindutin upang palakihin)"))
+                    )
+                  } else {
+                    div(
+                      class = "collage-item missing",
+                      span(style = "font-size: 1.6rem;", "📸"),
+                      strong(paste0("Screenshot #", k)),
+                      tags$small(
+                        style = "font-family: var(--font-mono);",
+                        paste0("www/", fname)
+                      )
+                    )
+                  }
+                })
               )
-            },
+            ),
+            div(
+              style = "margin-top: 12px; text-align: center;",
+              strong(sl$title),
+              p(style = "margin: 4px 0 0; font-size: 0.92rem; color: var(--ink-muted);", sl$caption)
+            ),
             div(
               class = "carousel-controls",
               tags$button(
                 type = "button",
                 class = "btn-w secondary",
-                `aria-label` = "Nakaraang screenshot",
+                `aria-label` = "Nakaraang kategorya",
                 onclick = go("slide_move", "prev"),
                 "← Nakaraan"
               ),
@@ -2138,7 +2240,7 @@ server <- function(input, output, session) {
                   tags$button(
                     type = "button",
                     class = if (i == idx) "carousel-dot active" else "carousel-dot",
-                    `aria-label` = paste("Pumunta sa larawan", i),
+                    `aria-label` = paste("Pumunta sa slide", i),
                     onclick = go("slide_move", as.character(i)),
                     as.character(i)
                   )
@@ -2147,7 +2249,7 @@ server <- function(input, output, session) {
               tags$button(
                 type = "button",
                 class = "btn-w",
-                `aria-label` = "Susunod na screenshot",
+                `aria-label` = "Susunod na kategorya",
                 onclick = go("slide_move", "next"),
                 "Susunod →"
               )
@@ -2166,12 +2268,11 @@ server <- function(input, output, session) {
           tags$li("Almario, V. S. (2014). ", em("Madalas itanong hinggil sa wikang pambansa"), ". Komisyon sa Wikang Filipino."),
           tags$li("Murphy, R. (2017). ", em("Swardspeak: A sociolinguistic study of Philippine gay lingo"), " [Master's thesis, University of the Philippines Diliman]."),
           tags$li("Santos, L. K. (2007). ", em("Balarila ng wikang pambansa"), " (Ika-4 na ed.). Komisyon sa Wikang Filipino."),
-          tags$li("UPLB Freedom Wall. (2025–2026). ", em("Mga paskil at talakayan ng mga mag-aaral sa komunidad"), " [Online forum]. Facebook."),
           tags$li("Zorc, R. D., & San Miguel, R. (1991). ", em("Tagalog slang dictionary"), ". De La Salle University Press.")
         ),
         hr(),
         h3("Paghahayag ng Paggamit ng AI (AI Disclosure)"),
-        p("Alinsunod sa Etika at Integridad ng Pananaliksik, ipinapahayag ng mga may-akda na ang Artificial Intelligence (AI) ay ginamit lamang bilang pantulong sa pagpapakinis ng wika, gramatika, at pag-oorganisa ng mga impormasyon, habang ang aktwal na pangangalap ng mga salita sa TikTok, mga pangkatang chat, at UPLB Freedom Wall, pati na ang pagsusuring pangwika at kultural, ay isinagawa ng mga mag-aaral.")
+        p("Alinsunod sa Etika at Integridad ng Pananaliksik, ipinapahayag ng mga may-akda na ang Artificial Intelligence (AI) ay ginamit lamang bilang pantulong sa pagpapakinis ng wika, gramatika, at pag-oorganisa ng mga impormasyon, habang ang aktwal na pangangalap ng mga salita sa TikTok, X, mga pangkatang chat, at Facebook Freedom Wall, pati na ang pagsusuring pangwika at kultural, ay isinagawa ng mga mag-aaral.")
       )
     )
   })
