@@ -15,10 +15,87 @@ library(shiny)
 # =====================================================================
 SITE_NAME   <- "DMM (Diksiyonaryo ng Mama Mo)"
 SITE_TAG    <- "Diksiyonaryo ng mga Bagong Salita ng Pilipino"
-LOGO_IMG    <- NULL   # <- Kung may logo file (hal. "logo.png"), ilagay sa "www/" at palitan ang NULL ng "logo.png"
-LOGO_EMOJI  <- "📖"
+LOGO_IMG    <- NULL   # <- Kung may sariling image file (hal. "logo.png"), ilagay sa "www/" at palitan ang NULL ng "logo.png"
 AUTHOR      <- "Cale, Aaron Cohen | Sta. Romana, Maria Mikaella | Aggabao, May Richie / WIKA 1 - B1"
 YEAR        <- format(Sys.Date(), "%Y")
+
+brand_logo <- function(size = 110) {
+  if (!is.null(LOGO_IMG)) {
+    return(tags$img(src = LOGO_IMG, alt = SITE_NAME, style = sprintf("height:%dpx;", size)))
+  }
+  HTML(sprintf('
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="%1$d" height="%1$d" role="img" aria-label="Ilustrasyon ng babaeng may hawak na libro" style="display:inline-block; vertical-align:middle;">
+      <defs>
+        <radialGradient id="dmmHalo" cx="50%%" cy="45%%" r="50%%">
+          <stop offset="0%%" stop-color="#f3c677" stop-opacity="0.35"/>
+          <stop offset="100%%" stop-color="#c8903a" stop-opacity="0.06"/>
+        </radialGradient>
+        <linearGradient id="dmmTerno" x1="0%%" y1="0%%" x2="0%%" y2="100%%">
+          <stop offset="0%%" stop-color="#8b2635"/>
+          <stop offset="100%%" stop-color="#571520"/>
+        </linearGradient>
+        <linearGradient id="dmmSkin" x1="0%%" y1="0%%" x2="0%%" y2="100%%">
+          <stop offset="0%%" stop-color="#e4a97d"/>
+          <stop offset="100%%" stop-color="#c9885b"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Medallion Frame -->
+      <circle cx="70" cy="70" r="65" fill="url(#dmmHalo)" stroke="#c8903a" stroke-width="2.5"/>
+      <circle cx="70" cy="70" r="60" fill="none" stroke="#e8be72" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+      <!-- Hair Bun (Pusod) & Gold Hairpin (Payneta) -->
+      <circle cx="70" cy="24" r="13" fill="#1e110a"/>
+      <path d="M58 21 Q70 15 82 21" fill="none" stroke="#e8be72" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="83" cy="21" r="2" fill="#e8be72"/>
+
+      <!-- Back Hair -->
+      <path d="M47 46 C45 64 51 76 70 76 C89 76 95 64 93 46 Z" fill="#1e110a"/>
+
+      <!-- Butterfly Sleeves (Terno) & Bodice -->
+      <path d="M48 68 C33 58 25 68 33 84 L45 86 Z" fill="url(#dmmTerno)" stroke="#c8903a" stroke-width="1.2"/>
+      <path d="M92 68 C107 58 115 68 107 84 L95 86 Z" fill="url(#dmmTerno)" stroke="#c8903a" stroke-width="1.2"/>
+      <path d="M44 74 C44 66 56 63 70 63 C84 63 96 66 96 74 L101 116 C82 122 58 122 39 116 Z" fill="url(#dmmTerno)" stroke="#c8903a" stroke-width="1.2"/>
+      <!-- Gold Panuelo / Collar Trim -->
+      <path d="M53 66 Q70 80 87 66" fill="none" stroke="#e8be72" stroke-width="1.8"/>
+
+      <!-- Neck & Face -->
+      <rect x="64" y="54" width="12" height="13" rx="5" fill="#c9885b"/>
+      <path d="M53 41 C53 27 87 27 87 41 C87 54 80 61 70 61 C60 61 53 54 53 41 Z" fill="url(#dmmSkin)"/>
+
+      <!-- Parted Hair Framing Face & Gold Earrings -->
+      <path d="M52 43 C52 25 70 23 70 23 C63 31 57 38 53 46 Z" fill="#1e110a"/>
+      <path d="M88 43 C88 25 70 23 70 23 C77 31 83 38 87 46 Z" fill="#1e110a"/>
+      <circle cx="52" cy="48" r="2.2" fill="#e8be72"/>
+      <circle cx="88" cy="48" r="2.2" fill="#e8be72"/>
+
+      <!-- Facial Features (Brows, Eyes, Nose, Gentle Smile) -->
+      <path d="M59 38 Q63 36 66 38" fill="none" stroke="#1e110a" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M74 38 Q77 36 81 38" fill="none" stroke="#1e110a" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="63" cy="41.5" r="1.7" fill="#1e110a"/>
+      <circle cx="77" cy="41.5" r="1.7" fill="#1e110a"/>
+      <path d="M70 42 L69 47 L71 47" fill="none" stroke="#a66841" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M65 51.5 Q70 55 75 51.5" fill="none" stroke="#8b2635" stroke-width="1.6" stroke-linecap="round"/>
+
+      <!-- Open Book -->
+      <path d="M35 84 L70 91 L105 84 L103 113 L70 120 L37 113 Z" fill="#5c3118" stroke="#c8903a" stroke-width="1.4"/>
+      <path d="M38 82 L70 89 L70 116 L39 109 Z" fill="#fffaf0" stroke="#c8903a" stroke-width="1"/>
+      <path d="M102 82 L70 89 L70 116 L101 109 Z" fill="#f5ead4" stroke="#c8903a" stroke-width="1"/>
+      <line x1="70" y1="89" x2="70" y2="117" stroke="#9a5b13" stroke-width="1.5"/>
+      <!-- Page Lines -->
+      <line x1="44" y1="90" x2="64" y2="94" stroke="#cbb48e" stroke-width="1.2"/>
+      <line x1="44" y1="96" x2="64" y2="100" stroke="#cbb48e" stroke-width="1.2"/>
+      <line x1="44" y1="102" x2="61" y2="105" stroke="#cbb48e" stroke-width="1.2"/>
+      <line x1="76" y1="94" x2="96" y2="90" stroke="#cbb48e" stroke-width="1.2"/>
+      <line x1="76" y1="100" x2="96" y2="96" stroke="#cbb48e" stroke-width="1.2"/>
+      <line x1="79" y1="105" x2="96" y2="102" stroke="#cbb48e" stroke-width="1.2"/>
+
+      <!-- Hands Holding the Book -->
+      <ellipse cx="38" cy="98" rx="4.5" ry="6" fill="url(#dmmSkin)" stroke="#9a5b13" stroke-width="0.9"/>
+      <ellipse cx="102" cy="98" rx="4.5" ry="6" fill="url(#dmmSkin)" stroke="#9a5b13" stroke-width="0.9"/>
+    </svg>
+  ', size))
+}
 
 # =====================================================================
 # [BAHAGI 2] DATOS NG 20 SALITA (MULA SA NEW WORDS.PDF)
@@ -453,14 +530,8 @@ body:not(.app-entered) #main-shell { display: none; }
 }
 
 .cover-logo {
-  font-size: clamp(3.5rem, 10vw, 5rem);
-  margin-bottom: 10px;
+  margin-bottom: 14px;
   line-height: 1;
-}
-
-.cover-logo img {
-  max-height: 120px;
-  margin-bottom: 10px;
 }
 
 .cover-title {
@@ -532,12 +603,10 @@ body:not(.app-entered) #main-shell { display: none; }
   color: var(--ink);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-height: 44px;
   white-space: nowrap;
 }
-
-.logo img { height: 34px; }
 
 .nav {
   display: flex;
@@ -1248,15 +1317,6 @@ body:not(.app-entered) #main-shell { display: none; }
   line-height: 1.65;
 }
 
-.guide-note {
-  background: var(--gold-soft);
-  border-left: 4px solid var(--gold);
-  border-radius: 0 8px 8px 0;
-  padding: 12px 16px;
-  margin-bottom: 16px;
-  font-size: 0.92rem;
-}
-
 /* =====================================================================
    MOBILE BOTTOM QUICK-ACTION BAR
    ===================================================================== */
@@ -1485,7 +1545,7 @@ ui <- fluidPage(
       div(class = "cover-kicker", "WIKA 1 • Digital Lexicon"),
       div(
         class = "cover-logo",
-        if (is.null(LOGO_IMG)) span(`aria-hidden` = "true", LOGO_EMOJI) else tags$img(src = LOGO_IMG, alt = SITE_NAME)
+        brand_logo(124)
       ),
       h1(class = "cover-title", SITE_NAME),
       p(class = "cover-sub", SITE_TAG),
@@ -1512,7 +1572,7 @@ ui <- fluidPage(
             href = "#cover",
             `aria-label` = paste(SITE_NAME, "— Bumalik sa pabalat"),
             onclick = go("back_cover", "1"),
-            if (is.null(LOGO_IMG)) span(`aria-hidden` = "true", LOGO_EMOJI) else tags$img(src = LOGO_IMG, alt = ""),
+            brand_logo(38),
             SITE_NAME
           )
         ),
