@@ -863,7 +863,7 @@ body:not(.app-entered) #main-shell { display: none; }
 
 .wotd-grid {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
   gap: 18px;
   align-items: center;
 }
@@ -879,25 +879,30 @@ body:not(.app-entered) #main-shell { display: none; }
 }
 
 /* =====================================================================
-   MEDIA, PLACEHOLDERS, & APENDIKS CAROUSEL
+   MEDIA, PLACEHOLDERS, & APENDIKS CAROUSEL (ORIGINAL ORIENTATION)
    ===================================================================== */
 .w-imgbox {
-  margin: 16px 0;
+  margin: 16px auto;
   border: 1.5px solid var(--gold);
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--parch);
   text-align: center;
+  width: fit-content;
+  max-width: 100%;
 }
 
 .w-imgbox img {
-  width: 100%;
-  max-height: 360px;
-  object-fit: cover;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 520px;
   display: block;
+  margin: 0 auto;
 }
 
 .w-imgbox.placeholder {
+  width: 100%;
   border-style: dashed;
   padding: 26px 16px;
   color: var(--ink-muted);
@@ -914,7 +919,8 @@ body:not(.app-entered) #main-shell { display: none; }
   border: 1.5px solid var(--gold);
   border-radius: var(--radius-sm);
   overflow: hidden;
-  height: 135px;
+  width: 100%;
+  height: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -925,12 +931,14 @@ body:not(.app-entered) #main-shell { display: none; }
 
 .w-thumb img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  max-height: 240px;
+  object-fit: contain;
   display: block;
 }
 
 .w-thumb.placeholder {
+  min-height: 135px;
   border-style: dashed;
   padding: 10px;
   font-size: 0.82rem;
