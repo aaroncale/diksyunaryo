@@ -221,7 +221,7 @@ WORDS <- list(
   W("omsim", "om·sim", "/ˈomsim/", "Pandamdam (Interjection)", "Ekspresyon",
     c("Pahayag ng lubos na pagsang-ayon; katumbas ng 'eksakto' o 'tama'."),
     c("Exactly; that's right."),
-    "Mei: \"Pagod ka na ba, Mei?\" AC: \"Omsim!\"",
+    "AC: \"Pagod ka na ba, Mei?\" Mei: \"Omsim!\"",
     c("tama", "eksakto", "tumpak"), c("mali", "hindi"),
     "Binaligtad na pantig (tadbaliks) ng salitang 'mismo' (mis-mo -> om-sim) na unang hiniram mula sa wikang Espanyol.",
     "Nagpapakita ito ng patuloy na sigla ng tradisyonal na pagbabaligtad ng pantig sa urban na kabataan at magbabarkada bilang pabiro ngunit matibay na pagpapatunay sa sinabi ng kausap."),
