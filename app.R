@@ -13,7 +13,7 @@ library(shiny)
 # =====================================================================
 # [BAHAGI 1] PANGALAN NG WEBSITE, LOGO, AT MGA MAY-AKDA
 # =====================================================================
-SITE_NAME   <- "Aklat-Salita"
+SITE_NAME   <- "DMM (Diksiyonaryo ng Mama Mo)"
 SITE_TAG    <- "Diksiyonaryo ng mga Bagong Salita ng Pilipino"
 LOGO_IMG    <- NULL   # <- Kung may logo file (hal. "logo.png"), ilagay sa "www/" at palitan ang NULL ng "logo.png"
 LOGO_EMOJI  <- "📖"
@@ -317,7 +317,7 @@ word_media <- function(e, thumb = FALSE) {
 
 CSS <- "
 /* =====================================================================
-   DESIGN SYSTEM: AKLAT-SALITA (Editorial Lexicon + WCAG 2.2 AA/AAA)
+   DESIGN SYSTEM: DMM (DIKSIYONARYO NG MAMA MO)
    ===================================================================== */
 :root {
   --wood-deep: #1e1008;
@@ -433,7 +433,7 @@ body:not(.app-entered) #main-shell { display: none; }
 
 .cover-box {
   width: 100%;
-  max-width: 640px;
+  max-width: 680px;
   padding: clamp(32px, 6vw, 56px) clamp(22px, 5vw, 48px);
   border: 3px double var(--gold);
   border-radius: var(--radius-lg);
@@ -465,12 +465,12 @@ body:not(.app-entered) #main-shell { display: none; }
 
 .cover-title {
   font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  font-size: clamp(1.95rem, 6vw, 3.1rem);
   font-weight: 700;
-  letter-spacing: 1px;
-  margin: 0 0 10px;
+  letter-spacing: 0.5px;
+  margin: 0 0 12px;
   color: #fff6e0;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .cover-sub {
@@ -515,7 +515,7 @@ body:not(.app-entered) #main-shell { display: none; }
 }
 
 .top-inner {
-  max-width: 1240px;
+  max-width: 1260px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -526,7 +526,7 @@ body:not(.app-entered) #main-shell { display: none; }
 
 .logo {
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: 1.15rem;
   font-weight: 700;
   text-decoration: none;
   color: var(--ink);
@@ -554,11 +554,11 @@ body:not(.app-entered) #main-shell { display: none; }
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 6px 12px;
+  padding: 6px 11px;
   text-decoration: none;
   color: var(--ink);
   font-weight: 600;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   border-radius: 8px;
   white-space: nowrap;
   border: 1px solid transparent;
@@ -572,7 +572,7 @@ body:not(.app-entered) #main-shell { display: none; }
   font-weight: 700;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .top-inner {
     flex-direction: column;
     align-items: stretch;
@@ -600,7 +600,7 @@ body:not(.app-entered) #main-shell { display: none; }
 .hero h1 {
   font-family: var(--font-serif);
   color: #fff6e0;
-  font-size: clamp(1.85rem, 5vw, 2.75rem);
+  font-size: clamp(1.65rem, 4.5vw, 2.5rem);
   font-weight: 700;
   letter-spacing: 0.5px;
   margin: 0;
@@ -860,7 +860,6 @@ body:not(.app-entered) #main-shell { display: none; }
 
 .w-thumb.placeholder span { font-size: 1.5rem; }
 
-/* Apendiks Interactive Carousel */
 .carousel-shell {
   background: var(--parch);
   border: 2px solid var(--gold);
@@ -1325,7 +1324,10 @@ body:not(.app-entered) #main-shell { display: none; }
 "
 
 JS <- "
-function bigkas(t) {
+// 1. Custom Voice Audio Player (www/<salita>.mp3) with Browser TTS Fallback
+var currentAudio = null;
+
+function bigkasFallback(t) {
   if (!('speechSynthesis' in window)) {
     alert('Paumanhin, hindi sinusuportahan ng iyong browser ang audio pronunciation.');
     return;
@@ -1346,26 +1348,50 @@ function bigkas(t) {
   window.speechSynthesis.speak(u);
 }
 
+function bigkas(t) {
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+  }
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  var fname = t.toLowerCase().replace(/[^a-z0-9]+/g, '_') + '.mp3';
+  var audio = new Audio(fname);
+  currentAudio = audio;
+
+  audio.onerror = function() {
+    bigkasFallback(t);
+  };
+
+  audio.play().catch(function() {
+    bigkasFallback(t);
+  });
+}
+
 if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = function() {
     window.speechSynthesis.getVoices();
   };
 }
 
+// 2. Font Scale & Dark Mode Persistence
 function fs(d) {
   var s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 16;
   var next = Math.min(22, Math.max(13, s + d));
   document.documentElement.style.setProperty('--fs', next + 'px');
-  try { localStorage.setItem('aklat_fs', next); } catch (e) {}
+  try { localStorage.setItem('dmm_fs', next); } catch (e) {}
 }
 
 function toggleDark(isDark) {
   document.body.classList.toggle('dark', isDark);
   var cb = document.getElementById('dark-toggle');
   if (cb) cb.checked = isDark;
-  try { localStorage.setItem('aklat_dark', isDark ? '1' : '0'); } catch (e) {}
+  try { localStorage.setItem('dmm_dark', isDark ? '1' : '0'); } catch (e) {}
 }
 
+// 3. Keyboard Shortcuts ('/' to search, 'Escape' to blur)
 document.addEventListener('keydown', function(e) {
   if (!document.body.classList.contains('app-entered')) return;
   var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
@@ -1380,6 +1406,7 @@ document.addEventListener('keydown', function(e) {
   }
 });
 
+// 4. Shiny Custom Message Handlers
 Shiny.addCustomMessageHandler('setEntered', function(val) {
   document.body.classList.toggle('app-entered', !!val);
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1398,9 +1425,9 @@ Shiny.addCustomMessageHandler('setActiveNav', function(page) {
 
 document.addEventListener('DOMContentLoaded', function() {
   try {
-    var savedFs = localStorage.getItem('aklat_fs');
+    var savedFs = localStorage.getItem('dmm_fs');
     if (savedFs) document.documentElement.style.setProperty('--fs', savedFs + 'px');
-    var savedDark = localStorage.getItem('aklat_dark') === '1';
+    var savedDark = localStorage.getItem('dmm_dark') === '1';
     if (savedDark) toggleDark(true);
   } catch (e) {}
 });
@@ -1784,7 +1811,7 @@ server <- function(input, output, session) {
         p("Sa kasalukuyang panahon ng mabilisang komunikasyong digital, lalong bumilis ang proseso ng pagbubuo at pagpapalaganap ng mga bagong salita. Ang social media platforms gaya ng TikTok, Facebook, X (dating Twitter), at ang mga pangkatang chat (group chats) ay nagsisilbing makabagong lunduyan ng malikhaing paglalaro sa wika. Mula sa mga pinaikling parirala, binaligtad na pantig o tadbaliks, isinafilipinong hiram na salita mula sa Ingles at Espanyol, hanggang sa mga ekspresyong nagmula sa Swardspeak at mga rehiyonal na wika, naipamamalas ng mga Pilipino—lalo na ng kabataan at mga mag-aaral—ang pambihirang talas sa paglikha ng mga katagang mabilis na nakaaantig at nauunawaan ng nakararami (Alba, 2006; Santos, 2007)."),
         p("Gayunpaman, madalas na itinuturing ng mga konserbatibong pananaw na 'balbal', 'mababaw', o 'pansamantala' lamang ang mga salitang ito kaya't hindi nabibigyan ng sapat na pansin sa mga pormal na sanggunian. Dito pumapasok ang kritikal na kahalagahan ng leksikograpiya o ang sistematikong pagtatala at pagsusuri ng mga salita sa isang diksiyonaryo. Gaya ng binigyang-diin nina Zorc at San Miguel (1991) sa kanilang pagtatala ng mga salitang balbal at kolokyal sa Filipino, ang pagdodokumento ng mga di-pormal na bokabularyo ay hindi pagpapababa sa antas ng wika; bagkus, ito ay pagkilala sa aktwal na kasaysayan, talino, at sikolohiya ng mga Pilipinong gumagamit nito sa pang-araw-araw na buhay."),
         p("Ang bawat neologismo ay may nakakabit na kuwentong kultural. Halimbawa, ang pag-usbong ng salitang 'mamser' sa sektor ng serbisyo ay nagpapakita ng paghahanap ng mga manggagawang Pilipino ng isang magalang ngunit neutral sa kasariang pantawag, samantalang ang paglaganap ng 'keri', 'baks', at 'charing' ay patunay sa malalim na ambag ng komunidad ng LGBTQ+ sa pambansang kamalayan (Alba, 2006; Murphy, 2017). Kung hindi maitatala ang mga salitang ito, kasama ang kanilang pinagmulan, bahagi ng pananalita, at konteksto ng paggamit, nanganganib na mawala ang mahalagang bahagi ng ating kontemporaryong kasaysayang panlipunan."),
-        p("Bilang tugon sa pangangailangang ito, binuo ang 'Aklat-Salita: Diksiyonaryo ng mga Bagong Salita ng Pilipino' bilang isang digital lexicon na naglalayong itala, suriin, at ipaliwanag ang dalawampung (20) makabagong salita at ekspresyong gamit na gamit sa kasalukuyan. Higit pa sa simpleng pagbibigay ng kahulugan, sinusuri ng proyektong ito ang estrukturang pangwika at ang kabuluhang kultural ng bawat salita upang magsilbing kapaki-pakinabang na sanggunian para sa mga mag-aaral, guro, at mananaliksik ng wikang Filipino.")
+        p("Bilang tugon sa pangangailangang ito, binuo ang 'DMM (Diksiyonaryo ng Mama Mo): Diksiyonaryo ng mga Bagong Salita ng Pilipino' bilang isang digital lexicon na naglalayong itala, suriin, at ipaliwanag ang dalawampung (20) makabagong salita at ekspresyong gamit na gamit sa kasalukuyan. Higit pa sa simpleng pagbibigay ng kahulugan, sinusuri ng proyektong ito ang estrukturang pangwika at ang kabuluhang kultural ng bawat salita upang magsilbing kapaki-pakinabang na sanggunian para sa mga mag-aaral, guro, at mananaliksik ng wikang Filipino.")
       ),
       
       metodo = div(
@@ -1813,7 +1840,7 @@ server <- function(input, output, session) {
           class = "card essay-body",
           div(class = "sec-tag", "Ikatlong Bahagi"),
           h2("Ang Diksiyonaryo: Maikling Introduksyon"),
-          p("Ang bahaging ito ang nagsisilbing puso ng 'Aklat-Salita', kung saan nakahanay nang paalpabeto ang dalawampung (20) neologismo at kontemporaryong ekspresyong nakalap mula sa TikTok, mga pangkatang chat, at UPLB Freedom Wall. Bawat entri sa diksiyonaryong ito ay nilapatan ng masusing pagsusuring pangwika at kultural—mula sa wastong pagpapantig, transkripsiyong ponetiko (IPA), at audio pronunciation hanggang sa etimolohiya, kahulugan sa Filipino at Ingles, suring-kultural, at halimbawang pangungusap."),
+          p("Ang bahaging ito ang nagsisilbing puso ng 'DMM (Diksiyonaryo ng Mama Mo)', kung saan nakahanay nang paalpabeto ang dalawampung (20) neologismo at kontemporaryong ekspresyong nakalap mula sa TikTok, mga pangkatang chat, at UPLB Freedom Wall. Bawat entri sa diksiyonaryong ito ay nilapatan ng masusing pagsusuring pangwika at kultural—mula sa wastong pagpapantig, transkripsiyong ponetiko (IPA), at audio pronunciation hanggang sa etimolohiya, kahulugan sa Filipino at Ingles, suring-kultural, at halimbawang pangungusap."),
           p("Maaaring gamitin ang search bar sa itaas upang maghanap ng tiyak na salita o kahulugan, pindutin ang alpabetikong indeks sa ibaba, o salain ang mga entri ayon sa bahagi ng pananalita at kategorya upang higit na maunawaan ang dinamikong galaw ng wikang Filipino sa kasalukuyan.")
         ),
         div(class = "card", h2("Salita ng Araw"), wcard(wotd(), TRUE)),
@@ -1970,7 +1997,7 @@ server <- function(input, output, session) {
         class = "card essay-body",
         div(class = "sec-tag", "Ikalimang Bahagi"),
         h2("Konklusyon"),
-        p("Mula sa isinagawang pangangalap at pagsusuri sa dalawampung (20) makabagong salita sa 'Aklat-Salita', napatunayan na ang mga neologismo at salitang balbal ay hindi simpleng palamuti o pansamantalang ingay lamang sa social media. Ang bawat kataga—mula sa mga tadbaliks na 'omsim' at 'lodi', mga hiram at inangkop na salitang 'keri', 'gets', 'dogshow', at 'forda', mga rehiyonal na katagang gaya ng 'ngani', hanggang sa mga ekspresyong nakaugat sa karanasan ng kabataan at manggagawa tulad ng 'mamser', 'petiks', 'budol', at 'paldo'—ay may malinaw na lohikang pangwika at malalim na pinag-uugatang kultural."),
+        p("Mula sa isinagawang pangangalap at pagsusuri sa dalawampung (20) makabagong salita sa 'DMM (Diksiyonaryo ng Mama Mo)', napatunayan na ang mga neologismo at salitang balbal ay hindi simpleng palamuti o pansamantalang ingay lamang sa social media. Ang bawat kataga—mula sa mga tadbaliks na 'omsim' at 'lodi', mga hiram at inangkop na salitang 'keri', 'gets', 'dogshow', at 'forda', mga rehiyonal na katagang gaya ng 'ngani', hanggang sa mga ekspresyong nakaugat sa karanasan ng kabataan at manggagawa tulad ng 'mamser', 'petiks', 'budol', at 'paldo'—ay may malinaw na lohikang pangwika at malalim na pinag-uugatang kultural."),
         p("Higit sa lahat, ipinapakita ng proyektong ito ang kahalagahan ng aktibong pagtatala at pagdodokumento ng mga kontemporaryong bokabularyo sa pamamagitan ng makabagong teknolohiya gaya ng R Shiny. Sa pamamagitan ng sistematikong leksikograpiya, napangangalagaan natin ang buhay na kasaysayan ng wikang Filipino at nabibigyan ng boses ang malikhaing paraan ng pakikipag-ugnayan ng kasalukuyang henerasyon.")
       ),
       
@@ -2049,7 +2076,7 @@ server <- function(input, output, session) {
         h2("Sanggunian (APA 7th Edition)"),
         tags$ul(
           class = "apa-list",
-          tags$li("Alba, R. A. (2006, Hunyo 5). ", em("The Filipino gayspeak (Filipino gay lingo)"), ". National Commission for Culture and the Arts (NCCA). https://ncca.gov.ph/about-culture-and-arts/in-focus/the-filipino-gayspeak-filino-gay-lingo/"),
+          tags$li("Alba, R. A. (2006, Hunyo 5). ", em("The Filipino gayspeak (Filipino gay lingo)"), ". National Commission for Culture and the Arts (NCCA). https://ncca.gov.ph/about-culture-and-arts/in-focus/the-filipino-gayspeak-filipino-gay-lingo/"),
           tags$li("Almario, V. S. (2014). ", em("Madalas itanong hinggil sa wikang pambansa"), ". Komisyon sa Wikang Filipino."),
           tags$li("Murphy, R. (2017). ", em("Swardspeak: A sociolinguistic study of Philippine gay lingo"), " [Master's thesis, University of the Philippines Diliman]."),
           tags$li("Santos, L. K. (2007). ", em("Balarila ng wikang pambansa"), " (Ika-4 na ed.). Komisyon sa Wikang Filipino."),
