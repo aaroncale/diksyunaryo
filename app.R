@@ -1,11 +1,6 @@
 # =====================================================================
-# DIKSIYONARYO NG MGA BAGONG SALITA  -  R + Shiny (Pinal na Edisyon)
+# DIKSIYONARYO NG MGA BAGONG SALITA  -  R + Shiny (Interactive Diksiyonaryo Edition)
 # Batay sa Panuto ng WIKA 1: Pagbuo ng Diksiyonaryo (Option A: Digital Lexicon)
-#
-# PAANO PATAKBUHIN ANG APP:
-# 1. Siguraduhing naka-install ang 'shiny' package: install.packages("shiny")
-# 2. Buksan ang file na ito sa RStudio at pindutin ang "Run App" sa itaas,
-#    O i-type sa R Console: shiny::runApp("app.R")
 # =====================================================================
 
 library(shiny)
@@ -14,9 +9,10 @@ library(shiny)
 # [BAHAGI 1] PANGALAN NG WEBSITE, LOGO, AT MGA MAY-AKDA
 # =====================================================================
 SITE_NAME   <- "DMM (Diksiyonaryo ng Mama Mo)"
+SITE_SHORT  <- "DMM"
 SITE_TAG    <- "Diksiyonaryo ng mga Bagong Salita ng Pilipino"
-LOGO_IMG    <- NULL   # <- Kung may sariling image file (hal. "logo.png"), ilagay sa "www/" at palitan ang NULL ng "logo.png"
-AUTHOR      <- "Cale, Aaron Cohen | Sta. Romana, Maria Mikaella | Aggabao, May Richie / WIKA 1 - B1"
+LOGO_IMG    <- NULL
+AUTHOR      <- "Cale, Aaron Cohen | Sta. Romana, Maria Mikaella | Aggabao, May Richie • WIKA 1 - B1"
 YEAR        <- format(Sys.Date(), "%Y")
 
 brand_logo <- function(size = 110) {
@@ -24,10 +20,10 @@ brand_logo <- function(size = 110) {
     return(tags$img(src = LOGO_IMG, alt = SITE_NAME, style = sprintf("height:%dpx;", size)))
   }
   HTML(sprintf('
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="%1$d" height="%1$d" role="img" aria-label="Ilustrasyon ng babaeng may hawak na libro" style="display:inline-block; vertical-align:middle;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="%1$d" height="%1$d" role="img" aria-label="Sagisag ng DMM: Babaeng may hawak na aklat" style="display:inline-block; vertical-align:middle;">
       <defs>
         <radialGradient id="dmmHalo" cx="50%%" cy="45%%" r="50%%">
-          <stop offset="0%%" stop-color="#f3c677" stop-opacity="0.35"/>
+          <stop offset="0%%" stop-color="#f3c677" stop-opacity="0.38"/>
           <stop offset="100%%" stop-color="#c8903a" stop-opacity="0.06"/>
         </radialGradient>
         <linearGradient id="dmmTerno" x1="0%%" y1="0%%" x2="0%%" y2="100%%">
@@ -39,66 +35,169 @@ brand_logo <- function(size = 110) {
           <stop offset="100%%" stop-color="#c9885b"/>
         </linearGradient>
       </defs>
-
-      <!-- Medallion Frame -->
       <circle cx="70" cy="70" r="65" fill="url(#dmmHalo)" stroke="#c8903a" stroke-width="2.5"/>
       <circle cx="70" cy="70" r="60" fill="none" stroke="#e8be72" stroke-width="0.9" stroke-dasharray="3 3"/>
-
-      <!-- Hair Bun (Pusod) & Gold Hairpin (Payneta) -->
       <circle cx="70" cy="24" r="13" fill="#1e110a"/>
       <path d="M58 21 Q70 15 82 21" fill="none" stroke="#e8be72" stroke-width="2" stroke-linecap="round"/>
       <circle cx="83" cy="21" r="2" fill="#e8be72"/>
-
-      <!-- Back Hair -->
       <path d="M47 46 C45 64 51 76 70 76 C89 76 95 64 93 46 Z" fill="#1e110a"/>
-
-      <!-- Butterfly Sleeves (Terno) & Bodice -->
       <path d="M48 68 C33 58 25 68 33 84 L45 86 Z" fill="url(#dmmTerno)" stroke="#c8903a" stroke-width="1.2"/>
       <path d="M92 68 C107 58 115 68 107 84 L95 86 Z" fill="url(#dmmTerno)" stroke="#c8903a" stroke-width="1.2"/>
       <path d="M44 74 C44 66 56 63 70 63 C84 63 96 66 96 74 L101 116 C82 122 58 122 39 116 Z" fill="url(#dmmTerno)" stroke="#c8903a" stroke-width="1.2"/>
-      <!-- Gold Panuelo / Collar Trim -->
       <path d="M53 66 Q70 80 87 66" fill="none" stroke="#e8be72" stroke-width="1.8"/>
-
-      <!-- Neck & Face -->
       <rect x="64" y="54" width="12" height="13" rx="5" fill="#c9885b"/>
       <path d="M53 41 C53 27 87 27 87 41 C87 54 80 61 70 61 C60 61 53 54 53 41 Z" fill="url(#dmmSkin)"/>
-
-      <!-- Parted Hair Framing Face & Gold Earrings -->
       <path d="M52 43 C52 25 70 23 70 23 C63 31 57 38 53 46 Z" fill="#1e110a"/>
       <path d="M88 43 C88 25 70 23 70 23 C77 31 83 38 87 46 Z" fill="#1e110a"/>
       <circle cx="52" cy="48" r="2.2" fill="#e8be72"/>
       <circle cx="88" cy="48" r="2.2" fill="#e8be72"/>
-
-      <!-- Facial Features (Brows, Eyes, Nose, Gentle Smile) -->
       <path d="M59 38 Q63 36 66 38" fill="none" stroke="#1e110a" stroke-width="1.4" stroke-linecap="round"/>
       <path d="M74 38 Q77 36 81 38" fill="none" stroke="#1e110a" stroke-width="1.4" stroke-linecap="round"/>
       <circle cx="63" cy="41.5" r="1.7" fill="#1e110a"/>
       <circle cx="77" cy="41.5" r="1.7" fill="#1e110a"/>
       <path d="M70 42 L69 47 L71 47" fill="none" stroke="#a66841" stroke-width="1.2" stroke-linecap="round"/>
       <path d="M65 51.5 Q70 55 75 51.5" fill="none" stroke="#8b2635" stroke-width="1.6" stroke-linecap="round"/>
-
-      <!-- Open Book -->
       <path d="M35 84 L70 91 L105 84 L103 113 L70 120 L37 113 Z" fill="#5c3118" stroke="#c8903a" stroke-width="1.4"/>
       <path d="M38 82 L70 89 L70 116 L39 109 Z" fill="#fffaf0" stroke="#c8903a" stroke-width="1"/>
       <path d="M102 82 L70 89 L70 116 L101 109 Z" fill="#f5ead4" stroke="#c8903a" stroke-width="1"/>
       <line x1="70" y1="89" x2="70" y2="117" stroke="#9a5b13" stroke-width="1.5"/>
-      <!-- Page Lines -->
       <line x1="44" y1="90" x2="64" y2="94" stroke="#cbb48e" stroke-width="1.2"/>
       <line x1="44" y1="96" x2="64" y2="100" stroke="#cbb48e" stroke-width="1.2"/>
       <line x1="44" y1="102" x2="61" y2="105" stroke="#cbb48e" stroke-width="1.2"/>
       <line x1="76" y1="94" x2="96" y2="90" stroke="#cbb48e" stroke-width="1.2"/>
       <line x1="76" y1="100" x2="96" y2="96" stroke="#cbb48e" stroke-width="1.2"/>
       <line x1="79" y1="105" x2="96" y2="102" stroke="#cbb48e" stroke-width="1.2"/>
-
-      <!-- Hands Holding the Book -->
       <ellipse cx="38" cy="98" rx="4.5" ry="6" fill="url(#dmmSkin)" stroke="#9a5b13" stroke-width="0.9"/>
       <ellipse cx="102" cy="98" rx="4.5" ry="6" fill="url(#dmmSkin)" stroke="#9a5b13" stroke-width="0.9"/>
     </svg>
   ', size))
 }
 
+# Interactive Mouse-Tracking Mama Avatar sa Itaas ng Diksiyonaryo
+mama_interactive_header <- function(left_word, right_word = NULL) {
+  sub_msg <- if (!is.null(right_word)) {
+    sprintf("Sinusuri ni Mama ang \"%s\" at \"%s\".", left_word, right_word)
+  } else {
+    sprintf("Sinusuri ni Mama ang \"%s\".", left_word)
+  }
+  
+  div(
+    class = "mama-keeper-wrap",
+    div(
+      id = "mama-avatar-stage",
+      class = "mama-avatar-stage",
+      role = "img",
+      `aria-label` = "Ilustrasyon ng nanay na sumusunod ang mga mata sa galaw ng mouse",
+      HTML('
+        <svg id="mama-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 138" width="204" height="128" style="display:block; overflow:visible;">
+          <defs>
+            <radialGradient id="mamaGlow" cx="50%" cy="55%" r="50%">
+              <stop offset="0%" stop-color="#dfa348" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#dfa348" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="mamaSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#eab489"/>
+              <stop offset="100%" stop-color="#cf8d5e"/>
+            </linearGradient>
+            <linearGradient id="mamaBlouse" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#8b2635"/>
+              <stop offset="100%" stop-color="#571520"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Warm Halo -->
+          <ellipse cx="110" cy="72" rx="88" ry="60" fill="url(#mamaGlow)"/>
+
+          <!-- Shoulders & Filipiniana Sleeves -->
+          <path d="M58 118 C40 104 34 118 46 134 L68 134 Z" fill="url(#mamaBlouse)" stroke="#c28734" stroke-width="1.3"/>
+          <path d="M162 118 C180 104 186 118 174 134 L152 134 Z" fill="url(#mamaBlouse)" stroke="#c28734" stroke-width="1.3"/>
+          <path d="M62 134 C66 112 84 106 110 106 C136 106 154 112 158 134 Z" fill="url(#mamaBlouse)" stroke="#c28734" stroke-width="1.3"/>
+          <path d="M84 108 Q110 124 136 108" fill="none" stroke="#e8be72" stroke-width="2"/>
+
+          <!-- Neck -->
+          <rect x="101" y="91" width="18" height="19" rx="7" fill="#c78355"/>
+
+          <!-- Head Group (Subtle Tilt Toward Mouse) -->
+          <g id="mama-head-group">
+            <!-- Hair Bun (Pusod) & Gold Payneta -->
+            <circle cx="110" cy="24" r="19" fill="#1d1009"/>
+            <path d="M92 19 Q110 11 128 19" fill="none" stroke="#e8be72" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="130" cy="19" r="2.8" fill="#e8be72"/>
+
+            <!-- Back Hair -->
+            <path d="M72 60 C70 88 80 102 110 102 C140 102 150 88 148 60 Z" fill="#1d1009"/>
+
+            <!-- Ears & Pearl/Gold Earrings -->
+            <ellipse cx="77" cy="67" rx="4.5" ry="7.5" fill="#cf8d5e"/>
+            <ellipse cx="143" cy="67" rx="4.5" ry="7.5" fill="#cf8d5e"/>
+            <circle cx="77" cy="76" r="3.2" fill="#f7e7c4" stroke="#c28734" stroke-width="1.1"/>
+            <circle cx="143" cy="76" r="3.2" fill="#f7e7c4" stroke="#c28734" stroke-width="1.1"/>
+
+            <!-- Face Contour -->
+            <path d="M80 56 C80 32 140 32 140 56 C140 82 128 96 110 96 C92 96 80 82 80 56 Z" fill="url(#mamaSkin)"/>
+
+            <!-- Hair Framing Face -->
+            <path d="M78 61 C78 30 110 27 110 27 C98 40 87 51 80 65 Z" fill="#1d1009"/>
+            <path d="M142 61 C142 30 110 27 110 27 C122 40 133 51 140 65 Z" fill="#1d1009"/>
+
+            <!-- Rosy Cheeks -->
+            <ellipse cx="90" cy="74" rx="6.5" ry="3.8" fill="#d96b6b" opacity="0.28"/>
+            <ellipse cx="130" cy="74" rx="6.5" ry="3.8" fill="#d96b6b" opacity="0.28"/>
+
+            <!-- Expressive Eyebrows (Animated on Hover / Mouse) -->
+            <g id="mama-brows">
+              <path id="mama-brow-l" d="M89 53 Q97 49 104 53" fill="none" stroke="#1d1009" stroke-width="2.2" stroke-linecap="round"/>
+              <path id="mama-brow-r" d="M116 53 Q123 49 131 53" fill="none" stroke="#1d1009" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+
+            <!-- Eyes (Sclera + Mouse-Tracking Pupils + Catchlight) -->
+            <g id="mama-eyes">
+              <!-- Left Eye -->
+              <ellipse cx="97" cy="62" rx="7.2" ry="5.2" fill="#fffdf8" stroke="#5c3820" stroke-width="1"/>
+              <g id="mama-pupil-l">
+                <circle cx="97" cy="62" r="3.2" fill="#1d1009"/>
+                <circle cx="98.1" cy="60.9" r="1.1" fill="#ffffff"/>
+              </g>
+              <!-- Right Eye -->
+              <ellipse cx="123" cy="62" rx="7.2" ry="5.2" fill="#fffdf8" stroke="#5c3820" stroke-width="1"/>
+              <g id="mama-pupil-r">
+                <circle cx="123" cy="62" r="3.2" fill="#1d1009"/>
+                <circle cx="124.1" cy="60.9" r="1.1" fill="#ffffff"/>
+              </g>
+            </g>
+
+            <!-- Gold Reading Glasses -->
+            <g stroke="#c28734" stroke-width="1.5" fill="rgba(255,250,240,0.12)">
+              <circle cx="97" cy="62" r="10.2"/>
+              <circle cx="123" cy="62" r="10.2"/>
+              <path d="M107.2 62 Q110 60 112.8 62" fill="none"/>
+              <line x1="80" y1="60" x2="86.8" y2="62"/>
+              <line x1="133.2" y1="62" x2="140" y2="60"/>
+            </g>
+
+            <!-- Nose -->
+            <path d="M110 63 L108.5 72 L111.8 72" fill="none" stroke="#a66841" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Expressive Mouth (Warm Smile -> Delighted Smile) -->
+            <path id="mama-mouth" d="M101 80 Q110 86.5 119 80" fill="none" stroke="#8b2635" stroke-width="2.3" stroke-linecap="round"/>
+          </g>
+
+          <!-- Hands Resting on Top Edge of the Open Diksiyonaryo -->
+          <ellipse cx="76" cy="132" rx="8" ry="5.5" fill="url(#mamaSkin)" stroke="#9a5b13" stroke-width="1"/>
+          <ellipse cx="144" cy="132" rx="8" ry="5.5" fill="url(#mamaSkin)" stroke="#9a5b13" stroke-width="1"/>
+        </svg>
+      ')
+    ),
+    div(
+      class = "mama-keeper-caption",
+      span(class = "mama-badge", "MAMA MO"),
+      span(id = "mama-status-text", class = "mama-subtext", sub_msg)
+    )
+  )
+}
+
 # =====================================================================
-# [BAHAGI 2] DATOS NG 20 SALITA (MULA SA NEW WORDS.PDF)
+# [BAHAGI 2] DATOS NG 20 SALITA
 # =====================================================================
 W <- function(salita, pantig, ipa, bahagi, kategorya, kahulugan, english,
               halimbawa, syn = character(), ant = character(), etimolohiya, kultura, img = NULL) {
@@ -110,208 +209,167 @@ W <- function(salita, pantig, ipa, bahagi, kategorya, kahulugan, english,
 }
 
 WORDS <- list(
-  # --- SALITA #1 ---
   W("ngani", "nga·ni", "/ˈŋaniʔ/", "Kataga (Particle)", "Ekspresyon",
     c("Katagang pangdiin o pampalakas sa katotohanan ng isang pahayag; katumbas ng 'talaga' o 'nga'."),
     c("An emphatic particle meaning 'indeed', 'really', or 'exactly'."),
     "Conrad: \"Okay lang ba si JB?\" Egoy: \"Umiiyak ngani yung tao.\"",
     c("nga", "kaya nga", "talaga"), c("hindi", "di nga"),
     "Nagmula sa katagang Bikolano at sinaunang anyo sa Pilipinas na 'ngani' (nani), na may kahulugang 'talaga' o 'nga', at lumaganap sa TikTok at usapang online.",
-    "Sinasalamin nito ang pagpasok ng mga rehiyonal na kataga sa pambansang diskurso ng kabataan, kung saan nagiging paraan ito ng pagdiin ng punto at pagpapakita ng pagkakakilanlang lokal sa digital na espasyo.",
-    img = NULL),
+    "Sinasalamin nito ang pagpasok ng mga rehiyonal na kataga sa pambansang diskurso ng kabataan, kung saan nagiging paraan ito ng pagdiin ng punto at pagpapakita ng pagkakakilanlang lokal sa digital na espasyo."),
   
-  # --- SALITA #2 ---
   W("omsim", "om·sim", "/ˈomsim/", "Pandamdam (Interjection)", "Ekspresyon",
     c("Pahayag ng lubos na pagsang-ayon; katumbas ng 'eksakto' o 'tama'."),
     c("Exactly; that's right."),
     "Mei: \"Pagod ka na ba, Mei?\" AC: \"Omsim!\"",
     c("tama", "eksakto", "tumpak"), c("mali", "hindi"),
     "Binaligtad na pantig (tadbaliks) ng salitang 'mismo' (mis-mo -> om-sim) na unang hiniram mula sa wikang Espanyol.",
-    "Nagpapakita ito ng patuloy na sigla ng tradisyonal na pagbabaligtad ng pantig sa urban na kabataan at magbabarkada bilang pabiro ngunit matibay na pagpapatunay sa sinabi ng kausap.",
-    img = NULL),
+    "Nagpapakita ito ng patuloy na sigla ng tradisyonal na pagbabaligtad ng pantig sa urban na kabataan at magbabarkada bilang pabiro ngunit matibay na pagpapatunay sa sinabi ng kausap."),
   
-  # --- SALITA #3 ---
   W("keri", "ke·ri", "/ˈkɛɾi/", "Pandiwa / Pang-uri", "Kultura",
     c("Kakayahang harapin, gawin, o pagtagumpayan ang isang gawain o pagsubok; pagpayag na katumbas ng 'kaya' o 'sige'."),
     c("Can handle it; manageable or doable."),
     "Hindi na lang ako magpupuyat nang sobra, keri naman ata ang pagsusulit basta may stock knowledge.",
     c("kaya", "sige", "game"), c("di kaya", "suko"),
     "Isinafilipinong baybay (nativized spelling) ng salitang Ingles na 'carry' (dalhin o kayanin) na umusbong mula sa Swardspeak.",
-    "Kumakatawan sa katatagan at positibong disposisyon ('kakayanin') ng mga manggagawa, komunidad ng LGBTQ+, at mga mag-aaral sa gitna ng mabibigat na gawain at hamon.",
-    img = NULL),
+    "Kumakatawan sa katatagan at positibong disposisyon ('kakayanin') ng mga manggagawa, komunidad ng LGBTQ+, at mga mag-aaral sa gitna ng mabibigat na gawain at hamon."),
   
-  # --- SALITA #4 ---
   W("OA", "O·A", "/ˈoʊ ˈeɪ/", "Pang-uri (Adjective)", "Social Media",
     c("Labis-labis na pagkilos, reaksiyon, o pagpapakita ng damdamin na lampas sa hinihingi ng sitwasyon."),
     c("Over the top; exaggerated; melodramatic."),
     "Ang OA naman ni Jann, sabi niya bagsak daw siya sa exam pero biglang topnotcher pala siya!",
     c("sobra", "exaggerated", "ma-drama"), c("sapat", "tama lang", "kalmado"),
     "Akronim mula sa pariralang Ingles na 'Over Acting' na naging bahagi na ng pang-araw-araw na bokabularyong Filipino.",
-    "Ginagamit bilang panlipunang puna o pabirong pagtutol sa labis na reaksiyon ng kapwa, lalo na sa mga talakayan sa social media at pangkatang chat.",
-    img = NULL),
+    "Ginagamit bilang panlipunang puna o pabirong pagtutol sa labis na reaksiyon ng kapwa, lalo na sa mga talakayan sa social media at pangkatang chat."),
   
-  # --- SALITA #5 ---
   W("dogshow", "dog·show", "/ˈdɔɡʃoʊ/", "Pangngalan / Pang-uri", "Social Media",
     c("Magulo, katawa-tawa, o nakakahiyang pangyayari; pagbibiro o pang-aasar nang sabay-sabay sa isang tao o sitwasyon."),
     c("A chaotic, absurd, or embarrassing situation; playful collective roasting."),
     "Parang naging dogshow na lang yung reporting namin kanina dahil walang gumana sa slides.",
     c("kaguluhan", "gulo", "sirkus"), c("maayos", "organisado"),
     "Mula sa tambalang salitang Ingles na 'dog show' na isinulat nang magkadikit; sumikat noong 2021 sa pamamagitan ng content creator na si Sassa Gurl sa TikTok.",
-    "Ipinapakita nito kung paano ginagawang katatawanan ng mga millennial at Gen Z ang mga nakakahiyang karanasan upang maibsan ang tensiyon at kahihiyan.",
-    img = NULL),
+    "Ipinapakita nito kung paano ginagawang katatawanan ng mga millennial at Gen Z ang mga nakakahiyang karanasan upang maibsan ang tensiyon at kahihiyan."),
   
-  # --- SALITA #6 ---
   W("yarn", "yarn", "/jaɾn/", "Panghalip (Pronoun)", "Social Media",
     c("Pabirong anyo ng panghalip na 'iyan' o 'yan' na may himig ng pang-aasar, pagkamangha, o sarkasmo."),
     c("A playful, sarcastic variation of 'yan' (that)."),
     "Jusko, ang ingay ng roommate ko kagabi sa banyo—singer yarn?",
     c("yan", "iyan", "ganyan"), c("ito", "yun"),
     "Baryasyon ng pinaikling pantukoy na 'yan' (mula sa 'iyan') kung saan pinahaba at ikinulot ang tunog ng titik 'r'.",
-    "Nagpapamalas ng malikhaing paglalaro sa ponolohiya ng Swardspeak at kultura ng internet upang magdagdag ng sarkasmo o humor sa simpleng tanong o puna.",
-    img = NULL),
+    "Nagpapamalas ng malikhaing paglalaro sa ponolohiya ng Swardspeak at kultura ng internet upang magdagdag ng sarkasmo o humor sa simpleng tanong o puna."),
   
-  # --- SALITA #7 ---
   W("maasim", "ma·a·sim", "/maˈʔasim/", "Pang-uri (Adjective)", "Kultura",
     c("Naglalarawan sa tao, kilos, o estilo na hindi kaaya-aya, baduy, o nakakahiya sa paningin ng iba."),
     c("Describes someone or something perceived as tacky, unkempt, or cringey."),
     "Hindi ko bet yung lalaking iyon sa video, mukha siyang maasim dahil sa pinaggagagawa niya!",
     c("cringe", "baduy", "corny"), c("sosyal", "fresh", "maayos"),
     "Mula sa salitang-ugat na 'asim' (panlasa o amoy ng panis o pawis) na nagkaroon ng metaporikal na kahulugan sa social media.",
-    "Sumasalamin sa hayagang pamantayan at mapanghusgang biro ng kabataan online pagdating sa hitsura, tindig, at asal ng isang tao.",
-    img = NULL),
+    "Sumasalamin sa hayagang pamantayan at mapanghusgang biro ng kabataan online pagdating sa hitsura, tindig, at asal ng isang tao."),
   
-  # --- SALITA #8 ---
   W("awit", "a·wit", "/ˈawɪt/", "Pandamdam (Interjection)", "Ekspresyon",
     c("Bulalas ng pagkadismaya, panghihinayang, o pabirong pakikiramay sa kamalasan ng sarili o ng iba."),
     c("Ouch; what a pity (expressing disappointment or sympathy at someone's bad luck)."),
     "Awit, nakalimutan ko yung formula sa Neville's method habang nagsasagot ng exam!",
     c("aray", "sayang", "kawawa"), c("buti nga", "congrats"),
     "Pinagsamang bulalas na 'aw' at salitang 'sakit' ('aw, sakit' -> 'awit') na lumaganap mula sa gaming community patungo sa social media.",
-    "Nagpapakita ng mekanismo ng kabataang Pilipino na gawing magaan at katatawanan ang pagharap sa kabiguan, pagkakamali, o stress sa pag-aaral.",
-    img = NULL),
+    "Nagpapakita ng mekanismo ng kabataang Pilipino na gawing magaan at katatawanan ang pagharap sa kabiguan, pagkakamali, o stress sa pag-aaral."),
   
-  # --- SALITA #9 ---
   W("nugagawen", "nu·ga·ga·wen", "/nuɡaɡaˈwɛn/", "Pandamdam (Interjection)", "Social Media",
     c("Pabirong tanong na nagpapahayag ng pagkalito, kawalan ng magagawa, o pagkabigla sa gitna ng isang sitwasyon."),
     c("A colloquial, humorous contraction of 'What are we going to do now?'"),
     "Nugagawen, miss ko na siya pero hindi pa rin siya nagre-reply :(",
     c("ano na ngayon?", "anong gagawin natin?"), c("kaya natin 'to", "ayos lang"),
     "Pinagsanib at pinaikling bigkas ng 'ano ang gagawin' na nilapatan ng hulaping '-en' sa halip na '-in'; lumaganap sa Facebook, X (Twitter), at TikTok noong 2021–2022.",
-    "Nagsisilbing ekspresyon ng kolektibong pagkalito o kawalan ng kontrol ng kabataan sa mga problema sa pag-ibig, akademya, at araw-araw na buhay.",
-    img = NULL),
+    "Nagsisilbing ekspresyon ng kolektibong pagkalito o kawalan ng kontrol ng kabataan sa mga problema sa pag-ibig, akademya, at araw-araw na buhay."),
   
-  # --- SALITA #10 ---
   W("baks", "baks", "/baks/", "Pangngalan (Noun)", "Relasyon",
     c("Magiliw na pantawag sa malapit na kaibigan o kasama, anuman ang kasarian nito."),
     c("Friend; bestie (an affectionate term of address originating from queer slang)."),
     "Laban lang tayo, baks, hanggang sa matapos natin ang lahat ng requirements!",
     c("bes", "beh", "BFF", "kaibigan"), c("kaaway", "ibang tao"),
     "Pinaikling anyo ng salitang 'bakla' na nagmula sa komunidad ng LGBTQ+ at tuluyang naging pangkaraniwang tawagan sa masa.",
-    "Nagpapatunay sa malakas na impluwensiya ng wikang LGBTQ+ sa pagpapalalim ng ugnayan at pagiging bukas ng pagkakaibigan sa lipunang Pilipino.",
-    img = NULL),
+    "Nagpapatunay sa malakas na impluwensiya ng wikang LGBTQ+ sa pagpapalalim ng ugnayan at pagiging bukas ng pagkakaibigan sa lipunang Pilipino."),
   
-  # --- SALITA #11 ---
   W("mamser", "mam·ser", "/ˈmamsɛɾ/", "Pangngalan (Noun)", "Kultura",
     c("Magalang at neutral sa kasariang pantawag sa kustomer, kausap, o sinumang binabati."),
     c("A gender-neutral honorific combining 'ma'am' and 'sir'."),
     "Bili na po kayo ng mainit na kape at pandesal, mga mamser!",
     c("ma'am/sir", "boss", "paps"), c("dayuhan"),
     "Pinagsamang titulong Ingles na 'Ma'am' at 'Sir' na umusbong sa sektor ng serbisyo at pagtitinda sa Pilipinas upang mabilisang batiin ang sinuman.",
-    "Makabagong anyo ng tradisyonal na paggalang na 'po' at 'opo' na inklusibo sa kasarian at sumasalamin sa kultura ng magiliw na pakikitungo sa kapwa.",
-    img = NULL),
+    "Makabagong anyo ng tradisyonal na paggalang na 'po' at 'opo' na inklusibo sa kasarian at sumasalamin sa kultura ng magiliw na pakikitungo sa kapwa."),
   
-  # --- SALITA #12 ---
   W("atecco", "a·tec·co", "/aˈtɛko/", "Pangngalan (Noun)", "Social Media",
     c("Malambing at pabirong panawag sa nakatatandang babae o kaibigang babae online."),
     c("A playful, stylized spelling of 'ate ko' (my big sister or female friend)."),
     "Ang ganda ni atecco, fresh na fresh siya palagi kahit sunod-sunod ang klase!",
     c("ate", "sis", "ate ko"), c("kuya", "bunso"),
     "Istiladong pagbaybay sa internet ng pariralang 'ate ko' gamit ang dobleng katinig ('atecco' o 'attecco') na pinasikat ng Gen Z sa TikTok.",
-    "Ipinapakita nito ang pagpapanatili ng paggalang at paglalambing sa nakatatandang babae habang binibigyan ito ng makabago at mapaglarong bihis sa social media.",
-    img = NULL),
+    "Ipinapakita nito ang pagpapanatili ng paggalang at paglalambing sa nakatatandang babae habang binibigyan ito ng makabago at mapaglarong bihis sa social media."),
   
-  # --- SALITA #13 ---
   W("charing", "cha·ring", "/tʃaˈɾɪŋ/", "Pandamdam (Interjection)", "Ekspresyon",
     c("Katagang idinaragdag sa dulo ng pangungusap upang ipahiwatig na biro lamang ang sinabi."),
     c("An interjection meaning 'just kidding' or 'only joking'."),
     "Salamat sa libre ha, na-in love na ata ako sa'yo—charing!",
     c("charot", "chareng", "joke lang", "eme"), c("seryoso", "totoo"),
     "Isa sa mga klasikong salita sa Swardspeak o gay lingo na pinagmulan din ng mga baryasyong 'charot' at 'char'.",
-    "Nagsisilbing pananggalang o pampagaan ng loob upang makapagpahayag ng matapang o nakakahiya na damdamin nang hindi napapahiya.",
-    img = NULL),
+    "Nagsisilbing pananggalang o pampagaan ng loob upang makapagpahayag ng matapang o nakakahiya na damdamin nang hindi napapahiya."),
   
-  # --- SALITA #14 ---
   W("mema", "me·ma", "/ˈmɛma/", "Pang-uri / Pangngalan", "Social Media",
     c("Pagsasalita o pagkokomento ng kahit ano lamang upang makisali sa usapan kahit walang sapat na batayan."),
     c("Saying something trivial or baseless just for the sake of talking."),
     "Huwag mo nang pansinin yung comment niya, halatang mema lang siya para mapansin.",
     c("epal", "satsat", "pabida"), c("makabuluhan", "may saysay"),
     "Akronim na nabuo mula sa unang pantig ng pariralang 'May Masabi' (me-ma).",
-    "Nagsisilbing kritikal na puna ng mga netizen laban sa mababaw na pakikisawsaw at pagkakalat ng walang-katuturang opinyon sa internet.",
-    img = NULL),
+    "Nagsisilbing kritikal na puna ng mga netizen laban sa mababaw na pakikisawsaw at pagkakalat ng walang-katuturang opinyon sa internet."),
   
-  # --- SALITA #15 ---
   W("lodi", "lo·di", "/ˈlodi/", "Pangngalan / Pang-uri", "Kultura",
     c("Taong hinahangaan dahil sa pambihirang galing, talino, o husay sa isang larangan."),
     c("An idol; someone admired for exceptional skill, talent, or achievement."),
     "Lodi talaga kita pagdating sa pagbuo ng mga program at web app sa R Shiny!",
     c("idolo", "huwaran", "master"), c("basher", "kritiko"),
     "Binaligtad na mga pantig ng salitang Ingles na 'idol' (i-dol -> lo-di), isang estilo ng pagbubuo ng salitang balbal.",
-    "Buhay na patunay na nagpapatuloy pa rin ang klasikong tadbaliks ng dekada '70 sa makabagong panahon bilang tanda ng paghanga sa kapwa.",
-    img = NULL),
+    "Buhay na patunay na nagpapatuloy pa rin ang klasikong tadbaliks ng dekada '70 sa makabagong panahon bilang tanda ng paghanga sa kapwa."),
   
-  # --- SALITA #16 ---
   W("petiks", "pe·tiks", "/ˈpɛtɪks/", "Pang-uri / Pandiwa", "Pag-aaral",
     c("Pagpapahinga, pagpapaliban ng trabaho, o pagiging maluwag sa gawain nang walang pagmamadali."),
     c("Taking it easy; slacking off or relaxing without pressure."),
     "Petiks muna tayo ngayong weekend dahil katatapos lang ng midterms!",
     c("chill", "relaks", "tamad"), c("abala", "subsob", "cramming"),
     "Salitang balbal na lumaganap sa mga mag-aaral at manggagawa na tumutukoy sa kawalan ng mabigat na gawain o pagpapahinga.",
-    "Inilalarawan nito ang balanse sa pagitan ng matinding presyur sa akademya/trabaho at ang pangangailangan ng kabataan na magpahinga.",
-    img = NULL),
+    "Inilalarawan nito ang balanse sa pagitan ng matinding presyur sa akademya/trabaho at ang pangangailangan ng kabataan na magpahinga."),
   
-  # --- SALITA #17 ---
   W("budol", "bu·dol", "/ˈbudol/", "Pangngalan / Pandiwa", "Pananalapi",
     c("Panghihikayat na bumili ng bagay na hindi naman kailangan; impulsibong paggastos dahil sa rekomendasyon o sale."),
     c("An impulse purchase driven by persuasion, online reviews, or sales."),
     "Napabili na naman ako ng mechanical keyboard—na-budol ako ng roommate ko!",
     c("loko", "lansi", "impulsibong bili"), c("tipid", "wais"),
     "Mula sa lumang terminong 'budol-budol' (panloloko) na nagkaroon ng mas magaan at pabirong kahulugan sa online shopping ('budol finds').",
-    "Nagpapakita ng impluwensiya ng e-commerce at TikTok affiliates sa kultura ng pagkonsumo ng mga Pilipino bilang libangan.",
-    img = NULL),
+    "Nagpapakita ng impluwensiya ng e-commerce at TikTok affiliates sa kultura ng pagkonsumo ng mga Pilipino bilang libangan."),
   
-  # --- SALITA #18 ---
   W("forda", "for·da", "/ˈfɔɾda/", "Pang-ukol (Preposition)", "Social Media",
     c("Katagang ginagamit bago ang isang kilos o kalagayan upang bigyang-diin ang kasalukuyang ginagawa."),
     c("A colloquial contraction of 'for the', used to introduce an action or mood."),
     "Forda review na ang lahat dahil bukas na ang final exam sa WIKA 1!",
     c("para sa", "todo"), c("hindi"),
     "Pinaikling pagbigkas ng pariralang Ingles na 'for the' (hal. 'forda go', 'forda ferson') na sumikat sa TikTok noong 2022.",
-    "Sinasalamin nito ang malikhaing paghahalo ng Tagalog at Ingles (Taglish) ng Gen Z upang gawing mas masigla at dramatiko ang pagkukuwento ng pang-araw-araw na buhay.",
-    img = NULL),
+    "Sinasalamin nito ang malikhaing paghahalo ng Tagalog at Ingles (Taglish) ng Gen Z upang gawing mas masigla at dramatiko ang pagkukuwento ng pang-araw-araw na buhay."),
   
-  # --- SALITA #19 ---
   W("paldo", "pal·do", "/ˈpaldo/", "Pang-uri (Adjective)", "Pananalapi",
     c("Pagkakaroon ng malaking kita, suwerte, o maraming nakuhang biyaya at pera."),
     c("Making a huge profit; hitting the jackpot or earning a lot of money."),
     "Paldo ang benta ng grupo namin sa bazaar dahil naubos lahat ng paninda!",
     c("panalo", "kumita", "suwerte"), c("lugi", "talo", "bangkrap"),
     "Salitang balbal na lumaganap sa gaming, live selling, at kabataan na nangangahulugang punong-puno ng kita o panalo.",
-    "Ipinapakita nito ang pagpapahalaga ng makabagong henerasyon sa diskarte, pagnenegosyo, at tagumpay sa pinansiyal na aspeto.",
-    img = NULL),
+    "Ipinapakita nito ang pagpapahalaga ng makabagong henerasyon sa diskarte, pagnenegosyo, at tagumpay sa pinansiyal na aspeto."),
   
-  # --- SALITA #20 ---
   W("gets", "gets", "/ɡɛts/", "Pandiwa (Verb)", "Pag-aaral",
     c("Nauunawaan o nakukuha ang ibig sabihin ng sinasabi o itinuturo."),
     c("Understood; to 'get' or grasp what someone is saying."),
     "Hindi ko agad gets ang paliwanag ni Ma'am kanina, pero naintindihan ko na nang may halimbawa.",
     c("nakukuha", "naiintindihan", "kuha"), c("nalilito", "di maiintindihan"),
     "Hiram mula sa pandiwang Ingles na 'get' ('I get it') na inangkop sa pang-araw-araw na usapang Taglish.",
-    "Nagpapakita ng episyente at mabilisang komunikasyon ng mga mag-aaral sa loob at labas ng silid-aralan gamit ang Taglish.",
-    img = NULL)
+    "Nagpapakita ng episyente at mabilisang komunikasyon ng mga mag-aaral sa loob at labas ng silid-aralan gamit ang Taglish.")
 )
 
-# Awtomatikong pag-aayos ng listahan
 names(WORDS) <- vapply(WORDS, function(w) tolower(w$salita), "")
 ALL_WORDS <- sort(names(WORDS))
 BAHAGI    <- sort(unique(unlist(lapply(WORDS, `[[`, "bahagi"))))
@@ -345,10 +403,14 @@ APENDIKS_SLIDES <- list(
 )
 
 # =====================================================================
-# [BAHAGI 3] MGA TULONG NA FUNCTION AT DISENYO (CSS & JAVASCRIPT)
+# [BAHAGI 3] MGA TULONG NA FUNCTION, DESIGN SYSTEM (CSS), AT INTERAKSIYON (JS)
 # =====================================================================
 go <- function(id, val) {
   sprintf("Shiny.setInputValue('%s', '%s', {priority: 'event'}); return false;", id, val)
+}
+
+turn_page_js <- function(dir_str, val_str) {
+  sprintf("turnDiksiyonaryo('%s', '%s'); return false;", dir_str, val_str)
 }
 
 wlink <- function(w, cls = "wlink") {
@@ -371,7 +433,7 @@ chip <- function(label, val, aria_prefix = "Salain ayon sa") {
   )
 }
 
-word_media <- function(e, thumb = FALSE) {
+word_media <- function(e, thumb = FALSE, compact = FALSE) {
   base <- gsub("[^a-z0-9]+", "_", tolower(e$salita))
   candidates <- unique(c(e$img, paste0(base, c(".png", ".jpg", ".jpeg", ".webp"))))
   candidates <- candidates[!is.na(candidates) & nzchar(candidates)]
@@ -384,20 +446,27 @@ word_media <- function(e, thumb = FALSE) {
     }
   }
   
+  box_cls <- if (thumb) "w-thumb" else if (compact) "w-imgbox dict-media" else "w-imgbox"
+  
   if (!is.null(found_img)) {
     div(
-      class = if (thumb) "w-thumb" else "w-imgbox",
-      tags$img(src = found_img, alt = paste("Ilustrasyon para sa salitang", e$salita), loading = "lazy")
+      class = box_cls,
+      tags$img(
+        src = found_img,
+        alt = paste("Ilustrasyon para sa salitang", e$salita),
+        loading = "lazy",
+        onclick = sprintf("openLightbox(['%s'], 0, '%s')", found_img, gsub("'", "\\\\'", paste("Salita:", e$salita)))
+      )
     )
   } else {
     div(
-      class = if (thumb) "w-thumb placeholder" else "w-imgbox placeholder",
+      class = paste(box_cls, "placeholder"),
       role = "img",
       `aria-label` = paste("Walang nakatakdang larawan para sa", e$salita),
-      span(`aria-hidden` = "true", "🖼️"),
-      div(strong("Larawan: "), e$salita),
+      div(class = "ph-kicker", "LARAWAN NG ENTRING ITO"),
+      div(strong(e$salita)),
       if (!thumb) {
-        tags$small(paste0("I-save ang larawan bilang www/", base, ".png upang awtomatikong lumabas dito."))
+        tags$small(paste0("Ilagay ang file sa www/", base, ".png"))
       }
     )
   }
@@ -405,52 +474,58 @@ word_media <- function(e, thumb = FALSE) {
 
 CSS <- "
 /* =====================================================================
-   DESIGN SYSTEM: DMM (DIKSIYONARYO NG MAMA MO)
+   EDITORIAL DESIGN SYSTEM: DMM DIKSIYONARYO
    ===================================================================== */
 :root {
-  --wood-deep: #1e1008;
-  --wood: #2d180d;
-  --wood2: #472716;
-  --parch: #faf3e3;
-  --parch-elev: #fffaf0;
-  --parch-tint: #f0e2c4;
-  --ink: #241409;
-  --ink-muted: #5c4028;
-  --accent: #9a5b13;
-  --gold: #c8903a;
-  --gold-soft: rgba(200, 144, 58, 0.22);
-  --border: rgba(138, 86, 32, 0.35);
+  --bg-canvas: #f4ece0;
+  --bg-hero: #23140b;
+  --surface: #fcf8f0;
+  --surface-alt: #f5ecdc;
+  --surface-tint: #eadbc2;
+  --ink: #221308;
+  --ink-secondary: #583f28;
+  --accent: #8f4f0e;
+  --accent-deep: #5c1a24;
+  --gold: #c28734;
+  --gold-bright: #dfa348;
+  --gold-soft: rgba(194, 135, 52, 0.16);
+  --border: rgba(114, 71, 29, 0.24);
+  --border-strong: rgba(114, 71, 29, 0.45);
   --focus-ring: #d97706;
-  --shadow-md: 0 10px 28px rgba(18, 9, 3, 0.32);
+  --shadow-sm: 0 2px 8px rgba(24, 12, 4, 0.06);
+  --shadow-md: 0 12px 32px rgba(24, 12, 4, 0.12);
+  --shadow-lg: 0 22px 54px rgba(14, 7, 2, 0.28);
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
   --fs: 16px;
-  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Lucida Sans Unicode', monospace;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 body.dark {
-  --wood-deep: #0c0603;
-  --wood: #160c07;
-  --wood2: #28160d;
-  --parch: #21140d;
-  --parch-elev: #2b1b12;
-  --parch-tint: #362217;
-  --ink: #f5ead4;
-  --ink-muted: #cbb48e;
+  --bg-canvas: #120b07;
+  --bg-hero: #0b0604;
+  --surface: #1c120c;
+  --surface-alt: #251810;
+  --surface-tint: #312016;
+  --ink: #f4ead6;
+  --ink-secondary: #c7b18e;
   --accent: #e5a94c;
-  --gold: #d69d45;
-  --gold-soft: rgba(214, 157, 69, 0.18);
-  --border: rgba(214, 157, 69, 0.32);
+  --accent-deep: #9e3343;
+  --gold: #d49a42;
+  --gold-bright: #ebb660;
+  --gold-soft: rgba(212, 154, 66, 0.16);
+  --border: rgba(212, 154, 66, 0.22);
+  --border-strong: rgba(212, 154, 66, 0.42);
   --focus-ring: #fbbf24;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
   font-size: var(--fs);
@@ -460,17 +535,31 @@ html {
 
 body {
   margin: 0;
-  background: radial-gradient(circle at top center, var(--wood2) 0%, var(--wood) 65%, var(--wood-deep) 100%);
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(rgba(138, 86, 32, 0.08) 1px, transparent 0);
+  background-size: 22px 22px;
   color: var(--ink);
   font-family: var(--font-sans);
-  line-height: 1.7;
+  line-height: 1.72;
   min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .container-fluid {
   padding-left: 0 !important;
   padding-right: 0 !important;
   max-width: 100% !important;
+}
+
+#read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-deep), var(--gold-bright));
+  z-index: 9999;
+  transition: width 0.1s ease-out;
 }
 
 .skip-link {
@@ -484,7 +573,6 @@ body {
   border-radius: var(--radius-sm);
   z-index: 9999;
   text-decoration: none;
-  transition: top 0.15s ease;
 }
 .skip-link:focus { top: 12px; }
 
@@ -500,7 +588,7 @@ body.app-entered #cover-view { display: none; }
 body:not(.app-entered) #main-shell { display: none; }
 
 /* =====================================================================
-   WELCOME / COVER SCREEN
+   EDITORIAL COVER SCREEN
    ===================================================================== */
 .cover {
   min-height: 100vh;
@@ -509,106 +597,125 @@ body:not(.app-entered) #main-shell { display: none; }
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: clamp(16px, 4vw, 32px);
-  color: #fff5de;
-  background-color: #160a04;
-  background-image:
-    radial-gradient(circle at center, rgba(26, 13, 6, 0.35) 0%, rgba(12, 6, 2, 0.90) 100%),
-    url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220' viewBox='0 0 360 220'%3E%3Crect width='360' height='220' fill='%23160a04'/%3E%3Cg stroke='%230e0602' stroke-width='1.5'%3E%3Crect x='8' y='34' width='26' height='166' rx='2' fill='%23591f18'/%3E%3Crect x='11' y='52' width='20' height='3' fill='%23c8903a' stroke='none'/%3E%3Crect x='11' y='175' width='20' height='3' fill='%23c8903a' stroke='none'/%3E%3Crect x='35' y='24' width='30' height='176' rx='2' fill='%23233b28'/%3E%3Crect x='38' y='44' width='24' height='4' fill='%23c8903a' stroke='none'/%3E%3Crect x='38' y='52' width='24' height='2' fill='%23c8903a' stroke='none'/%3E%3Crect x='38' y='178' width='24' height='4' fill='%23c8903a' stroke='none'/%3E%3Crect x='66' y='40' width='24' height='160' rx='2' fill='%2378461c'/%3E%3Crect x='69' y='60' width='18' height='3' fill='%23e8cf9d' stroke='none'/%3E%3Crect x='91' y='28' width='32' height='172' rx='2' fill='%231e2c3d'/%3E%3Crect x='95' y='48' width='24' height='3' fill='%23c8903a' stroke='none'/%3E%3Crect x='95' y='176' width='24' height='3' fill='%23c8903a' stroke='none'/%3E%3Crect x='124' y='36' width='25' height='164' rx='2' fill='%234a2815'/%3E%3Crect x='127' y='54' width='19' height='3' fill='%23c8903a' stroke='none'/%3E%3Cg transform='rotate(-7 166 200)'%3E%3Crect x='154' y='34' width='25' height='166' rx='2' fill='%236b2c1a'/%3E%3Crect x='157' y='52' width='19' height='3' fill='%23c8903a' stroke='none'/%3E%3Crect x='157' y='174' width='19' height='3' fill='%23c8903a' stroke='none'/%3E%3C/g%3E%3Crect x='194' y='22' width='28' height='178' rx='2' fill='%238c683a'/%3E%3Crect x='198' y='42' width='20' height='3' fill='%232e1a10' stroke='none'/%3E%3Crect x='198' y='178' width='20' height='3' fill='%232e1a10' stroke='none'/%3E%3Crect x='223' y='38' width='26' height='162' rx='2' fill='%23421e2b'/%3E%3Crect x='226' y='56' width='20' height='3' fill='%23c8903a' stroke='none'/%3E%3Crect x='250' y='30' width='30' height='170' rx='2' fill='%23333b1e'/%3E%3Crect x='254' y='50' width='22' height='4' fill='%23c8903a' stroke='none'/%3E%3Crect x='254' y='176' width='22' height='4' fill='%23c8903a' stroke='none'/%3E%3Crect x='281' y='35' width='27' height='165' rx='2' fill='%235c3118'/%3E%3Crect x='284' y='55' width='21' height='3' fill='%23c8903a' stroke='none'/%3E%3Crect x='309' y='26' width='24' height='174' rx='2' fill='%232b3036'/%3E%3Crect x='312' y='46' width='18' height='3' fill='%23c8903a' stroke='none'/%3E%3Crect x='334' y='40' width='22' height='160' rx='2' fill='%236e3219'/%3E%3C/g%3E%3Crect x='0' y='194' width='360' height='6' fill='rgba(0,0,0,0.65)'/%3E%3Crect x='0' y='200' width='360' height='20' fill='%233d2010'/%3E%3Crect x='0' y='200' width='360' height='3' fill='%236b3e20'/%3E%3Crect x='0' y='216' width='360' height='4' fill='%231a0d06'/%3E%3C/svg%3E\");
-  background-repeat: repeat;
-  background-size: 360px 220px;
+  padding: clamp(20px, 4vw, 40px);
+  color: #fff6e5;
+  background:
+    radial-gradient(ellipse at top, rgba(139, 38, 53, 0.34) 0%, transparent 62%),
+    radial-gradient(ellipse at bottom, rgba(194, 135, 52, 0.22) 0%, transparent 65%),
+    linear-gradient(160deg, #1b0f08 0%, #2a170c 50%, #140a05 100%);
 }
 
 .cover-box {
   width: 100%;
   max-width: 680px;
-  padding: clamp(32px, 6vw, 56px) clamp(22px, 5vw, 48px);
-  border: 3px double var(--gold);
+  padding: clamp(34px, 6vw, 56px) clamp(24px, 5vw, 52px);
+  border: 1.5px solid rgba(223, 163, 72, 0.55);
   border-radius: var(--radius-lg);
-  background: rgba(24, 12, 5, 0.92);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), inset 0 0 28px rgba(200, 144, 58, 0.14);
+  background: rgba(24, 13, 7, 0.86);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-lg), inset 0 0 0 6px rgba(223, 163, 72, 0.08);
+  position: relative;
 }
 
 .cover-kicker {
-  display: inline-block;
-  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 2.2px;
   text-transform: uppercase;
   color: #e8be72;
-  margin-bottom: 14px;
+  padding: 5px 14px;
+  border: 1px solid rgba(232, 190, 114, 0.35);
+  border-radius: 999px;
+  margin-bottom: 18px;
 }
 
-.cover-logo {
-  margin-bottom: 14px;
-  line-height: 1;
-}
+.cover-logo { margin-bottom: 16px; line-height: 1; }
 
 .cover-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.95rem, 6vw, 3.1rem);
+  font-size: clamp(2rem, 5.5vw, 3.15rem);
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: -0.02em;
   margin: 0 0 12px;
-  color: #fff6e0;
-  line-height: 1.15;
+  color: #fff8eb;
+  line-height: 1.12;
 }
 
 .cover-sub {
-  font-size: clamp(0.95rem, 2.5vw, 1.12rem);
-  color: #e6cfa3;
-  margin: 0 auto 28px;
-  max-width: 46ch;
+  font-size: clamp(0.98rem, 2.4vw, 1.14rem);
+  color: #e2caa0;
+  margin: 0 auto 24px;
+  max-width: 44ch;
+}
+
+.cover-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 30px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #d8be94;
+}
+
+.cover-stats span {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(223, 163, 72, 0.1);
+  border: 1px solid rgba(223, 163, 72, 0.25);
 }
 
 .btn-enter {
-  min-height: 52px;
-  background: var(--gold);
+  min-height: 54px;
+  background: linear-gradient(135deg, #dfa348 0%, #c28734 100%);
   color: #1a0d06;
-  border: 2px solid #fff5de;
+  border: none;
   padding: 14px 36px;
-  font-size: 1.1rem;
+  font-size: 1.06rem;
   font-family: var(--font-sans);
   font-weight: 700;
-  border-radius: 10px;
+  border-radius: 12px;
   cursor: pointer;
-  letter-spacing: 0.5px;
-  transition: transform 0.15s ease, background-color 0.15s ease;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  letter-spacing: 0.3px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 10px 26px rgba(194, 135, 52, 0.35);
 }
 
 .btn-enter:hover {
-  background: #e2aa4d;
   transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(194, 135, 52, 0.48);
 }
 
 /* =====================================================================
-   STICKY HEADER & NAVIGATION
+   STICKY GLASS HEADER & NAVIGATION
    ===================================================================== */
 .top {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--parch-elev);
-  border-bottom: 2px solid var(--gold);
-  box-shadow: 0 4px 16px rgba(18, 9, 3, 0.25);
+  background: var(--surface);
+  border-bottom: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
   color: var(--ink);
 }
 
 .top-inner {
-  max-width: 1260px;
+  max-width: 1320px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 18px;
-  gap: 12px;
+  padding: 8px 20px;
+  gap: 14px;
 }
 
 .logo {
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   text-decoration: none;
   color: var(--ink);
@@ -617,6 +724,7 @@ body:not(.app-entered) #main-shell { display: none; }
   gap: 10px;
   min-height: 44px;
   white-space: nowrap;
+  letter-spacing: -0.01em;
 }
 
 .nav {
@@ -626,42 +734,44 @@ body:not(.app-entered) #main-shell { display: none; }
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  padding-bottom: 2px;
 }
 .nav::-webkit-scrollbar { display: none; }
 
 .nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 6px 11px;
+  min-height: 40px;
+  padding: 6px 12px;
   text-decoration: none;
-  color: var(--ink);
+  color: var(--ink-secondary);
   font-weight: 600;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   border-radius: 8px;
   white-space: nowrap;
-  border: 1px solid transparent;
-  transition: background-color 0.15s ease;
+  transition: all 0.15s ease;
 }
 
-.nav a:hover { background: var(--gold-soft); }
+.nav a:hover {
+  background: var(--gold-soft);
+  color: var(--ink);
+}
+
 .nav a.active {
-  background: var(--gold);
-  color: #1a0d06;
+  background: var(--accent-deep);
+  color: #fff6e5;
   font-weight: 700;
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1120px) {
   .top-inner {
     flex-direction: column;
     align-items: stretch;
-    padding: 8px 14px 10px;
+    padding: 8px 14px;
     gap: 6px;
   }
   .nav {
     width: 100%;
-    padding-top: 4px;
+    padding-top: 6px;
     border-top: 1px solid var(--border);
   }
 }
@@ -671,37 +781,38 @@ body:not(.app-entered) #main-shell { display: none; }
    ===================================================================== */
 .hero {
   text-align: center;
-  padding: clamp(24px, 4vw, 38px) 16px clamp(20px, 3.5vw, 30px);
-  background: repeating-linear-gradient(90deg, #3b2012 0 38px, #4b2916 38px 74px, #2c170d 74px 110px, #583018 110px 140px);
-  border-bottom: 4px solid #140904;
-  box-shadow: inset 0 -36px 56px rgba(0, 0, 0, 0.58);
+  padding: clamp(24px, 4vw, 38px) 16px clamp(22px, 3.6vw, 32px);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(139, 38, 53, 0.35) 0%, transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(194, 135, 52, 0.22) 0%, transparent 55%),
+    var(--bg-hero);
+  border-bottom: 2px solid var(--gold);
 }
 
 .hero h1 {
   font-family: var(--font-serif);
-  color: #fff6e0;
-  font-size: clamp(1.65rem, 4.5vw, 2.5rem);
+  color: #fff7e6;
+  font-size: clamp(1.65rem, 4.2vw, 2.45rem);
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: -0.015em;
   margin: 0;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
 }
 
 .hero p {
-  color: #edd7ad;
+  color: #dec498;
   margin: 4px 0 18px;
-  font-size: clamp(0.92rem, 2.4vw, 1.05rem);
+  font-size: clamp(0.92rem, 2.2vw, 1.04rem);
 }
 
 .searchbox {
   max-width: 720px;
   margin: 0 auto;
-  background: var(--parch-elev);
-  border: 2px solid var(--gold);
+  background: var(--surface);
+  border: 1.5px solid var(--gold);
   border-radius: var(--radius-md);
   padding: 14px 16px 10px;
   color: var(--ink);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-lg);
   text-align: left;
 }
 
@@ -713,11 +824,16 @@ body:not(.app-entered) #main-shell { display: none; }
   font-size: 1rem !important;
   min-height: 46px !important;
   padding: 10px 14px !important;
-  border-radius: 8px !important;
-  border: 1.5px solid var(--border) !important;
-  background: var(--parch) !important;
+  border-radius: 9px !important;
+  border: 1.5px solid var(--border-strong) !important;
+  background: var(--surface-alt) !important;
   color: var(--ink) !important;
   box-shadow: none !important;
+}
+
+.selectize-input.focus {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 3px var(--gold-soft) !important;
 }
 
 .selectize-input input {
@@ -726,11 +842,12 @@ body:not(.app-entered) #main-shell { display: none; }
 }
 
 .selectize-dropdown {
-  background: var(--parch-elev) !important;
+  background: var(--surface) !important;
   color: var(--ink) !important;
   border: 1.5px solid var(--gold) !important;
-  border-radius: 8px !important;
-  font-size: 1rem !important;
+  border-radius: 10px !important;
+  font-size: 0.98rem !important;
+  box-shadow: var(--shadow-md) !important;
 }
 
 .selectize-dropdown .active {
@@ -750,7 +867,7 @@ body:not(.app-entered) #main-shell { display: none; }
 .searchbox .shiny-options-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
 }
 
 .searchbox .radio-inline {
@@ -760,111 +877,457 @@ body:not(.app-entered) #main-shell { display: none; }
   min-height: 36px;
   margin: 0;
   padding-left: 0;
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
   cursor: pointer;
 }
 
 .searchbox .radio-inline input[type='radio'] {
   position: static;
   margin: 0;
-  width: 18px;
-  height: 18px;
-  accent-color: var(--accent);
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent-deep);
 }
 
 .kbd-hint {
   font-size: 0.78rem;
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
 }
 
 .kbd-hint kbd {
-  background: var(--parch-tint);
+  background: var(--surface-tint);
   color: var(--ink);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 1px 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  padding: 2px 7px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
 }
 
 @media (max-width: 768px) { .kbd-hint { display: none; } }
 
 /* =====================================================================
-   MAIN GRID LAYOUT & CARDS
+   MAIN GRID & EDITORIAL CARDS
    ===================================================================== */
 .wrap {
-  max-width: 1240px;
-  margin: 22px auto 32px;
-  padding: 0 16px;
+  max-width: 1320px;
+  margin: 26px auto 40px;
+  padding: 0 18px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 22px;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px;
   align-items: start;
 }
 
-@media (max-width: 920px) {
+@media (max-width: 980px) {
   .wrap {
     grid-template-columns: minmax(0, 1fr);
-    margin-top: 16px;
+    margin-top: 18px;
   }
 }
 
 .card {
-  background: var(--parch-elev);
+  background: var(--surface);
   color: var(--ink);
-  border: 1.5px solid var(--border);
-  border-top: 3px solid var(--gold);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent-deep);
   border-radius: var(--radius-md);
-  padding: clamp(18px, 3.5vw, 28px);
-  margin-bottom: 20px;
+  padding: clamp(20px, 3.6vw, 32px);
+  margin-bottom: 22px;
   box-shadow: var(--shadow-md);
 }
 
 .card h2 {
   font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 3.2vw, 1.75rem);
+  font-size: clamp(1.38rem, 3.2vw, 1.8rem);
   font-weight: 700;
+  letter-spacing: -0.015em;
   margin-top: 0;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   border-bottom: 1px solid var(--border);
-  padding-bottom: 8px;
+  padding-bottom: 10px;
   color: var(--ink);
 }
 
 .card h3 {
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   margin: 18px 0 6px;
   color: var(--ink);
 }
 
 .sec-tag {
-  font-size: 0.76rem;
+  display: inline-block;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 1.6px;
+  letter-spacing: 1.8px;
   color: var(--accent);
   font-weight: 700;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .essay-body p {
   text-align: justify;
+  margin-bottom: 15px;
+  max-width: 72ch;
+}
+
+/* =====================================================================
+   INTERACTIVE MAMA HEADER + TWO-PAGE OPEN DIKSIYONARYO SPREAD
+   ===================================================================== */
+.dict-book-wrapper {
+  background: var(--surface-tint);
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-lg);
+  padding: clamp(14px, 2.5vw, 22px);
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-lg);
+}
+
+.dict-book-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.dict-spread-indicator {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--surface);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+}
+
+/* Mama Mo Interactive Header Sitting Atop the Open Diksiyonaryo */
+.mama-keeper-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 4px auto 0;
+  position: relative;
+  z-index: 10;
+  user-select: none;
+}
+
+.mama-avatar-stage {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  margin-bottom: -8px;
+}
+
+.mama-avatar-stage:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+#mama-head-group {
+  transform-origin: 110px 72px;
+  transition: transform 0.12s ease-out;
+}
+
+#mama-brows {
+  transition: transform 0.18s ease;
+}
+
+.mama-avatar-stage:hover #mama-brows {
+  transform: translateY(-2.5px);
+}
+
+.mama-keeper-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.mama-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  background: var(--accent-deep);
+  color: #fff6e5;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+}
+
+.mama-subtext {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  font-style: italic;
+}
+
+.dict-book {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  perspective: 2200px;
+  transform-style: preserve-3d;
+  box-shadow:
+    0 18px 40px rgba(18, 9, 3, 0.22),
+    0 3px 0 var(--surface-alt),
+    0 6px 0 var(--border-strong);
+}
+
+/* Center Book Spine Crease & Shadow */
+.dict-book::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 36px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(24, 12, 4, 0.05) 35%,
+    rgba(24, 12, 4, 0.16) 50%,
+    rgba(24, 12, 4, 0.05) 65%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.dict-page {
+  padding: clamp(20px, 3vw, 30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 620px;
+  position: relative;
+  background: var(--surface);
+  backface-visibility: hidden;
+}
+
+.dict-page.left-page {
+  border-right: 1px solid var(--border-strong);
+  background-image: linear-gradient(90deg, var(--surface) 92%, rgba(24, 12, 4, 0.035) 100%);
+}
+
+.dict-page.right-page {
+  background-image: linear-gradient(270deg, var(--surface) 92%, rgba(24, 12, 4, 0.035) 100%);
+}
+
+.dict-page.colophon-page {
+  background: linear-gradient(155deg, var(--surface-alt) 0%, var(--surface-tint) 100%);
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+}
+
+.dict-running-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
   margin-bottom: 14px;
 }
 
+.dict-hw {
+  font-family: var(--font-serif);
+  font-size: clamp(1.95rem, 3.6vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 4px 0 2px;
+  color: var(--ink);
+}
+
+.dict-section-lbl {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+
+.dict-body-text {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  margin: 0 0 8px;
+}
+
+.dict-page-foot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+}
+
+/* 3D Diksiyonaryo Page Fold Animations */
+.dict-book.turn-next .right-page {
+  transform-origin: left center;
+  animation: foldNextOut 0.32s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.dict-book.turn-prev .left-page {
+  transform-origin: right center;
+  animation: foldPrevOut 0.32s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.dict-book.land-next .left-page {
+  transform-origin: right center;
+  animation: foldNextIn 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.dict-book.land-prev .right-page {
+  transform-origin: left center;
+  animation: foldPrevIn 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes foldNextOut {
+  0%   { transform: rotateY(0deg); filter: brightness(1); }
+  100% { transform: rotateY(-88deg); filter: brightness(0.72); }
+}
+
+@keyframes foldNextIn {
+  0%   { transform: rotateY(88deg); filter: brightness(0.75); }
+  100% { transform: rotateY(0deg); filter: brightness(1); }
+}
+
+@keyframes foldPrevOut {
+  0%   { transform: rotateY(0deg); filter: brightness(1); }
+  100% { transform: rotateY(88deg); filter: brightness(0.72); }
+}
+
+@keyframes foldPrevIn {
+  0%   { transform: rotateY(-88deg); filter: brightness(0.75); }
+  100% { transform: rotateY(0deg); filter: brightness(1); }
+}
+
+@media (max-width: 900px) {
+  .dict-book {
+    grid-template-columns: 1fr;
+  }
+  .dict-book::after { display: none; }
+  .dict-page.left-page {
+    border-right: none;
+    border-bottom: 2px dashed var(--gold);
+  }
+  .dict-page { min-height: auto; }
+}
+
+.dict-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.dict-spread-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.dict-pill {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dict-pill.active {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: #fff6e5;
+}
+
+/* Instant Client-Side Filter Strip */
+.live-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.live-filter-input {
+  flex: 1 1 220px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+}
+
+.live-filter-input:focus {
+  border-color: var(--gold);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
+.live-filter-count {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  padding: 0 8px;
+}
+
+/* Word of the Day Spotlight */
 .wotd-inner {
-  background: var(--parch);
+  background: linear-gradient(135deg, var(--surface-alt) 0%, var(--surface-tint) 100%);
   border: 1.5px solid var(--gold);
-  border-radius: var(--radius-sm);
-  padding: 16px;
+  border-radius: var(--radius-md);
+  padding: 18px;
 }
 
 .wotd-grid {
   display: grid;
-  grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: minmax(140px, 210px) minmax(0, 1fr);
+  gap: 20px;
   align-items: center;
 }
 
@@ -872,48 +1335,61 @@ body:not(.app-entered) #main-shell { display: none; }
 
 .wotd .big {
   font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 5vw, 2.3rem);
+  font-size: clamp(1.8rem, 5vw, 2.35rem);
   font-weight: 700;
   line-height: 1.15;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 /* =====================================================================
-   MEDIA, PLACEHOLDERS, & PINTEREST MASONRY COLLAGE CAROUSEL
+   MEDIA, ORIGINAL-ORIENTATION IMAGES, & PINTEREST MASONRY COLLAGE
    ===================================================================== */
 .w-imgbox {
-  margin: 16px auto;
+  margin: 14px auto;
   border: 1.5px solid var(--gold);
   border-radius: var(--radius-sm);
   overflow: hidden;
-  background: var(--parch);
+  background: var(--surface-alt);
   text-align: center;
   width: fit-content;
   max-width: 100%;
+  cursor: zoom-in;
+  box-shadow: var(--shadow-sm);
 }
 
 .w-imgbox img {
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 520px;
+  max-height: 460px;
   display: block;
   margin: 0 auto;
 }
 
+.w-imgbox.dict-media img {
+  max-height: 220px;
+}
+
 .w-imgbox.placeholder {
   width: 100%;
+  cursor: default;
   border-style: dashed;
-  padding: 26px 16px;
-  color: var(--ink-muted);
+  padding: 16px 14px;
+  color: var(--ink-secondary);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
 }
 
-.w-imgbox.placeholder span { font-size: 2rem; }
+.ph-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
 
 .w-thumb {
   border: 1.5px solid var(--gold);
@@ -926,49 +1402,49 @@ body:not(.app-entered) #main-shell { display: none; }
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: var(--parch-tint);
+  background: var(--surface);
+  cursor: zoom-in;
 }
 
 .w-thumb img {
   width: 100%;
   height: auto;
-  max-height: 240px;
+  max-height: 230px;
   object-fit: contain;
   display: block;
 }
 
 .w-thumb.placeholder {
-  min-height: 135px;
+  min-height: 130px;
+  cursor: default;
   border-style: dashed;
-  padding: 10px;
+  padding: 12px;
   font-size: 0.82rem;
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
   gap: 4px;
 }
 
-.w-thumb.placeholder span { font-size: 1.5rem; }
-
+/* Pinterest-Style Masonry Collage */
 .carousel-shell {
-  background: var(--parch);
-  border: 2px solid var(--gold);
+  background: var(--surface-alt);
+  border: 1.5px solid var(--gold);
   border-radius: var(--radius-md);
-  padding: 16px;
-  margin-top: 14px;
+  padding: 18px;
+  margin-top: 16px;
 }
 
 .carousel-stage {
   position: relative;
   min-height: 280px;
-  border: 1.5px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  background: var(--parch-elev);
+  background: var(--surface);
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 18px 14px 14px;
 }
 
-/* Pinterest-Style Masonry Columns */
 .pinterest-masonry {
   width: 100%;
   column-count: 3;
@@ -976,34 +1452,21 @@ body:not(.app-entered) #main-shell { display: none; }
   margin-top: 6px;
 }
 
-.pinterest-masonry.cols-2 {
-  column-count: 2;
-  max-width: 720px;
-}
-
-.pinterest-masonry.cols-4 {
-  column-count: 2;
-}
-
+.pinterest-masonry.cols-2 { column-count: 2; max-width: 720px; }
+.pinterest-masonry.cols-4 { column-count: 2; }
 .pinterest-masonry.cols-3,
-.pinterest-masonry.cols-5 {
-  column-count: 3;
-}
+.pinterest-masonry.cols-5 { column-count: 3; }
 
 @media (max-width: 820px) {
   .pinterest-masonry.cols-3,
-  .pinterest-masonry.cols-5 {
-    column-count: 2;
-  }
+  .pinterest-masonry.cols-5 { column-count: 2; }
 }
 
 @media (max-width: 520px) {
   .pinterest-masonry.cols-2,
   .pinterest-masonry.cols-3,
   .pinterest-masonry.cols-4,
-  .pinterest-masonry.cols-5 {
-    column-count: 1;
-  }
+  .pinterest-masonry.cols-5 { column-count: 1; }
 }
 
 .pin-card {
@@ -1013,23 +1476,19 @@ body:not(.app-entered) #main-shell { display: none; }
   display: inline-block;
   width: 100%;
   margin: 0 0 14px;
-  border: 1.5px solid var(--gold);
+  border: 1.5px solid var(--border-strong);
   border-radius: 12px;
-  background: var(--parch);
+  background: var(--surface-alt);
   overflow: hidden;
-  box-shadow: 0 6px 16px rgba(18, 9, 3, 0.16);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: var(--shadow-sm);
+  cursor: zoom-in;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .pin-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(18, 9, 3, 0.25);
-}
-
-.pin-card a {
-  display: block;
-  width: 100%;
-  text-decoration: none;
+  border-color: var(--gold);
+  box-shadow: var(--shadow-md);
 }
 
 .pin-card img {
@@ -1043,27 +1502,28 @@ body:not(.app-entered) #main-shell { display: none; }
   padding: 6px 10px;
   font-size: 0.76rem;
   font-weight: 600;
-  color: var(--ink-muted);
-  background: var(--parch-tint);
+  color: var(--ink-secondary);
+  background: var(--surface-tint);
   border-top: 1px solid var(--border);
   text-align: center;
 }
 
 .pin-card.missing {
+  cursor: default;
   border-style: dashed;
   padding: 22px 12px;
   text-align: center;
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
   font-size: 0.82rem;
 }
 
 .carousel-badge {
   display: inline-block;
-  background: var(--wood2);
-  color: #f8edd6;
-  font-size: 0.78rem;
+  background: var(--accent-deep);
+  color: #fff6e5;
+  font-size: 0.76rem;
   font-weight: 700;
-  padding: 4px 14px;
+  padding: 5px 14px;
   border-radius: 999px;
   margin-bottom: 12px;
 }
@@ -1084,11 +1544,11 @@ body:not(.app-entered) #main-shell { display: none; }
 }
 
 .carousel-dot {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: 1.5px solid var(--gold);
-  background: var(--parch-elev);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
   color: var(--ink);
   font-weight: 700;
   font-size: 0.85rem;
@@ -1096,21 +1556,124 @@ body:not(.app-entered) #main-shell { display: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.15s ease;
 }
 
 .carousel-dot.active {
   background: var(--gold);
+  border-color: var(--gold);
   color: #1a0d06;
 }
 
 /* =====================================================================
-   CONTROLS, TOUCH TARGETS (44px+ WCAG 2.2), & ENTRY TYPOGRAPHY
+   IN-APP FULLSCREEN LIGHTBOX MODAL
    ===================================================================== */
+.lb-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(12, 6, 3, 0.92);
+  backdrop-filter: blur(6px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lb-overlay.open { display: flex; }
+
+.lb-top {
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff6e5;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.lb-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.lb-close {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lb-body {
+  position: relative;
+  max-width: 1040px;
+  max-height: 82vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lb-body img {
+  max-width: 92vw;
+  max-height: 78vh;
+  border-radius: 10px;
+  border: 2px solid var(--gold);
+  object-fit: contain;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+.lb-nav-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* =====================================================================
+   AUDIO WAVEFORM, CONTROLS, & TABLE HERO WORDS
+   ===================================================================== */
+.audio-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wave-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  width: 16px;
+}
+
+.wave-bars i {
+  display: block;
+  width: 3px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+.is-speaking .wave-bars i:nth-child(1) { animation: eq 0.55s infinite ease-in-out; }
+.is-speaking .wave-bars i:nth-child(2) { animation: eq 0.55s 0.15s infinite ease-in-out; }
+.is-speaking .wave-bars i:nth-child(3) { animation: eq 0.55s 0.3s infinite ease-in-out; }
+
+@keyframes eq {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+
 .az {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 14px 0 18px;
+  margin: 12px 0 16px;
 }
 
 @media (max-width: 640px) {
@@ -1118,7 +1681,6 @@ body:not(.app-entered) #main-shell { display: none; }
     flex-wrap: nowrap;
     overflow-x: auto;
     padding-bottom: 8px;
-    scrollbar-width: thin;
   }
 }
 
@@ -1126,26 +1688,28 @@ body:not(.app-entered) #main-shell { display: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 40px;
+  min-height: 40px;
   padding: 0 8px;
-  background: var(--wood2);
-  color: #f8edd6;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
   text-decoration: none;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   flex-shrink: 0;
-  transition: background-color 0.15s ease;
+  transition: all 0.15s ease;
 }
 
 .az a:hover,
 .az a.on {
   background: var(--gold);
+  border-color: var(--gold);
   color: #1a0d06;
 }
 
-.az a.off { opacity: 0.38; }
+.az a.off { opacity: 0.32; }
 
 .chip-group {
   display: flex;
@@ -1156,22 +1720,23 @@ body:not(.app-entered) #main-shell { display: none; }
 .chip {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: 6px 14px;
-  background: var(--parch);
+  min-height: 36px;
+  padding: 4px 12px;
+  background: var(--surface-alt);
   color: var(--ink);
-  border: 1.5px solid var(--gold);
+  border: 1px solid var(--border-strong);
   border-radius: 999px;
   text-decoration: none;
   font-family: var(--font-sans);
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: all 0.15s ease;
 }
 
 .chip:hover {
   background: var(--gold);
+  border-color: var(--gold);
   color: #1a0d06;
 }
 
@@ -1194,13 +1759,20 @@ body:not(.app-entered) #main-shell { display: none; }
 }
 
 .word-list-item {
-  background: var(--parch);
+  background: var(--surface-alt);
   border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
   border-radius: var(--radius-sm);
-  padding: 12px 14px;
+  padding: 12px 16px;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.word-list-item:hover {
+  transform: translateX(2px);
+  border-color: var(--gold);
 }
 
 .word-list-head {
@@ -1212,7 +1784,7 @@ body:not(.app-entered) #main-shell { display: none; }
 
 .word-list-head .wlink {
   font-family: var(--font-serif);
-  font-size: 1.18rem;
+  font-size: 1.24rem;
 }
 
 .btn-w {
@@ -1220,99 +1792,88 @@ body:not(.app-entered) #main-shell { display: none; }
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 44px;
+  min-height: 40px;
   background: var(--gold);
   color: #1a0d06;
-  border: 1px solid rgba(26, 13, 6, 0.15);
-  padding: 8px 16px;
-  border-radius: 8px;
+  border: 1px solid rgba(26, 13, 6, 0.12);
+  padding: 7px 14px;
+  border-radius: 9px;
   cursor: pointer;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
-  transition: background-color 0.15s ease;
+  transition: all 0.15s ease;
 }
 
 .btn-w:hover {
-  background: #dfa447;
+  background: var(--gold-bright);
   color: #1a0d06;
   text-decoration: none;
 }
 
 .btn-w.secondary {
-  background: var(--parch);
+  background: var(--surface-alt);
   color: var(--ink);
-  border: 1.5px solid var(--gold);
+  border: 1px solid var(--border-strong);
 }
 
-.btn-w.secondary:hover { background: var(--gold-soft); }
+.btn-w.secondary:hover {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+}
 
 .btn-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 10px 0;
-}
-
-.entry-header {
-  border-bottom: 1.5px solid var(--border);
-  padding-bottom: 14px;
-  margin-bottom: 16px;
-}
-
-.hw {
-  font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 6vw, 3.1rem);
-  font-weight: 700;
-  line-height: 1.1;
-  margin: 12px 0 4px;
+  gap: 6px;
+  margin: 8px 0;
 }
 
 .syl {
-  color: var(--ink-muted);
-  font-size: 1.15rem;
+  color: var(--ink-secondary);
+  font-size: 1.05rem;
   font-weight: 500;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.6px;
 }
 
 .ipa {
   font-family: var(--font-mono);
-  font-size: 1rem;
-  background: var(--parch);
+  font-size: 0.9rem;
+  background: var(--surface-alt);
   padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
 }
 
 .pos {
   display: inline-flex;
   align-items: center;
-  background: var(--wood2);
-  color: #f8edd6;
-  padding: 4px 12px;
+  background: var(--accent-deep);
+  color: #fff6e5;
+  padding: 3px 11px;
   border-radius: 6px;
   font-style: italic;
-  font-size: 0.86rem;
+  font-size: 0.8rem;
   font-weight: 600;
 }
 
 .ex {
-  background: var(--parch);
-  border-left: 4px solid var(--gold);
+  background: var(--surface-alt);
+  border-left: 3.5px solid var(--gold);
   border-radius: 0 8px 8px 0;
-  padding: 12px 16px;
+  padding: 10px 14px;
   font-family: var(--font-serif);
-  font-size: 1.08rem;
+  font-size: 0.98rem;
   font-style: italic;
-  margin: 8px 0;
+  margin: 6px 0;
 }
 
 .side .card h3 {
   margin-top: 0;
-  font-size: 1.05rem;
+  font-size: 1rem;
   border-bottom: 1px solid var(--border);
-  padding-bottom: 6px;
+  padding-bottom: 8px;
 }
 
 .side-stack {
@@ -1330,17 +1891,19 @@ body:not(.app-entered) #main-shell { display: none; }
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
+  min-height: 42px;
   cursor: pointer;
   font-weight: 600;
+  font-size: 0.9rem;
 }
 
 .dark-toggle-label input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--accent);
+  width: 19px;
+  height: 19px;
+  accent-color: var(--accent-deep);
 }
 
+/* Anyong Talahanayan with Emphasized Hero Headwords */
 .dict-tbl {
   width: 100%;
   border-collapse: collapse;
@@ -1351,26 +1914,48 @@ body:not(.app-entered) #main-shell { display: none; }
 .dict-tbl th,
 .dict-tbl td {
   border: 1px solid var(--border);
-  padding: 10px 12px;
+  padding: 12px 14px;
   text-align: left;
   vertical-align: top;
 }
 
 .dict-tbl th {
-  background: var(--wood2);
-  color: #f8edd6;
+  background: var(--accent-deep);
+  color: #fff6e5;
   font-weight: 700;
 }
 
-.dict-tbl tbody tr:nth-child(even) { background: var(--parch); }
+.dict-tbl tbody tr:nth-child(even) { background: var(--surface-alt); }
+
+.tbl-hero-word {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 1.52rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 2px dotted var(--gold);
+  padding-bottom: 2px;
+  margin-bottom: 4px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tbl-hero-word:hover {
+  color: var(--ink);
+  border-bottom-style: solid;
+}
+
+.tbl-hero-meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
 
 @media (max-width: 760px) {
-  .dict-tbl,
-  .dict-tbl thead,
-  .dict-tbl tbody,
-  .dict-tbl th,
-  .dict-tbl td,
-  .dict-tbl tr { display: block; }
+  .dict-tbl, .dict-tbl thead, .dict-tbl tbody, .dict-tbl th, .dict-tbl td, .dict-tbl tr { display: block; }
   .dict-tbl thead {
     position: absolute;
     width: 1px;
@@ -1379,11 +1964,11 @@ body:not(.app-entered) #main-shell { display: none; }
     clip: rect(0, 0, 0, 0);
   }
   .dict-tbl tr {
-    background: var(--parch) !important;
+    background: var(--surface-alt) !important;
     border: 1.5px solid var(--gold);
     border-radius: var(--radius-sm);
     margin-bottom: 14px;
-    padding: 10px 12px;
+    padding: 12px 14px;
   }
   .dict-tbl td {
     border: none;
@@ -1394,7 +1979,7 @@ body:not(.app-entered) #main-shell { display: none; }
   .dict-tbl td::before {
     content: attr(data-label);
     display: block;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.8px;
@@ -1403,11 +1988,7 @@ body:not(.app-entered) #main-shell { display: none; }
   }
 }
 
-.apa-list {
-  list-style: none;
-  padding-left: 0;
-}
-
+.apa-list { list-style: none; padding-left: 0; }
 .apa-list li {
   margin-bottom: 14px;
   padding-left: 2.2em;
@@ -1415,12 +1996,10 @@ body:not(.app-entered) #main-shell { display: none; }
   line-height: 1.65;
 }
 
-/* =====================================================================
-   MOBILE BOTTOM QUICK-ACTION BAR
-   ===================================================================== */
+/* Mobile Dock */
 .mobile-dock { display: none; }
 
-@media (max-width: 920px) {
+@media (max-width: 980px) {
   .mobile-dock {
     position: fixed;
     bottom: 0;
@@ -1429,10 +2008,10 @@ body:not(.app-entered) #main-shell { display: none; }
     z-index: 120;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    background: var(--parch-elev);
-    border-top: 2px solid var(--gold);
+    background: var(--surface);
+    border-top: 1.5px solid var(--gold);
     padding: 4px 6px calc(4px + var(--safe-bottom));
-    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.25);
   }
   .mobile-dock button {
     background: transparent;
@@ -1445,23 +2024,29 @@ body:not(.app-entered) #main-shell { display: none; }
     justify-content: center;
     gap: 2px;
     font-family: var(--font-sans);
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     font-weight: 700;
     cursor: pointer;
     border-radius: 8px;
   }
   .mobile-dock button:active { background: var(--gold-soft); }
-  .mobile-dock .dock-ico { font-size: 1.15rem; line-height: 1; }
+  .mobile-dock .dock-ico {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
   .foot { padding-bottom: calc(78px + var(--safe-bottom)); }
 }
 
 .foot {
-  background: var(--wood-deep);
-  color: #e6cfa3;
-  padding: 28px 18px;
+  background: var(--bg-hero);
+  color: #e2caa0;
+  padding: 30px 18px;
   text-align: center;
-  border-top: 3px solid var(--gold);
-  font-size: 0.9rem;
+  border-top: 2px solid var(--gold);
+  font-size: 0.88rem;
 }
 
 .foot-links {
@@ -1473,7 +2058,7 @@ body:not(.app-entered) #main-shell { display: none; }
 }
 
 .foot a {
-  color: #fff3d6;
+  color: #fff6e5;
   text-decoration: none;
   padding: 4px 6px;
 }
@@ -1482,18 +2067,37 @@ body:not(.app-entered) #main-shell { display: none; }
 "
 
 JS <- "
-// 1. Custom Voice Audio Player (www/<salita>.m4a -> www/<salita>.mp3 -> Browser TTS Fallback)
+// 1. Custom Voice Audio Player + Waveform Indicator + Speed Control
 var currentAudio = null;
+var audioRate = 1.0;
 
-function bigkasFallback(t) {
+function setSpeakingState(active, btnId) {
+  document.querySelectorAll('.audio-bar').forEach(function(el) {
+    if (!btnId || el.id === btnId) {
+      el.classList.toggle('is-speaking', !!active);
+    } else {
+      el.classList.remove('is-speaking');
+    }
+  });
+}
+
+function toggleAudioRate(btn) {
+  audioRate = (audioRate === 1.0) ? 0.75 : 1.0;
+  document.querySelectorAll('.rate-toggle-btn').forEach(function(b) {
+    b.textContent = audioRate === 1.0 ? '1.0x' : '0.75x';
+  });
+}
+
+function bigkasFallback(t, btnId) {
   if (!('speechSynthesis' in window)) {
     alert('Paumanhin, hindi sinusuportahan ng iyong browser ang audio pronunciation.');
+    setSpeakingState(false);
     return;
   }
   window.speechSynthesis.cancel();
   var u = new SpeechSynthesisUtterance(t);
   u.lang = 'fil-PH';
-  u.rate = 0.85;
+  u.rate = audioRate === 1.0 ? 0.88 : 0.65;
 
   var voices = window.speechSynthesis.getVoices();
   var filVoice = voices.find(function(v) {
@@ -1503,10 +2107,13 @@ function bigkasFallback(t) {
            n.indexOf('filipino') !== -1 || n.indexOf('tagalog') !== -1;
   });
   if (filVoice) u.voice = filVoice;
+  u.onstart = function() { setSpeakingState(true, btnId); };
+  u.onend = function() { setSpeakingState(false); };
+  u.onerror = function() { setSpeakingState(false); };
   window.speechSynthesis.speak(u);
 }
 
-function bigkas(t) {
+function bigkas(t, btnId) {
   if (currentAudio) {
     currentAudio.pause();
     currentAudio.currentTime = 0;
@@ -1514,19 +2121,24 @@ function bigkas(t) {
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
+  setSpeakingState(true, btnId);
 
   var base = t.toLowerCase().replace(/[^a-z0-9]+/g, '_');
   var audioM4a = new Audio(base + '.m4a');
+  audioM4a.playbackRate = audioRate;
   currentAudio = audioM4a;
 
+  audioM4a.onended = function() { setSpeakingState(false); };
   audioM4a.onerror = function() {
     var audioMp3 = new Audio(base + '.mp3');
+    audioMp3.playbackRate = audioRate;
     currentAudio = audioMp3;
+    audioMp3.onended = function() { setSpeakingState(false); };
     audioMp3.onerror = function() {
-      bigkasFallback(t);
+      bigkasFallback(t, btnId);
     };
     audioMp3.play().catch(function() {
-      bigkasFallback(t);
+      bigkasFallback(t, btnId);
     });
   };
 
@@ -1541,7 +2153,131 @@ if ('speechSynthesis' in window) {
   };
 }
 
-// 2. Font Scale & Dark Mode Persistence
+// 2. Mouse-Tracking Mama Avatar Eyes & Expression
+document.addEventListener('mousemove', function(e) {
+  var svg = document.getElementById('mama-svg');
+  if (!svg) return;
+  var rect = svg.getBoundingClientRect();
+  if (rect.width === 0 || rect.height === 0) return;
+
+  var cx = rect.left + rect.width / 2;
+  var cy = rect.top + rect.height * 0.45;
+  var dx = e.clientX - cx;
+  var dy = e.clientY - cy;
+  var dist = Math.hypot(dx, dy);
+  var angle = Math.atan2(dy, dx);
+
+  // Pupil offset clamped inside eye sclera
+  var maxR = 2.6;
+  var r = Math.min(maxR, dist / 95);
+  var px = Math.cos(angle) * r;
+  var py = Math.sin(angle) * r;
+
+  var pL = document.getElementById('mama-pupil-l');
+  var pR = document.getElementById('mama-pupil-r');
+  if (pL) pL.setAttribute('transform', 'translate(' + px.toFixed(2) + ',' + py.toFixed(2) + ')');
+  if (pR) pR.setAttribute('transform', 'translate(' + px.toFixed(2) + ',' + py.toFixed(2) + ')');
+
+  // Subtle head tilt & brow reaction
+  var head = document.getElementById('mama-head-group');
+  if (head) {
+    var tilt = Math.max(-4.5, Math.min(4.5, dx / 130));
+    var nod = Math.max(-2.5, Math.min(3.5, dy / 140));
+    head.setAttribute('transform', 'translate(' + (tilt * 0.4).toFixed(2) + ',' + (nod * 0.4).toFixed(2) + ') rotate(' + tilt.toFixed(2) + ' 110 72)');
+  }
+
+  // Expressive smile curve deepens when cursor is close to Mama
+  var mouth = document.getElementById('mama-mouth');
+  if (mouth) {
+    var smileDepth = dist < 170 ? 89.5 : 86.2;
+    mouth.setAttribute('d', 'M101 80 Q110 ' + smileDepth.toFixed(1) + ' 119 80');
+  }
+}, { passive: true });
+
+// 3. Two-Page Diksiyonaryo Fold Transition
+function turnDiksiyonaryo(dir, val) {
+  var book = document.getElementById('dict-book');
+  if (!book) {
+    Shiny.setInputValue('dict_turn', val, {priority: 'event'});
+    return;
+  }
+  book.classList.remove('land-next', 'land-prev', 'turn-next', 'turn-prev');
+  void book.offsetWidth;
+  book.classList.add(dir === 'prev' ? 'turn-prev' : 'turn-next');
+
+  setTimeout(function() {
+    Shiny.setInputValue('dict_turn', val, {priority: 'event'});
+  }, 240);
+}
+
+Shiny.addCustomMessageHandler('dictLanded', function(dir) {
+  setTimeout(function() {
+    var book = document.getElementById('dict-book');
+    if (book && dir) {
+      book.classList.remove('turn-next', 'turn-prev');
+      book.classList.add(dir === 'prev' ? 'land-prev' : 'land-next');
+      setTimeout(function() {
+        book.classList.remove('land-next', 'land-prev');
+      }, 380);
+    }
+  }, 30);
+});
+
+// 4. Instant Client-Side Filter for Word List
+function filterWordList(query) {
+  var q = (query || '').toLowerCase().trim();
+  var items = document.querySelectorAll('#dict-word-list .word-list-item');
+  var visible = 0;
+  items.forEach(function(item) {
+    var hay = (item.getAttribute('data-search') || '').toLowerCase();
+    var match = !q || hay.indexOf(q) !== -1;
+    item.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  var counter = document.getElementById('live-filter-count');
+  if (counter) counter.textContent = visible + ' / ' + items.length + ' salita';
+}
+
+// 5. In-App Lightbox Modal
+var lbItems = [];
+var lbPos = 0;
+var lbHeading = '';
+
+function openLightbox(items, idx, title) {
+  lbItems = items || [];
+  lbPos = idx || 0;
+  lbHeading = title || 'Larawan';
+  renderLightbox();
+  var overlay = document.getElementById('dmm-lightbox');
+  if (overlay) overlay.classList.add('open');
+}
+
+function closeLightbox() {
+  var overlay = document.getElementById('dmm-lightbox');
+  if (overlay) overlay.classList.remove('open');
+}
+
+function stepLightbox(delta) {
+  if (!lbItems.length) return;
+  lbPos = (lbPos + delta + lbItems.length) % lbItems.length;
+  renderLightbox();
+}
+
+function renderLightbox() {
+  var img = document.getElementById('lb-img');
+  var titleEl = document.getElementById('lb-title');
+  var navEl = document.getElementById('lb-nav-row');
+  if (!img || !lbItems.length) return;
+  img.src = lbItems[lbPos];
+  if (titleEl) {
+    titleEl.textContent = lbHeading + (lbItems.length > 1 ? ' (' + (lbPos + 1) + ' ng ' + lbItems.length + ')' : '');
+  }
+  if (navEl) {
+    navEl.style.display = lbItems.length > 1 ? 'flex' : 'none';
+  }
+}
+
+// 6. Font Scale, Dark Mode, & Reading Progress
 function fs(d) {
   var s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 16;
   var next = Math.min(22, Math.max(13, s + d));
@@ -1556,8 +2292,24 @@ function toggleDark(isDark) {
   try { localStorage.setItem('dmm_dark', isDark ? '1' : '0'); } catch (e) {}
 }
 
-// 3. Keyboard Shortcuts ('/' to search, 'Escape' to blur)
+window.addEventListener('scroll', function() {
+  var bar = document.getElementById('read-progress');
+  if (!bar) return;
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+}, { passive: true });
+
+// 7. Keyboard Shortcuts ('/' to search, Esc to close/blur, Arrows for diksiyonaryo/lightbox)
 document.addEventListener('keydown', function(e) {
+  var lb = document.getElementById('dmm-lightbox');
+  if (lb && lb.classList.contains('open')) {
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowRight') stepLightbox(1);
+    else if (e.key === 'ArrowLeft') stepLightbox(-1);
+    return;
+  }
   if (!document.body.classList.contains('app-entered')) return;
   var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
   var isInput = (tag === 'input' || tag === 'textarea' || e.target.isContentEditable);
@@ -1568,10 +2320,13 @@ document.addEventListener('keydown', function(e) {
     if (sel) sel.focus();
   } else if (e.key === 'Escape' && isInput) {
     e.target.blur();
+  } else if (!isInput && document.getElementById('dict-book')) {
+    if (e.key === 'ArrowRight') turnDiksiyonaryo('next', 'next');
+    else if (e.key === 'ArrowLeft') turnDiksiyonaryo('prev', 'prev');
   }
 });
 
-// 4. Shiny Custom Message Handlers
+// 8. Shiny Custom Message Handlers
 Shiny.addCustomMessageHandler('setEntered', function(val) {
   document.body.classList.toggle('app-entered', !!val);
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1631,13 +2386,36 @@ ui <- fluidPage(
     tags$link(rel = "preconnect", href = "https://fonts.gstatic.com", crossorigin = "anonymous"),
     tags$link(
       rel = "stylesheet",
-      href = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     ),
     tags$style(HTML(CSS)),
     tags$script(HTML(JS))
   ),
   
+  div(id = "read-progress"),
   tags$a(href = "#main-content", class = "skip-link", "Lumaktaw patungo sa nilalaman"),
+  
+  # In-App Lightbox Modal
+  div(
+    id = "dmm-lightbox",
+    class = "lb-overlay",
+    role = "dialog",
+    `aria-modal` = "true",
+    `aria-label` = "Pinalaking larawan",
+    onclick = "if(event.target === this) closeLightbox();",
+    div(
+      class = "lb-top",
+      span(id = "lb-title", class = "lb-title", "Larawan"),
+      tags$button(type = "button", class = "lb-close", onclick = "closeLightbox()", "Isara (Esc)")
+    ),
+    div(class = "lb-body", tags$img(id = "lb-img", src = "", alt = "Pinalaking screenshot")),
+    div(
+      id = "lb-nav-row",
+      class = "lb-nav-row",
+      tags$button(type = "button", class = "btn-w secondary", onclick = "stepLightbox(-1)", "← Nakaraan"),
+      tags$button(type = "button", class = "btn-w", onclick = "stepLightbox(1)", "Susunod →")
+    )
+  ),
   
   # 1. WELCOME / COVER SCREEN
   div(
@@ -1648,12 +2426,15 @@ ui <- fluidPage(
     div(
       class = "cover-box",
       div(class = "cover-kicker", "WIKA 1 • Digital Lexicon"),
-      div(
-        class = "cover-logo",
-        brand_logo(124)
-      ),
+      div(class = "cover-logo", brand_logo(124)),
       h1(class = "cover-title", SITE_NAME),
       p(class = "cover-sub", SITE_TAG),
+      div(
+        class = "cover-stats",
+        span("20 Makabagong Entri"),
+        span("Pagbigkas at Ponetika"),
+        span("14 Batis na Dokumentasyon")
+      ),
       tags$button(
         type = "button",
         class = "btn-enter",
@@ -1677,7 +2458,7 @@ ui <- fluidPage(
             href = "#cover",
             `aria-label` = paste(SITE_NAME, "— Bumalik sa pabalat"),
             onclick = go("back_cover", "1"),
-            brand_logo(38),
+            brand_logo(36),
             SITE_NAME
           )
         ),
@@ -1726,19 +2507,19 @@ ui <- fluidPage(
         `aria-label` = "Mga Karagdagang Kasangkapan",
         div(
           class = "card",
-          h3("📚 Mabilisang Pagtingin"),
+          h3("Mabilisang Pagtingin"),
           div(
             class = "side-stack",
             tags$button(type = "button", class = "btn-w", onclick = go("nav", "dict"), "Lahat ng Salita"),
             tags$button(type = "button", class = "btn-w secondary", onclick = go("nav", "table"), "Anyong Talahanayan"),
-            tags$button(type = "button", class = "btn-w secondary", onclick = go("nav", "random"), "🎲 Random na Salita")
+            tags$button(type = "button", class = "btn-w secondary", onclick = go("nav", "random"), "Random na Salita")
           )
         ),
-        div(class = "card", h3("🕑 Mga Huling Hinanap"), uiOutput("recent")),
-        div(class = "card", h3("⭐ Mga Paborito"), uiOutput("favs")),
+        div(class = "card", h3("Mga Huling Hinanap"), uiOutput("recent")),
+        div(class = "card", h3("Mga Paborito"), uiOutput("favs")),
         div(
           class = "card",
-          h3("🎨 Pagbasa at Hitsura"),
+          h3("Pagbasa at Hitsura"),
           tags$label(
             class = "dark-toggle-label",
             `for` = "dark-toggle",
@@ -1747,7 +2528,7 @@ ui <- fluidPage(
           ),
           div(
             style = "margin-top: 10px;",
-            div(style = "font-size: 0.88rem; font-weight: 600; margin-bottom: 6px;", "Laki ng Titik:"),
+            div(style = "font-size: 0.86rem; font-weight: 600; margin-bottom: 6px;", "Laki ng Titik:"),
             div(
               class = "btn-group",
               tags$button(type = "button", class = "btn-w secondary", `aria-label` = "Paliitin ang titik", onclick = "fs(-1)", "A−"),
@@ -1761,10 +2542,10 @@ ui <- fluidPage(
     tags$nav(
       class = "mobile-dock",
       `aria-label` = "Mabilisang Aksyon sa Mobile",
-      tags$button(type = "button", onclick = go("nav", "dict"), span(class = "dock-ico", "📖"), "Salita"),
-      tags$button(type = "button", onclick = go("nav", "table"), span(class = "dock-ico", "📋"), "Talahanayan"),
-      tags$button(type = "button", onclick = go("nav", "random"), span(class = "dock-ico", "🎲"), "Random"),
-      tags$button(type = "button", onclick = "toggleDark(!document.body.classList.contains('dark'))", span(class = "dock-ico", "🌓"), "Tema")
+      tags$button(type = "button", onclick = go("nav", "dict"), span(class = "dock-ico", "III"), "Salita"),
+      tags$button(type = "button", onclick = go("nav", "table"), span(class = "dock-ico", "TBL"), "Talahanayan"),
+      tags$button(type = "button", onclick = go("nav", "random"), span(class = "dock-ico", "RND"), "Random"),
+      tags$button(type = "button", onclick = "toggleDark(!document.body.classList.contains('dark'))", span(class = "dock-ico", "MOD"), "Tema")
     ),
     
     tags$footer(
@@ -1830,6 +2611,36 @@ server <- function(input, output, session) {
     page("entry")
   }
   
+  # Two-Page Diksiyonaryo Spread Navigation (2 words per spread)
+  observeEvent(input$dict_turn, {
+    val <- input$dict_turn
+    total_w <- length(ALL_WORDS)
+    max_spread <- ceiling(total_w / 2)
+    cur_idx <- match(cur(), ALL_WORDS)
+    if (is.na(cur_idx)) cur_idx <- 1L
+    cur_spread <- ceiling(cur_idx / 2)
+    
+    if (val == "prev") {
+      new_spread <- if (cur_spread <= 1L) max_spread else cur_spread - 1L
+      left_w <- ALL_WORDS[(new_spread - 1L) * 2L + 1L]
+      open_word(left_w)
+      session$sendCustomMessage("dictLanded", "prev")
+    } else if (val == "next") {
+      new_spread <- if (cur_spread >= max_spread) 1L else cur_spread + 1L
+      left_w <- ALL_WORDS[(new_spread - 1L) * 2L + 1L]
+      open_word(left_w)
+      session$sendCustomMessage("dictLanded", "next")
+    } else {
+      sp <- suppressWarnings(as.integer(val))
+      if (!is.na(sp) && sp >= 1L && sp <= max_spread) {
+        dir <- if (sp < cur_spread) "prev" else "next"
+        left_w <- ALL_WORDS[(sp - 1L) * 2L + 1L]
+        open_word(left_w)
+        session$sendCustomMessage("dictLanded", dir)
+      }
+    }
+  })
+  
   show_list <- function(ws, title) {
     results(ws)
     flt(title)
@@ -1872,9 +2683,9 @@ server <- function(input, output, session) {
     updateSelectizeInput(session, "q", selected = "")
   }, ignoreInit = TRUE)
   
-  observeEvent(input$fav, {
-    w <- cur()
-    if (is.null(w)) return()
+  observeEvent(input$fav_word, {
+    w <- tolower(input$fav_word)
+    if (!w %in% ALL_WORDS) return()
     favs(if (w %in% favs()) setdiff(favs(), w) else c(favs(), w))
   })
   
@@ -1894,7 +2705,7 @@ server <- function(input, output, session) {
             span(class = "pos", e$bahagi),
             chip(e$kategorya, paste0("cat:", e$kategorya))
           ),
-          p(style = "margin: 0 0 12px;", e$kahulugan[1]),
+          p(style = "margin: 0 0 14px;", e$kahulugan[1]),
           tags$a(
             href = paste0("#salita-", gsub("[^a-z0-9]+", "-", tolower(w))),
             class = "btn-w",
@@ -1925,21 +2736,24 @@ server <- function(input, output, session) {
     )
   }
   
-  wordlist <- function(ws) {
+  wordlist <- function(ws, list_id = NULL) {
     if (!length(ws)) {
       p(em("Walang nahanap na salita para sa hinahanap na ito."))
     } else {
       tags$ul(
+        id = list_id,
         class = "word-list",
         lapply(ws, function(w) {
           e <- WORDS[[w]]
+          search_blob <- paste(e$salita, e$bahagi, e$kategorya, paste(e$kahulugan, collapse = " "), paste(e$english, collapse = " "))
           tags$li(
             class = "word-list-item",
+            `data-search` = search_blob,
             div(
               class = "word-list-head",
               wlink(w),
               span(class = "pos", e$bahagi),
-              span(style = "font-size: 0.82rem; color: var(--ink-muted);", paste0("• ", e$kategorya))
+              span(style = "font-size: 0.82rem; color: var(--ink-secondary); font-weight: 600;", paste0("• ", e$kategorya))
             ),
             div(style = "font-size: 0.95rem;", e$kahulugan[1])
           )
@@ -1948,9 +2762,97 @@ server <- function(input, output, session) {
     }
   }
   
+  # Helper to render a single Diksiyonaryo leaf (Left or Right page)
+  render_dict_leaf <- function(w_key, page_num, side_cls) {
+    e <- WORDS[[w_key]]
+    safe_w <- gsub("'", "\\\\'", e$salita)
+    btn_id <- paste0("audio-btn-", gsub("[^a-z0-9]+", "-", w_key))
+    is_fav <- w_key %in% favs()
+    
+    div(
+      class = paste("dict-page", side_cls),
+      div(
+        div(
+          class = "dict-running-head",
+          span(paste0("ENTRI BLG. ", sprintf("%02d", page_num))),
+          span(toupper(e$kategorya))
+        ),
+        div(class = "dict-hw", e$salita),
+        div(class = "syl", e$pantig),
+        div(
+          class = "btn-group",
+          style = "align-items: center; margin-top: 10px;",
+          span(class = "ipa", `aria-label` = "Transkripsiyong ponetiko", e$ipa),
+          tags$button(
+            id = btn_id,
+            type = "button",
+            class = "btn-w audio-bar",
+            `aria-label` = paste("Pakinggan ang bigkas ng", e$salita),
+            onclick = sprintf("bigkas('%s', '%s')", safe_w, btn_id),
+            span(class = "wave-bars", `aria-hidden` = "true", tags$i(), tags$i(), tags$i()),
+            "Pakinggan"
+          ),
+          tags$button(
+            type = "button",
+            class = "btn-w secondary rate-toggle-btn",
+            title = "Baguhin ang bilis ng bigkas",
+            onclick = "toggleAudioRate(this)",
+            "1.0x"
+          ),
+          tags$button(
+            type = "button",
+            class = "btn-w secondary",
+            `aria-pressed` = tolower(as.character(is_fav)),
+            onclick = go("fav_word", w_key),
+            if (is_fav) "Nasa Paborito" else "+ Paborito"
+          )
+        ),
+        div(
+          style = "display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:8px;",
+          span(class = "pos", e$bahagi),
+          chip(e$kategorya, paste0("cat:", e$kategorya))
+        ),
+        word_media(e, thumb = FALSE, compact = TRUE),
+        div(class = "dict-section-lbl", "Etimolohiya"),
+        p(class = "dict-body-text", e$etimolohiya),
+        div(class = "dict-section-lbl", "Kahulugan"),
+        tags$ol(style = "margin: 0 0 8px; padding-left: 1.3em; font-size: 0.94rem;", lapply(e$kahulugan, tags$li)),
+        div(class = "dict-section-lbl", "Definition (Ingles)"),
+        tags$ol(style = "margin: 0 0 8px; padding-left: 1.3em; font-size: 0.92rem; color: var(--ink-secondary);", lapply(e$english, tags$li)),
+        div(class = "dict-section-lbl", "Suring-Kultural"),
+        p(class = "dict-body-text", e$kultura),
+        div(class = "dict-section-lbl", "Gamit sa Pangungusap"),
+        div(class = "ex", e$halimbawa),
+        div(
+          style = "display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px;",
+          div(
+            div(class = "dict-section-lbl", "Kasingkahulugan"),
+            if (length(e$syn)) {
+              div(class = "chip-group", lapply(e$syn, function(s) if (s %in% ALL_WORDS) wlink(s, "chip") else span(class = "chip", s)))
+            } else {
+              em("—")
+            }
+          ),
+          div(
+            div(class = "dict-section-lbl", "Kasalungat"),
+            if (length(e$ant)) {
+              div(class = "chip-group", lapply(e$ant, function(s) if (s %in% ALL_WORDS) wlink(s, "chip") else span(class = "chip", s)))
+            } else {
+              em("—")
+            }
+          )
+        )
+      ),
+      div(
+        class = "dict-page-foot",
+        span(paste0("Pahina ", page_num, " ng ", length(ALL_WORDS)))
+      )
+    )
+  }
+  
   output$recent <- renderUI({
     if (!length(recent())) {
-      em(style = "color: var(--ink-muted); font-size: 0.9rem;", "Wala pang binubuksang salita.")
+      em(style = "color: var(--ink-secondary); font-size: 0.88rem;", "Wala pang binubuksang salita.")
     } else {
       div(class = "chip-group", lapply(recent(), function(w) wlink(w, "chip")))
     }
@@ -1958,7 +2860,7 @@ server <- function(input, output, session) {
   
   output$favs <- renderUI({
     if (!length(favs())) {
-      em(style = "color: var(--ink-muted); font-size: 0.9rem;", "Wala pang paborito.")
+      em(style = "color: var(--ink-secondary); font-size: 0.88rem;", "Wala pang paborito.")
     } else {
       div(class = "chip-group", lapply(favs(), function(w) wlink(w, "chip")))
     }
@@ -2006,18 +2908,34 @@ server <- function(input, output, session) {
           div(class = "sec-tag", "Ikatlong Bahagi"),
           h2("Ang Diksiyonaryo: Maikling Introduksyon"),
           p("Ang bahaging ito ang nagsisilbing puso ng 'DMM (Diksiyonaryo ng Mama Mo)', kung saan nakahanay nang paalpabeto ang dalawampung (20) neologismo at kontemporaryong ekspresyong nakalap mula sa TikTok, X, mga pangkatang chat, at Facebook Freedom Wall. Bawat entri sa diksiyonaryong ito ay nilapatan ng masusing pagsusuring pangwika at kultural—mula sa wastong pagpapantig, transkripsiyong ponetiko (IPA), at audio pronunciation hanggang sa etimolohiya, kahulugan sa Filipino at Ingles, suring-kultural, at halimbawang pangungusap."),
-          p("Maaaring gamitin ang search bar sa itaas upang maghanap ng tiyak na salita o kahulugan, pindutin ang alpabetikong indeks sa ibaba, o salain ang mga entri ayon sa bahagi ng pananalita at kategorya upang higit na maunawaan ang dinamikong galaw ng wikang Filipino sa kasalukuyan.")
+          p("Maaaring gamitin ang search bar sa itaas o ang mabilisang live filter sa ibaba upang agad na masaliksik ang bawat salita ayon sa baybay, bahagi ng pananalita, o kategorya.")
         ),
         div(class = "card", h2("Salita ng Araw"), wcard(wotd(), TRUE)),
         div(
           class = "card",
           div(
-            style = "display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;",
+            style = "display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;",
             h2(style = "border:none; margin:0;", paste0("Talaan ng mga Salita (", length(ALL_WORDS), "/20)")),
-            tags$a(href = "#talahanayan", class = "btn-w secondary", onclick = go("nav", "table"), "Tingnan sa Anyong Talahanayan →")
+            div(
+              class = "btn-group",
+              style = "margin:0;",
+              tags$a(href = "#diksiyonaryo-spread", class = "btn-w", onclick = go("open", ALL_WORDS[1]), "Buksan ang Diksiyonaryo →"),
+              tags$a(href = "#talahanayan", class = "btn-w secondary", onclick = go("nav", "table"), "Anyong Talahanayan")
+            )
+          ),
+          div(
+            class = "live-filter-bar",
+            tags$input(
+              type = "search",
+              class = "live-filter-input",
+              placeholder = "Agarang salain ang listahan (hal. TikTok, pang-uri, slang, kahulugan)...",
+              `aria-label` = "Agarang pagsala ng talaan ng mga salita",
+              oninput = "filterWordList(this.value)"
+            ),
+            span(id = "live-filter-count", class = "live-filter-count", paste0(length(ALL_WORDS), " / ", length(ALL_WORDS), " salita"))
           ),
           azbar(),
-          wordlist(ALL_WORDS)
+          wordlist(ALL_WORDS, list_id = "dict-word-list")
         ),
         div(
           class = "card",
@@ -2037,7 +2955,8 @@ server <- function(input, output, session) {
         h2("Buong Listahan ng mga Salita"),
         div(
           class = "btn-group",
-          tags$a(href = "#dict", class = "btn-w secondary", onclick = go("nav", "dict"), "← Bumalik sa Karaniwang Tanawin")
+          tags$a(href = "#dict", class = "btn-w secondary", onclick = go("nav", "dict"), "← Bumalik sa Karaniwang Tanawin"),
+          tags$a(href = "#diksiyonaryo-spread", class = "btn-w", onclick = go("open", ALL_WORDS[1]), "Buksan ang Diksiyonaryo →")
         ),
         tags$table(
           class = "dict-tbl",
@@ -2052,7 +2971,16 @@ server <- function(input, output, session) {
           tags$tbody(lapply(ALL_WORDS, function(w) {
             e <- WORDS[[w]]
             tags$tr(
-              tags$td(`data-label` = "Salita", wlink(w)),
+              tags$td(
+                `data-label` = "Salita",
+                tags$a(
+                  href = paste0("#salita-", gsub("[^a-z0-9]+", "-", tolower(w))),
+                  class = "tbl-hero-word",
+                  onclick = go("open", w),
+                  e$salita
+                ),
+                span(class = "tbl-hero-meta", paste0(e$pantig, " • ", e$ipa))
+              ),
               tags$td(`data-label` = "Bahagi ng Pananalita", e$bahagi),
               tags$td(`data-label` = "Etimolohiya", e$etimolohiya),
               tags$td(`data-label` = "Kahulugan", paste(e$kahulugan, collapse = " ")),
@@ -2085,64 +3013,98 @@ server <- function(input, output, session) {
       ),
       
       entry = {
-        e <- WORDS[[cur()]]
-        safe_w <- gsub("'", "\\\\'", e$salita)
-        is_fav <- cur() %in% favs()
+        w_key <- cur()
+        idx_w <- match(w_key, ALL_WORDS)
+        if (is.na(idx_w)) idx_w <- 1L
+        spread_num <- ceiling(idx_w / 2)
+        total_spreads <- ceiling(length(ALL_WORDS) / 2)
+        left_idx <- (spread_num - 1L) * 2L + 1L
+        right_idx <- left_idx + 1L
+        
+        left_w <- ALL_WORDS[left_idx]
+        right_w <- if (right_idx <= length(ALL_WORDS)) ALL_WORDS[right_idx] else NULL
+        
         div(
-          class = "card",
+          class = "dict-book-wrapper",
           div(
-            class = "entry-header",
-            tags$a(href = "#dict", class = "btn-w secondary", onclick = go("nav", "dict"), "← Bumalik sa Diksiyonaryo"),
-            div(class = "hw", e$salita),
-            div(class = "syl", e$pantig),
+            class = "dict-book-toolbar",
+            tags$a(href = "#dict", class = "btn-w secondary", onclick = go("nav", "dict"), "← Talaan ng mga Salita"),
+            span(
+              class = "dict-spread-indicator",
+              paste0("Pahina ", left_idx, if (!is.null(right_w)) paste0("–", right_idx) else "", " ng ", length(ALL_WORDS), " • Diksiyonaryo ", spread_num, "/", total_spreads)
+            ),
             div(
               class = "btn-group",
-              style = "align-items: center; margin-top: 10px;",
-              span(class = "ipa", `aria-label` = "Transkripsiyong ponetiko", e$ipa),
-              tags$button(
-                type = "button",
-                class = "btn-w",
-                `aria-label` = paste("Pakinggan ang bigkas ng", e$salita),
-                onclick = sprintf("bigkas('%s')", safe_w),
-                "🔊 Pakinggan"
-              ),
+              style = "margin:0;",
               tags$button(
                 type = "button",
                 class = "btn-w secondary",
-                `aria-pressed` = tolower(as.character(is_fav)),
-                onclick = go("fav", as.character(runif(1))),
-                if (is_fav) "★ Alisin sa Paborito" else "☆ Idagdag sa Paborito"
+                onclick = turn_page_js("prev", "prev"),
+                "‹ Nakaraang Pahina"
+              ),
+              tags$button(
+                type = "button",
+                class = "btn-w",
+                onclick = turn_page_js("next", "next"),
+                "Susunod na Pahina ›"
               )
-            ),
-            div(
-              style = "display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px;",
-              span(class = "pos", e$bahagi),
-              chip(e$kategorya, paste0("cat:", e$kategorya))
             )
           ),
-          word_media(e, thumb = FALSE),
-          h3("Etimolohiya (Pinagmulan)"),
-          p(e$etimolohiya),
-          h3("Kahulugan"),
-          tags$ol(lapply(e$kahulugan, tags$li)),
-          h3("Definition (Ingles)"),
-          tags$ol(lapply(e$english, tags$li)),
-          h3("Suring-Kultural"),
-          p(e$kultura),
-          h3("Gamit sa Pangungusap"),
-          div(class = "ex", e$halimbawa),
-          h3("Kasingkahulugan"),
-          if (length(e$syn)) {
-            div(class = "chip-group", lapply(e$syn, function(s) if (s %in% ALL_WORDS) wlink(s, "chip") else span(class = "chip", s)))
-          } else {
-            em("—")
-          },
-          h3("Kasalungat"),
-          if (length(e$ant)) {
-            div(class = "chip-group", lapply(e$ant, function(s) if (s %in% ALL_WORDS) wlink(s, "chip") else span(class = "chip", s)))
-          } else {
-            em("—")
-          }
+          
+          # Interactive Mama Avatar sa Itaas ng Diksiyonaryo
+          mama_interactive_header(WORDS[[left_w]]$salita, if (!is.null(right_w)) WORDS[[right_w]]$salita else NULL),
+          
+          div(
+            id = "dict-book",
+            class = "dict-book",
+            render_dict_leaf(left_w, left_idx, "left-page"),
+            if (!is.null(right_w)) {
+              render_dict_leaf(right_w, right_idx, "right-page")
+            } else {
+              div(
+                class = "dict-page right-page colophon-page",
+                brand_logo(84),
+                h3(style = "margin-top:16px;", "Wakas ng Talaan"),
+                p(style = "max-width:34ch; color:var(--ink-secondary);", "Naabot mo na ang huling entri ng DMM (Diksiyonaryo ng Mama Mo). Maaari kang bumalik sa unang pahina upang muling basahin ang mga salita."),
+                tags$button(
+                  type = "button",
+                  class = "btn-w",
+                  onclick = turn_page_js("next", "1"),
+                  "Bumalik sa Unang Pahina →"
+                )
+              )
+            }
+          ),
+          div(
+            class = "dict-footer-nav",
+            tags$button(
+              type = "button",
+              class = "btn-w secondary",
+              onclick = turn_page_js("prev", "prev"),
+              "‹ Nakaraan"
+            ),
+            div(
+              class = "dict-spread-pills",
+              lapply(seq_len(total_spreads), function(sp) {
+                l_i <- (sp - 1L) * 2L + 1L
+                r_i <- min(l_i + 1L, length(ALL_WORDS))
+                lbl <- if (l_i == r_i) as.character(l_i) else paste0(l_i, "-", r_i)
+                tags$button(
+                  type = "button",
+                  class = if (sp == spread_num) "dict-pill active" else "dict-pill",
+                  title = paste("Pumunta sa pahina", lbl),
+                  onclick = turn_page_js(if (sp < spread_num) "prev" else "next", as.character(sp)),
+                  lbl
+                )
+              })
+            ),
+            tags$button(
+              type = "button",
+              class = "btn-w",
+              onclick = turn_page_js("next", "next"),
+              "Susunod ›"
+            )
+          )
         )
       },
       
@@ -2163,7 +3125,7 @@ server <- function(input, output, session) {
         div(class = "sec-tag", "Ikalimang Bahagi"),
         h2("Konklusyon"),
         p("Mula sa isinagawang pangangalap at pagsusuri sa dalawampung (20) makabagong salita sa 'DMM (Diksiyonaryo ng Mama Mo)', napatunayan na ang mga neologismo at salitang balbal ay hindi simpleng palamuti o pansamantalang ingay lamang sa social media. Ang bawat kataga—mula sa mga tadbaliks na 'omsim' at 'lodi', mga hiram at inangkop na salitang 'keri', 'gets', 'dogshow', at 'forda', mga rehiyonal na katagang gaya ng 'ngani', hanggang sa mga ekspresyong nakaugat sa karanasan ng kabataan at manggagawa tulad ng 'mamser', 'petiks', 'budol', at 'paldo'—ay may malinaw na lohikang pangwika at malalim na pinag-uugatang kultural."),
-        p("Higit sa lahat, ipinapakita ng proyektong ito ang kahalagahan ng aktibong pagtatala at pagdodokumento ng mga kontemporaryong bokabularyo sa pamamagitan ng makabagong teknolohiya gaya ng R Shiny. Sa pamamagitan ng sistematikong leksikograpiya, napangangalagaan natin ang buhay na kasaysayan ng wikang Filipino at nabibigyan ng boses ang malikhaing paraan ng pakikipag-ugnayan ng kasalukuyang henerasyon.")
+        p("Higit sa lahat, ipinapakita ng proyektong ito ang kahalagahan ng aktibong pagtatala at pagdodokumento ng mga kontemporaryong bokabularyo sa pamamagitan ng makabagong teknolohiya gaya ng R Shiny. Sa pamamagitan ng sistematikong leksikograpiya, napangangalagaan natin ang buhay na kasaysayan ng wikang Filipino at nabibibigyan ng boses ang malikhaing paraan ng pakikipag-ugnayan ng kasalukuyang henerasyon.")
       ),
       
       apendiks = {
@@ -2182,6 +3144,18 @@ server <- function(input, output, session) {
           NULL
         }
         
+        found_files <- vapply(sl$files, function(f) {
+          res <- find_apendiks_img(f)
+          if (is.null(res)) "" else res
+        }, "")
+        valid_files <- found_files[nzchar(found_files)]
+        js_array <- if (length(valid_files)) {
+          paste0("[", paste0("'", valid_files, "'", collapse = ","), "]")
+        } else {
+          "[]"
+        }
+        safe_slide_title <- gsub("'", "\\\\'", sl$title)
+        
         div(
           class = "card",
           div(class = "sec-tag", "Ikaanim na Bahagi"),
@@ -2196,23 +3170,19 @@ server <- function(input, output, session) {
                 class = masonry_cls,
                 lapply(seq_along(sl$files), function(k) {
                   fname <- sl$files[k]
-                  found <- find_apendiks_img(fname)
-                  if (!is.null(found)) {
+                  found <- found_files[k]
+                  if (nzchar(found)) {
+                    v_idx <- match(found, valid_files) - 1L
                     div(
                       class = "pin-card",
-                      tags$a(
-                        href = found,
-                        target = "_blank",
-                        rel = "noopener",
-                        title = "Pindutin upang buksan nang buo sa bagong tab",
-                        tags$img(src = found, alt = paste0(sl$title, " - Larawan ", k), loading = "lazy")
-                      ),
+                      onclick = sprintf("openLightbox(%s, %d, '%s')", js_array, v_idx, safe_slide_title),
+                      tags$img(src = found, alt = paste0(sl$title, " - Larawan ", k), loading = "lazy"),
                       div(class = "pin-card-cap", paste0("Screenshot #", k, " • Pindutin upang palakihin"))
                     )
                   } else {
                     div(
                       class = "pin-card missing",
-                      div(style = "font-size: 1.6rem; margin-bottom: 4px;", "📸"),
+                      div(class = "ph-kicker", "DOKUMENTASYON"),
                       strong(paste0("Screenshot #", k)),
                       tags$div(
                         style = "font-family: var(--font-mono); margin-top: 4px;",
@@ -2224,9 +3194,9 @@ server <- function(input, output, session) {
               )
             ),
             div(
-              style = "margin-top: 12px; text-align: center;",
+              style = "margin-top: 14px; text-align: center;",
               strong(sl$title),
-              p(style = "margin: 4px 0 0; font-size: 0.92rem; color: var(--ink-muted);", sl$caption)
+              p(style = "margin: 4px 0 0; font-size: 0.92rem; color: var(--ink-secondary);", sl$caption)
             ),
             div(
               class = "carousel-controls",
